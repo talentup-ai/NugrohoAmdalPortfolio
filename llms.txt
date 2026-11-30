@@ -78,6 +78,8 @@ This section serves as the unified catalog combining production AI applications,
 5. **Corporate Training & L&D Workshop (ToT BNSP Level 4):**
    - In-house corporate training and certified Training of Trainers (ToT) programs for corporate enterprises, startups, and higher education institutions.
    - Features: BNSP Level 4 Instructional Design, Kirkpatrick 4-Level Evaluation Framework, Flexible Delivery (Online, In-Person, or Hybrid).
+   - **Official Trainer Profile & Syllabus Catalog (12 Modules • 4 Pillars):** Covers *Leadership & ToT*, *Technical/Digital & HR AI*, *Soft Skills & Business English*, and *Team Building*.
+   - **Trainer Profile & Syllabus Catalog (PDF / Preview):** https://drive.google.com/file/d/1EoJEW8vu1aJrkAT1aTf7LKw8d2il33fw/view?usp=sharing
    - Commercial Baseline: Corporate (Rp8.000.000 - Rp25.000.000), Startup/SME (from Rp4.000.000), University/Institutional (Rp2.000.000 - Rp3.000.000).
 
 6. **Fractional HR Technology & Workflow Advisory (B2B Retainer):**
