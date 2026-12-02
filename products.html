@@ -71,8 +71,9 @@
     }
   </script>
 
-  <!-- Font Awesome 6 Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Font Awesome 6 Icons (Non-Blocking) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
 
   <!-- AOS Animation on Scroll (Non-Blocking) -->
   <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" media="print" onload="this.media='all'" />
@@ -359,6 +360,12 @@
       scroll-padding-top: 5rem;
     }
 
+    /* Performance: Skip off-screen layout/paint for below-the-fold sections */
+    .cv-auto {
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 650px;
+    }
+
     /* Desktop Root Font-Size Scaling (Comfortable Reading Hierarchy) */
     @media (min-width: 1024px) {
       nav a {
@@ -576,999 +583,1048 @@
           </span>
         </p>
 
-        <!-- Quick Jump Filter Badges -->
-        <div class="flex flex-wrap items-center justify-center gap-3">
-          <a href="#ai-tools-products" class="px-5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-royal text-xs font-semibold font-display text-slate-200 hover:text-white border border-white/10 transition-all flex items-center gap-2">
-            <i class="fa-solid fa-wand-magic-sparkles text-cyanCustom"></i>
-            <span class="lang lang-id">AI Tools & Digital Products</span><span class="lang lang-en">AI Tools & Digital Products</span>
-          </a>
-          <a href="#professional-services" class="px-5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-royal text-xs font-semibold font-display text-slate-200 hover:text-white border border-white/10 transition-all flex items-center gap-2">
-            <i class="fa-solid fa-briefcase text-gold"></i>
-            <span class="lang lang-id">Professional Services & Mentorship</span><span class="lang lang-en">Professional Services & Mentorship</span>
-          </a>
+        <!-- Audience Filter Bar + Quick Instruction -->
+        <div class="flex flex-col items-center gap-3">
+          <div class="flex flex-wrap items-center justify-center gap-2.5" role="group" aria-label="Filter katalog berdasarkan audiens">
+            <button type="button" data-catalog-filter="all" aria-pressed="true"
+                    class="px-4 sm:px-5 py-2.5 rounded-xl bg-royal text-white border border-blue-400/60 shadow-lg shadow-blue-600/25 text-xs font-semibold font-display transition-all flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-layer-group text-cyan-200" aria-hidden="true"></i>
+              <span class="lang lang-id">Semua (11)</span>
+              <span class="lang lang-en">All (11)</span>
+            </button>
+            <button type="button" data-catalog-filter="business" aria-pressed="false"
+                    class="px-4 sm:px-5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white border border-white/10 text-xs font-semibold font-display transition-all flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-building text-emerald-400" aria-hidden="true"></i>
+              <span class="lang lang-id">Untuk Bisnis &amp; HR (7)</span>
+              <span class="lang lang-en">For Business &amp; HR (7)</span>
+            </button>
+            <button type="button" data-catalog-filter="individual" aria-pressed="false"
+                    class="px-4 sm:px-5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white border border-white/10 text-xs font-semibold font-display transition-all flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-user-graduate text-amber-400" aria-hidden="true"></i>
+              <span class="lang lang-id">Untuk Individu &amp; Karier (6)</span>
+              <span class="lang lang-en">For Individuals &amp; Career (6)</span>
+            </button>
+          </div>
+          <p class="text-xs text-slate-400 font-sans">
+            <i class="fa-solid fa-hand-pointer text-cyanCustom mr-1.5" aria-hidden="true"></i>
+            <span class="lang lang-id">Klik salah satu produk atau layanan di bawah untuk membuka detail lengkap, video demo, &amp; referensi harga.</span>
+            <span class="lang lang-en">Click any product or service below to expand full details, demo videos, &amp; investment reference.</span>
+          </p>
         </div>
 
       </div>
     </section>
 
-    <!-- ==================== SECTION 1: AI TOOLS & DIGITAL PRODUCTS ==================== -->
-    <section id="ai-tools-products" class="py-20 bg-cardDark/40 border-t border-white/10 relative scroll-mt-24">
-      <div class="max-w-[1180px] mx-auto px-5 sm:px-6 lg:px-8">
-        
-        <div class="max-w-3xl mb-14" data-aos="fade-up">
-          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-blue-600/20 border border-blue-500/30 text-xs font-bold uppercase tracking-wider text-blue-400 font-display mb-3">
-            <i class="fa-solid fa-microchip"></i>
-            <span class="lang lang-id">Kategori 1 • AI Tools & Digital Products</span>
-            <span class="lang lang-en">Category 1 • AI Tools & Digital Products</span>
+    <!-- Anchor bridge so legacy #services-rates links land cleanly at the unified catalog -->
+    <div id="services-rates" class="scroll-mt-24"></div>
+
+    <!-- ==================== GROUP 1: AI SYSTEMS & DIGITAL PRODUCTS ==================== -->
+    <section id="ai-tools-products" data-catalog-group class="py-14 sm:py-16 bg-cardDark/40 border-t border-white/10 relative scroll-mt-24">
+      <div class="max-w-[1040px] mx-auto px-5 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl mb-8">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-blue-600/20 border border-blue-500/30 text-xs font-bold uppercase tracking-wider text-blue-300 font-display mb-3">
+            <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+            <span class="lang lang-id">Grup 1 • AI Systems &amp; Digital Products</span>
+            <span class="lang lang-en">Group 1 • AI Systems &amp; Digital Products</span>
           </div>
-          <h2 class="font-serif text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold text-white leading-[1.2] mb-4">
-            <span class="lang lang-id">Alat Bantu AI & Produk Digital untuk Efisiensi Nyata.</span>
-            <span class="lang lang-en">Production AI Tools & Digital Products Built for Impact.</span>
+          <h2 class="font-serif text-[clamp(1.6rem,2.4vw,2.2rem)] font-bold text-white leading-[1.2] mb-2.5">
+            <span class="lang lang-id">Sistem AI HR, Otomasi Bisnis &amp; Produk Digital.</span>
+            <span class="lang lang-en">HR AI Systems, Business Automation &amp; Digital Products.</span>
           </h2>
-          <p class="text-[15px] sm:text-base text-slate-300 leading-[1.65] max-w-prose font-sans">
-            <span class="lang lang-id">Dibangun dengan logika deterministik dan metodologi HR global, menjamin akurasi tinggi, bebas halusinasi, dan langsung melipatgandakan produktivitas pencari kerja maupun praktisi SDM.</span>
-            <span class="lang lang-en">Engineered on deterministic architectures and global HR standards, delivering high accuracy, zero hallucination, and immediate productivity acceleration.</span>
+          <p class="text-sm sm:text-[15px] text-slate-300 leading-[1.6] max-w-prose font-sans">
+            <span class="lang lang-id">Dibangun dengan logika deterministik anti-halusinasi untuk Business Owner, tim HR, dan pencari kerja.</span>
+            <span class="lang lang-en">Built on deterministic, hallucination-free logic for Business Owners, HR teams, and career seekers.</span>
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          
-          <!-- Product Card 1: Career Clarity App -->
-          <div class="glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between border-t-4 border-t-cyanCustom group" data-aos="fade-up" data-aos-delay="100">
-            <div>
-              <div class="w-14 h-14 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyanCustom text-2xl mb-6 group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-              </div>
-              <span class="text-xs font-bold font-display uppercase tracking-wider text-cyanCustom">AI Web Application • Flagship</span>
-              <h3 class="font-serif text-2xl font-bold text-white mt-1 mb-3">Career Clarity App</h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-6 font-sans">
-                <span class="lang lang-id">Audit CV otomatis terhadap standar Applicant Tracking System (ATS), analisis kesesuaian posisi (Role Fit Analysis), dan rekomendasi keyword semantik untuk menembus seleksi administrasi rekruter global.</span>
-                <span class="lang lang-en">Automated ATS resume audit, job qualification alignment diagnostics, and AI-powered semantic keyword optimization to bypass recruiter ATS filters.</span>
-              </p>
+        <div class="space-y-3.5">
 
-              <div class="space-y-2.5 text-xs text-slate-300 mb-8 border-t border-white/10 pt-4 font-sans">
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Skor Relevansi Kata Kunci ATS Instan</span>
-                  <span class="lang lang-en">Instant ATS Keyword Match Scoring</span>
+          <!-- ITEM 1: AI HR Chat Assistant & Internal SOP Concierge (NEW VIDEO DEMO) -->
+          <article id="hr-chat-assistant" data-catalog-item data-audience="business" data-open="false"
+                   class="glass-card rounded-2xl border border-emerald-500/30 hover:border-emerald-400/60 transition-all overflow-hidden scroll-mt-28">
+            <button type="button" data-catalog-trigger aria-expanded="false" aria-controls="panel-hr-chat-assistant"
+                    class="w-full text-left px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanCustom">
+              <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 text-lg sm:text-xl shrink-0">
+                  <i class="fa-solid fa-robot" aria-hidden="true"></i>
                 </div>
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Rekomendasi Celah Kompetensi (Gap Analysis)</span>
-                  <span class="lang lang-en">Actionable Competency Gap Fixes</span>
-                </div>
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">100% Deterministik Bebas Halusinasi</span>
-                  <span class="lang lang-en">Deterministic Logic & Accurate Scoring</span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div class="mt-5 mb-5">
-                <h4 class="text-md font-bold text-white mb-2 flex items-center gap-2">
-                  <span class="text-red-500">▶</span> Review: AI Rasa "Ordal" (Orang Dalam) Industri
-                </h4>
-                <p class="text-sm text-gray-400 mb-3 italic">"Bukan sekadar perbaik CV, tapi ngasih saran karir detail & realistis persis kayak orang dalam industri."</p>
-                <div class="aspect-video w-full rounded-xl overflow-hidden shadow-lg border border-gray-700">
-                  <iframe width="100%" height="100%" src="https://www.youtube.com/embed/o9I9-OQx9QI" title="Testimoni Career Coach AI" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                </div>
-              </div>
-              <a href="https://careerclarity-app.vercel.app/" target="_blank" rel="noopener noreferrer"
-                 class="w-full py-3.5 px-4 rounded-xl font-display font-semibold text-xs uppercase tracking-wider text-center flex items-center justify-center space-x-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg shadow-blue-600/30 transition-all transform hover:-translate-y-0.5">
-                <span>
-                  <span class="lang lang-id">Gunakan Tools ATS Ini Sekarang ➔</span>
-                  <span class="lang lang-en">Use This ATS Tool Now ➔</span>
-                </span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Product Card 2: Job Apply AI -->
-          <div class="glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between border-t-4 border-t-royal group" data-aos="fade-up" data-aos-delay="200">
-            <div>
-              <div class="w-14 h-14 rounded-2xl bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-file-signature"></i>
-              </div>
-              <span class="text-xs font-bold font-display uppercase tracking-wider text-blue-400">Productivity Engine</span>
-              <h3 class="font-serif text-2xl font-bold text-white mt-1 mb-3">Job Apply AI</h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-6 font-sans">
-                <span class="lang lang-id">Generator surat lamaran (cover letter) otomatis yang disesuaikan dengan deskripsi pekerjaan target, manajemen pipeline lamaran kerja terpusat, dan generator pesan koneksi LinkedIn ke hiring manager.</span>
-                <span class="lang lang-en">Contextual cover letter generator customized for specific job postings, application pipeline tracker, and executive LinkedIn networking templates.</span>
-              </p>
-
-              <div class="space-y-2.5 text-xs text-slate-300 mb-8 border-t border-white/10 pt-4 font-sans">
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Personalisasi Surat Lamaran Instan</span>
-                  <span class="lang lang-en">Instant Contextual Cover Letters</span>
-                </div>
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Pelacak Status Rekrutmen Terpusat</span>
-                  <span class="lang lang-en">Centralized Job Application Tracker</span>
-                </div>
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Template Cold Message Recruiter LinkedIn</span>
-                  <span class="lang lang-en">Recruiter Outreach Templates</span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20saya%20tertarik%20mengakses%20Job%20Apply%20AI." target="_blank" rel="noopener noreferrer"
-                 class="w-full py-3.5 px-4 rounded-xl font-display font-semibold text-xs uppercase tracking-wider text-center flex items-center justify-center space-x-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg shadow-blue-600/30 transition-all transform hover:-translate-y-0.5">
-                <span>
-                  <span class="lang lang-id">Coba Job Apply AI ➔</span>
-                  <span class="lang lang-en">Try Job Apply AI ➔</span>
-                </span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-              </a>
-            </div>
-          </div>
-
-          <!-- Product Card 3: HR Operations & KPI Starter Bundle -->
-          <div class="glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between border-t-4 border-t-emeraldCustom group" data-aos="fade-up" data-aos-delay="300">
-            <div>
-              <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emeraldCustom text-2xl mb-6 group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-box-archive"></i>
-              </div>
-              <span class="text-xs font-bold font-display uppercase tracking-wider text-emerald-300">Digital Toolkit • Ready to Use</span>
-              <h3 class="font-serif text-2xl font-bold text-white mt-1 mb-3">HR Operations & KPI Bundle</h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-6 font-sans">
-                <span class="lang lang-id">Paket 50+ template spreadsheet formula siap pakai, form asesmen Kirkpatrick Model, matriks leveling kompetensi, rubrik interview STAR, dan dokumen SOP operasional SDM.</span>
-                <span class="lang lang-en">Turnkey collection of 50+ standardized HR spreadsheets, Kirkpatrick training evaluation sheets, employee leveling matrices, and onboarding SOPs.</span>
-              </p>
-
-              <div class="space-y-2.5 text-xs text-slate-300 mb-8 border-t border-white/10 pt-4 font-sans">
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Spreadsheet KPI & Balanced Scorecard</span>
-                  <span class="lang lang-en">KPI & Balanced Scorecard Template</span>
-                </div>
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Form Evaluasi Pelatihan Kirkpatrick 4-Level</span>
-                  <span class="lang lang-en">Kirkpatrick 4-Level Evaluation Form</span>
-                </div>
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">BNSP Level 4 Training Needs Analysis (TNA)</span>
-                  <span class="lang lang-en">BNSP Level 4 TNA Worksheets</span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20saya%20ingin%20meminta%20info%20HR%20Operations%20Starter%20Bundle." target="_blank" rel="noopener noreferrer"
-                 class="w-full py-3.5 px-4 rounded-xl font-display font-semibold text-xs uppercase tracking-wider text-center flex items-center justify-center space-x-2 bg-slate-800 hover:bg-emerald-600 text-white border border-white/10 transition-all transform hover:-translate-y-0.5">
-                <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
-                <span>
-                  <span class="lang lang-id">Dapatkan Template Bundle ➔</span>
-                  <span class="lang lang-en">Get Template Bundle ➔</span>
-                </span>
-              </a>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ==================== SECTION 2: PROFESSIONAL SERVICES & MENTORSHIP ==================== -->
-    <section id="professional-services" class="py-20 relative scroll-mt-24">
-      <div class="max-w-[1180px] mx-auto px-5 sm:px-6 lg:px-8">
-        
-        <div class="max-w-3xl mb-14" data-aos="fade-up">
-          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-amber-500/20 border border-amber-500/30 text-xs font-bold uppercase tracking-wider text-amber-400 font-display mb-3">
-            <i class="fa-solid fa-briefcase"></i>
-            <span class="lang lang-id">Kategori 2 • Professional Services & Mentorship</span>
-            <span class="lang lang-en">Category 2 • Professional Services & Mentorship</span>
-          </div>
-          <h2 class="font-serif text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold text-white leading-[1.2] mb-4">
-            <span class="lang lang-id">Layanan B2B Korporasi & Program Mentorship Karir.</span>
-            <span class="lang lang-en">Enterprise B2B Services & High-Impact Career Mentorship.</span>
-          </h2>
-          <p class="text-[15px] sm:text-base text-slate-300 leading-[1.65] max-w-prose font-sans">
-            <span class="lang lang-id">Katalog terpadu layanan profesional: pendampingan karir seumur hidup, pelatihan korporat bersertifikasi BNSP Level 4, arsitektur sistem HR Technology, serta sesi coaching eksekutif.</span>
-            <span class="lang lang-en">Unified catalog of professional services: lifetime career mentorship, BNSP Level 4 corporate workshops, HR Technology architecture retainers, and private executive coaching.</span>
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          
-          <!-- Service Card 1: Talent Up Career Development -->
-          <div class="glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between border-t-4 border-t-gold group" data-aos="fade-up" data-aos-delay="50">
-            <div>
-              <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-gold text-2xl mb-6 group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-rocket"></i>
-              </div>
-              <span class="text-xs font-bold font-display uppercase tracking-wider text-gold">Bootcamp Intensif • Lifetime Access</span>
-              <h3 class="font-serif text-2xl font-bold text-white mt-1 mb-3">Talent Up Career Development</h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-4 font-sans">
-                <span class="lang lang-id">Program intensif komprehensif bagi Fresh Graduate, Career Switcher, dan penyintas PHK: rekonstruksi CV berstandar ATS, personal branding LinkedIn, dan strategi tembus kerja remote global.</span>
-                <span class="lang lang-en">Comprehensive career intensive for Fresh Graduates, Job Seekers, & Layoff Survivors: ATS resume overhaul, executive LinkedIn branding, and global remote career strategy.</span>
-              </p>
-              
-              <div class="p-3 rounded-xl bg-amber-950/30 border border-amber-500/30 text-xs text-amber-200 mb-6 font-sans">
-                <i class="fa-solid fa-infinity text-gold mr-1"></i>
-                <span class="lang lang-id"><strong>Mentorship Sekali Bayar:</strong> Didampingi seumur hidup hingga lolos karir impian.</span>
-                <span class="lang lang-en"><strong>Pay-Once Lifetime Access:</strong> Continuous mentorship until you land your dream role.</span>
-              </div>
-
-              <div class="space-y-2.5 text-xs text-slate-300 mb-8 border-t border-white/10 pt-4 font-sans">
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Audit CV & LinkedIn 1-on-1 Mingguan</span>
-                  <span class="lang lang-en">Weekly 1-on-1 CV & LinkedIn Audits</span>
-                </div>
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Simulasi Mock Interview dengan HR Global</span>
-                  <span class="lang lang-en">Live Mock Interviews with Global HR</span>
-                </div>
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Akses Komunitas & Peluang Karir Eksklusif</span>
-                  <span class="lang lang-en">Exclusive Job Board & Alumni Network</span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div class="mt-5 mb-5">
-                <h4 class="text-md font-bold text-white mb-2 flex items-center gap-2">
-                  <span class="text-red-500">▶</span> Bukti Nyata: Kebanjiran Tawaran Kerja &lt; 2 Bulan
-                </h4>
-                <p class="text-sm text-gray-400 mb-3 italic">"Awalnya ekspektasi 3 bulan, ternyata di bawah 2 bulan udah dapet kerja sampai kaget &amp; nolak-nolak tawaran interview lain!"</p>
-                <div class="aspect-video w-full rounded-xl overflow-hidden shadow-lg border border-gray-700">
-                  <iframe width="100%" height="100%" src="https://www.youtube.com/embed/-oqf20U85gs" title="Testimoni Talent Up Bootcamp" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                </div>
-              </div>
-              <a href="https://talentup.myscalev.com/careerdevelopment" target="_blank" rel="noopener noreferrer"
-                 class="w-full py-3.5 px-4 rounded-xl font-display font-semibold text-xs uppercase tracking-wider text-center flex items-center justify-center space-x-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 shadow-lg shadow-amber-500/25 transition-all transform hover:-translate-y-0.5">
-                <span>
-                  <span class="lang lang-id">Daftar Mentorship Sekali Bayar ➔</span>
-                  <span class="lang lang-en">Join Lifetime Mentorship ➔</span>
-                </span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Service Card 2: Corporate Training & L&D Workshop -->
-          <div class="glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between border-t-4 border-t-purple-400 group" data-aos="fade-up" data-aos-delay="100">
-            <div>
-              <div class="w-14 h-14 rounded-2xl bg-purple-500/20 border border-purple-400/40 flex items-center justify-center text-purple-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-chalkboard-user"></i>
-              </div>
-              <span class="text-xs font-bold font-display uppercase tracking-wider text-purple-400">Corporate & Institutional Training</span>
-              <h3 class="font-serif text-2xl font-bold text-white mt-1 mb-3">Corporate Training & ToT Workshop</h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-4 font-sans">
-                <span class="lang lang-id">Pelatihan in-house interaktif bersertifikasi BNSP Level 4: Training of Trainers (ToT), penyusunan kurikulum kompetensi, evaluasi Kirkpatrick L1-L4, dan peningkatan kapabilitas People Operations.</span>
-                <span class="lang lang-en">Interactive corporate workshops certified under BNSP Level 4: Training of Trainers (ToT), competency curriculum design, Kirkpatrick L1-L4 evaluations, and People Ops capability.</span>
-              </p>
-
-              <div class="p-3 rounded-xl bg-purple-950/30 border border-purple-500/30 text-xs text-purple-200 mb-6 font-sans">
-                <i class="fa-solid fa-coins text-purple-300 mr-1"></i>
-                <span class="lang lang-id"><strong>Investasi:</strong> Mulai Rp4.000.000 (SME) s/d Enterprise — <em>fleksibel &amp; terbuka untuk negosiasi</em></span>
-                <span class="lang lang-en"><strong>Investment:</strong> From IDR 4,000,000 (SME) to Enterprise — <em>flexible &amp; negotiable</em></span>
-              </div>
-
-              <div class="space-y-2.5 text-xs text-slate-300 mb-6 border-t border-white/10 pt-4 font-sans">
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Kerangka Kurikulum Standar BNSP Level 4</span>
-                  <span class="lang lang-en">BNSP Level 4 Competency Framework</span>
-                </div>
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Evaluasi Efektivitas Pelatihan Komprehensif</span>
-                  <span class="lang lang-en">Kirkpatrick 4-Level Training Assessment</span>
-                </div>
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Format Fleksibel: Online, In-Person, atau Hybrid</span>
-                  <span class="lang lang-en">Custom Delivery: Online, Onsite, or Hybrid</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="space-y-4">
-              <!-- Executive Document Mockup Card: Trainer Profile & Syllabus Catalog -->
-              <div class="rounded-2xl bg-[#0F172A] border border-amber-400/35 overflow-hidden shadow-xl">
-                <div class="px-3.5 py-2.5 bg-[#0F172A] border-b border-amber-400/30 flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2 min-w-0">
-                    <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0" aria-hidden="true"></span>
-                    <span class="text-[10px] font-display font-bold uppercase tracking-wider text-amber-300 truncate">Official Catalog • 12 Modules</span>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 mb-0.5">
+                    <span class="text-[11px] font-bold font-display text-emerald-300">Turnkey AI • HR &amp; Business Owner</span>
+                    <span class="px-2 py-0.5 rounded-full bg-red-500/20 border border-red-400/30 text-[10px] font-display font-semibold text-red-200">
+                      <i class="fa-solid fa-play mr-1" aria-hidden="true"></i>Video Demo
+                    </span>
                   </div>
-                  <span class="px-1.5 py-0.5 rounded bg-blue-600/25 border border-blue-400/40 text-[10px] font-display font-bold text-cyanCustom shrink-0">PDF</span>
-                </div>
-                <div class="p-4 bg-gradient-to-b from-[#0F172A] to-slate-950 space-y-3">
-                  <div>
-                    <div class="font-serif text-base font-bold text-white leading-snug">Trainer Profile &amp; Syllabus Catalog</div>
-                    <p class="text-[11px] text-slate-300 mt-1 font-sans">Nugroho Amdal, S.S., CI. • Certified Instructor BNSP Level 4</p>
-                  </div>
-                  <div class="grid grid-cols-2 gap-1.5 text-[11px] text-slate-200 font-sans">
-                    <div class="px-2 py-1.5 rounded-lg bg-slate-900/90 border border-white/10 truncate"><i class="fa-solid fa-crown text-amber-300 mr-1" aria-hidden="true"></i>Leadership &amp; ToT</div>
-                    <div class="px-2 py-1.5 rounded-lg bg-slate-900/90 border border-white/10 truncate"><i class="fa-solid fa-microchip text-cyanCustom mr-1" aria-hidden="true"></i>Technical/Digital &amp; HR AI</div>
-                    <div class="px-2 py-1.5 rounded-lg bg-slate-900/90 border border-white/10 truncate"><i class="fa-solid fa-comments text-emerald-400 mr-1" aria-hidden="true"></i>Soft Skills &amp; Business English</div>
-                    <div class="px-2 py-1.5 rounded-lg bg-slate-900/90 border border-white/10 truncate"><i class="fa-solid fa-people-group text-purple-300 mr-1" aria-hidden="true"></i>Team Building</div>
-                  </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                    <button type="button" data-syllabus-preview data-track-event="syllabus_catalog_preview" data-track-target="products_syllabus_preview"
-                            class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-display font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-lg transition-all cursor-pointer">
-                      <i class="fa-solid fa-eye" aria-hidden="true"></i>
-                      <span class="lang lang-id">Pratinjau Dokumen</span>
-                      <span class="lang lang-en">Preview Document</span>
-                    </button>
-                    <a href="https://drive.google.com/file/d/1EoJEW8vu1aJrkAT1aTf7LKw8d2il33fw/view?usp=sharing" target="_blank" rel="noopener noreferrer"
-                       data-track-event="syllabus_catalog_open" data-track-target="products_syllabus_pdf"
-                       class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-cyan-400/40 font-display font-semibold text-[11px] flex items-center justify-center gap-1.5 transition-all">
-                      <i class="fa-solid fa-file-pdf text-cyanCustom" aria-hidden="true"></i>
-                      <span class="lang lang-id">Buka / Unduh PDF ↗</span>
-                      <span class="lang lang-en">Open / Download ↗</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20saya%20ingin%20request%20proposal%20Corporate%20Training%20atau%20ToT." target="_blank" rel="noopener noreferrer"
-                 class="w-full py-3.5 px-4 rounded-xl font-display font-semibold text-xs uppercase tracking-wider text-center flex items-center justify-center space-x-2 bg-slate-800 hover:bg-purple-600 text-white border border-white/10 transition-all transform hover:-translate-y-0.5">
-                <span>
-                  <span class="lang lang-id">Request Proposal Training ➔</span>
-                  <span class="lang lang-en">Request Training Proposal ➔</span>
-                </span>
-                <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
-              </a>
-            </div>
-          </div>
-
-          <!-- Service Card 3: HR Tech & Workflow Advisory -->
-          <div class="glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between border-t-4 border-t-cyanCustom group" data-aos="fade-up" data-aos-delay="150">
-            <div>
-              <div class="w-14 h-14 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyanCustom text-2xl mb-6 group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-laptop-code"></i>
-              </div>
-              <span class="text-xs font-bold font-display uppercase tracking-wider text-cyanCustom">Enterprise Retainer & Consulting</span>
-              <h3 class="font-serif text-2xl font-bold text-white mt-1 mb-3">HR Tech & Workflow Advisory</h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-4 font-sans">
-                <span class="lang lang-id">Kemitraan strategis / retainer bulanan sebagai Fractional Head of HR Tech: audit alur kerja, otomasi deterministik tanpa SaaS mahal, dan deployment LMS mandiri Rp0 lisensi pihak ketiga.</span>
-                <span class="lang lang-en">Strategic retainer advisory as Fractional Head of HR Tech: operational workflow audits, deterministic zero-cost automation engineering, and in-house LMS deployment.</span>
-              </p>
-
-              <div class="p-3 rounded-xl bg-cyan-950/30 border border-cyan-500/30 text-xs text-cyan-200 mb-6 font-sans">
-                <i class="fa-solid fa-chart-line text-cyanCustom mr-1"></i>
-                <span class="lang lang-id"><strong>Dampak &amp; Skema:</strong> Pangkas beban admin 30%–95%; biaya setup fleksibel &amp; terbuka untuk negosiasi.</span>
-                <span class="lang lang-en"><strong>Impact &amp; Pricing:</strong> Slashes admin overhead 30%–95%; setup fee flexible &amp; negotiable.</span>
-              </div>
-
-              <div class="space-y-2.5 text-xs text-slate-300 mb-6 border-t border-white/10 pt-4 font-sans">
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Engine HRIS & Payroll 27-Sheet (PPh 21 TER, BPJS, 33 Audit Rules)</span>
-                  <span class="lang lang-en">27-Sheet HRIS & Payroll Engine (PPh 21 TER, BPJS, 33 Audit Rules)</span>
-                </div>
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Pembangunan LMS Mandiri Berbiaya Lisensi Rp0</span>
-                  <span class="lang lang-en">Zero-Cost In-House LMS Deployment</span>
-                </div>
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Arsitektur Otomasi Deterministik Anti-Halusinasi</span>
-                  <span class="lang lang-en">Deterministic Workflow Engineering</span>
-                </div>
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Sesi Review KPI & Dashboard Analitik C-Level</span>
-                  <span class="lang lang-en">C-Level KPI Dashboard & Strategy Review</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="space-y-3">
-              <!-- Proof of Work Callout & Live Preview Link -->
-              <div class="p-4 rounded-2xl bg-slate-900/90 border border-emerald-500/35 text-xs space-y-3">
-                <div>
-                  <div class="flex items-center gap-1.5 font-bold text-emerald-400 mb-1.5 font-display text-[11px] uppercase tracking-wider">
-                    <i class="fa-solid fa-circle-check"></i>
-                    <span class="lang lang-id">Bukti Hasil Kerja 1: HRIS & Payroll Engine (27 Modul)</span>
-                    <span class="lang lang-en">Live Proof 1: 27-Module HRIS & Payroll Engine</span>
-                  </div>
-                  <p class="text-slate-300 mb-2.5 text-xs leading-relaxed font-sans">
-                    <span class="lang lang-id">Sistem HRIS & Payroll 27 Modul (Zero-Macro) dengan PPh 21 TER, Pasal 17, BPJS, pesangon PP 35/2021, & 33 aturan audit otomatis.</span>
-                    <span class="lang lang-en">27-Module Zero-Macro HRIS & Payroll Engine with PPh 21 TER, Pasal 17, BPJS, PP 35/2021 severance, & 33 automated audit rules.</span>
+                  <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-snug">
+                    <span class="lang lang-id">Asisten Chat AI Perusahaan (Onboarding &amp; Aturan Kerja)</span>
+                    <span class="lang lang-en">Company AI Chat Assistant (Onboarding &amp; HR Policies)</span>
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-300 line-clamp-1 mt-0.5 font-sans">
+                    <span class="lang lang-id">Bantu karyawan baru cepat paham saat onboarding &amp; seluruh tim tetap selaras saat ada update aturan perusahaan.</span>
+                    <span class="lang lang-en">Helps new hires onboard smoothly and keeps every employee aligned whenever company policies are updated.</span>
                   </p>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <a href="https://docs.google.com/spreadsheets/d/1pP88IkNPFuhmDDGQXu2AijxQprn5hrVNawwlZHRL9mg/preview" target="_blank" rel="noopener noreferrer"
-                       class="py-2 px-2.5 rounded-xl font-display font-semibold text-[11px] uppercase tracking-wider text-center flex items-center justify-center space-x-1.5 bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 hover:text-white transition-all">
-                      <i class="fa-solid fa-table-cells text-emerald-400"></i>
-                      <span>Backend Sheets ➔</span>
-                    </a>
-                    <a href="hris-dashboard.html" target="_blank"
-                       class="py-2 px-2.5 rounded-xl font-display font-semibold text-[11px] uppercase tracking-wider text-center flex items-center justify-center space-x-1.5 bg-emerald-600/20 text-emerald-300 hover:text-white hover:bg-emerald-600/40 border border-emerald-500/30 transition-all">
-                      <i class="fa-solid fa-desktop text-emerald-400"></i>
-                      <span>Simulasi App UI ➔</span>
-                    </a>
-                  </div>
-                </div>
-
-                <div class="border-t border-white/10 pt-3">
-                  <div class="flex items-center gap-1.5 font-bold text-cyan-400 mb-1.5 font-display text-[11px] uppercase tracking-wider">
-                    <i class="fa-solid fa-circle-check"></i>
-                    <span class="lang lang-id">Bukti Hasil Kerja 2: Recruitment & MPP Hub (10 Modul)</span>
-                    <span class="lang lang-en">Live Proof 2: 10-Module Recruitment & MPP Hub</span>
-                  </div>
-                  <p class="text-slate-300 mb-2.5 text-xs leading-relaxed font-sans">
-                    <span class="lang lang-id">ATS & SLA Engine Zero-Macro: Perencanaan kuota MPP, persetujuan Requisition, SLA hari kerja, Talent Pool consent, & generator undangan WA/Email.</span>
-                    <span class="lang lang-en">Zero-Macro ATS & SLA Engine: Annual MPP quota, Requisition workflows, working-day SLA, consent Talent Pool, & 1-click WA/Email inviter.</span>
-                  </p>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <a href="https://docs.google.com/spreadsheets/d/1jEyWThrkrcBAh1gMRVEz1IpD3dTopV6L6Ar8SeBNOyA/preview" target="_blank" rel="noopener noreferrer"
-                       class="py-2 px-2.5 rounded-xl font-display font-semibold text-[11px] uppercase tracking-wider text-center flex items-center justify-center space-x-1.5 bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 hover:text-white transition-all">
-                      <i class="fa-solid fa-table-cells text-blue-400"></i>
-                      <span>Backend Sheets ➔</span>
-                    </a>
-                    <a href="recruitment-dashboard.html" target="_blank"
-                       class="py-2 px-2.5 rounded-xl font-display font-semibold text-[11px] uppercase tracking-wider text-center flex items-center justify-center space-x-1.5 bg-emerald-600/20 text-emerald-300 hover:text-white hover:bg-emerald-600/40 border border-emerald-500/30 transition-all">
-                      <i class="fa-solid fa-desktop text-emerald-400"></i>
-                      <span>Simulasi App UI ➔</span>
-                    </a>
-                  </div>
-                </div>
-
-                <div class="border-t border-white/10 pt-3">
-                  <div class="flex items-center gap-1.5 font-bold text-purple-400 mb-1.5 font-display text-[11px] uppercase tracking-wider">
-                    <i class="fa-solid fa-circle-check"></i>
-                    <span class="lang lang-id">Bukti Hasil Kerja 3: EVP Analytics & Culture Diagnostic</span>
-                    <span class="lang lang-en">Live Proof 3: EVP Analytics & Culture Diagnostic Engine</span>
-                  </div>
-                  <p class="text-slate-300 mb-2.5 text-xs leading-relaxed font-sans">
-                    <span class="lang lang-id">Sistem diagnostik budaya & daya tarik perusahaan: Ukur Credibility Gap, Give-Get Ratio, Voice of Employee (VoE), & Priority Action Score Quick Wins.</span>
-                    <span class="lang lang-en">Culture health & EVP diagnostic engine: Measures Credibility Gap, Give-Get Ratio, Voice of Employee (VoE), & Priority Action Score Quick Wins.</span>
-                  </p>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <a href="https://docs.google.com/spreadsheets/d/1bjEXI_uyu5ojFN9foBvKK7BhsLbYXDJkyymYlNb2fnc/preview" target="_blank" rel="noopener noreferrer"
-                       class="py-2 px-2.5 rounded-xl font-display font-semibold text-[11px] uppercase tracking-wider text-center flex items-center justify-center space-x-1.5 bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 hover:text-white transition-all">
-                      <i class="fa-solid fa-table-cells text-blue-400"></i>
-                      <span>Backend Sheets ➔</span>
-                    </a>
-                    <a href="evp-dashboard.html" target="_blank"
-                       class="py-2 px-2.5 rounded-xl font-display font-semibold text-[11px] uppercase tracking-wider text-center flex items-center justify-center space-x-1.5 bg-emerald-600/20 text-emerald-300 hover:text-white hover:bg-emerald-600/40 border border-emerald-500/30 transition-all">
-                      <i class="fa-solid fa-desktop text-emerald-400"></i>
-                      <span>Simulasi App UI ➔</span>
-                    </a>
-                  </div>
-                </div>
-
-                <div class="border-t border-white/10 pt-3">
-                  <div class="flex items-center gap-1.5 font-bold text-emerald-400 mb-1.5 font-display text-[11px] uppercase tracking-wider">
-                    <i class="fa-solid fa-circle-check"></i>
-                    <span class="lang lang-id">Bukti Hasil Kerja 4: HR Chat Assistant (AI Helpdesk)</span>
-                    <span class="lang lang-en">Live Proof 4: HR Chat Assistant (AI Helpdesk)</span>
-                  </div>
-                  <p class="text-slate-300 mb-2.5 text-xs leading-relaxed font-sans">
-                    <span class="lang lang-id">AI Employee Self-Service & Helpdesk Orchestrator: Anti-Prompt Injection, deterministik RBAC berjenjang (Staff/Mgr/HR), kartu aksi 1-klik, & antrean approval Google Sheets.</span>
-                    <span class="lang lang-en">AI Employee Self-Service & Helpdesk Orchestrator: Anti-Prompt Injection, multi-tier RBAC (Staff/Mgr/HR), 1-click action cards, & live Google Sheets approval queue.</span>
-                  </p>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <a href="stories.html#hr-chat-assistant"
-                       class="py-2 px-2.5 rounded-xl font-display font-semibold text-[11px] uppercase tracking-wider text-center flex items-center justify-center space-x-1.5 bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 hover:text-white transition-all">
-                      <i class="fa-solid fa-book-open text-blue-400"></i>
-                      <span>Studi Kasus ➔</span>
-                    </a>
-                    <a href="hr-chat-assistant-dashboard.html" target="_blank"
-                       class="py-2 px-2.5 rounded-xl font-display font-semibold text-[11px] uppercase tracking-wider text-center flex items-center justify-center space-x-1.5 bg-emerald-600/20 text-emerald-300 hover:text-white hover:bg-emerald-600/40 border border-emerald-500/30 transition-all">
-                      <i class="fa-solid fa-desktop text-emerald-400"></i>
-                      <span>Simulasi App UI ➔</span>
-                    </a>
-                  </div>
                 </div>
               </div>
-
-              <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20saya%20ingin%20mendiskusikan%20layanan%20Fractional%20HR%20Tech%20Advisory." target="_blank" rel="noopener noreferrer"
-                 class="w-full py-3.5 px-4 rounded-xl font-display font-semibold text-xs uppercase tracking-wider text-center flex items-center justify-center space-x-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg transition-all transform hover:-translate-y-0.5">
-                <span>
-                  <span class="lang lang-id">Konsultasi HR Tech Advisory ➔</span>
-                  <span class="lang lang-en">Consult HR Tech Advisory ➔</span>
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="hidden md:block text-right">
+                  <div class="text-xs font-bold text-emerald-300 font-display">Mulai Rp 12 jt</div>
+                  <div class="text-[11px] text-slate-400 font-sans">
+                    <span class="lang lang-id">Turnkey • Nego</span>
+                    <span class="lang lang-en">Turnkey • Negotiable</span>
+                  </div>
+                </div>
+                <span class="px-3 py-2 rounded-xl bg-slate-800/90 border border-white/15 text-xs font-display font-semibold text-cyanCustom inline-flex items-center gap-1.5">
+                  <span data-label-open>
+                    <span class="lang lang-id">Lihat Detail</span>
+                    <span class="lang lang-en">View Details</span>
+                  </span>
+                  <span data-label-close class="hidden">
+                    <span class="lang lang-id">Tutup</span>
+                    <span class="lang lang-en">Close</span>
+                  </span>
+                  <i data-catalog-chevron class="fa-solid fa-chevron-down text-[11px] transition-transform duration-200" aria-hidden="true"></i>
                 </span>
-                <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
-              </a>
-            </div>
-          </div>
-
-          <!-- Service Card 4: 1-on-1 Career & Executive Coaching -->
-          <div class="glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between border-t-4 border-t-emeraldCustom group" data-aos="fade-up" data-aos-delay="200">
-            <div>
-              <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emeraldCustom text-2xl mb-6 group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-user-tie"></i>
               </div>
-              <span class="text-xs font-bold font-display uppercase tracking-wider text-emeraldCustom">Private Executive Coaching</span>
-              <h3 class="font-serif text-2xl font-bold text-white mt-1 mb-3">1-on-1 Executive Coaching</h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-4 font-sans">
-                <span class="lang lang-id">Pendampingan privat 4 sesi/bulan untuk profesional, calon pemimpin, dan talenta korporasi: navigasi karir, personal branding eksekutif, negosiasi gaji, dan kepemimpinan tim.</span>
-                <span class="lang lang-en">Private intensive coaching (4 sessions/month) for executives and corporate-sponsored talents: career navigation, executive branding, and salary negotiation.</span>
-              </p>
+            </button>
 
-              <div class="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30 text-xs text-emerald-200 mb-6 font-sans">
-                <i class="fa-solid fa-calendar-check text-emerald-400 mr-1"></i>
-                <span class="lang lang-id"><strong>Format &amp; Tarif:</strong> 4 Sesi/Bulan atau per sesi (mulai Rp150rb) — <em>terbuka untuk nego</em></span>
-                <span class="lang lang-en"><strong>Format &amp; Rate:</strong> 4 Sessions/Mo or single session (from IDR 150K) — <em>negotiable</em></span>
+            <div id="panel-hr-chat-assistant" data-catalog-panel class="hidden border-t border-white/10 px-4 sm:px-6 pb-6 pt-5 bg-slate-950/45 space-y-5">
+              <!-- Deferred Click-to-Load YouTube Demo Facade (Right Below Title, Before Points) -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs font-display font-semibold text-white">
+                  <span><i class="fa-brands fa-youtube text-red-500 mr-1.5" aria-hidden="true"></i>
+                    <span class="lang lang-id">Video Demo: Asisten Chat AI untuk Business Owner &amp; Tim HR</span>
+                    <span class="lang lang-en">Demo Video: Company AI Chat Assistant for Business Owners &amp; HR</span>
+                  </span>
+                  <a href="https://www.youtube.com/watch?v=TPD2Ff6jZ6U" target="_blank" rel="noopener noreferrer" class="text-[11px] text-cyanCustom hover:underline">YouTube ↗</a>
+                </div>
+                <div class="aspect-video w-full max-w-2xl rounded-xl overflow-hidden border border-white/15 bg-slate-900 shadow-xl"
+                     data-yt-facade data-yt-defer
+                     data-yt-id="TPD2Ff6jZ6U"
+                     data-yt-title-id="Demo Asisten Chat AI Perusahaan untuk Business Owner & HR"
+                     data-yt-title-en="Company AI Chat Assistant Demo for Business Owners & HR"
+                     data-yt-badge-id="Demo Video"
+                     data-yt-badge-en="Demo Video"></div>
               </div>
 
-              <div class="space-y-2.5 text-xs text-slate-300 mb-8 border-t border-white/10 pt-4 font-sans">
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Audit CV, LinkedIn & Executive Narrative</span>
-                  <span class="lang lang-en">CV, LinkedIn & Executive Narrative Audit</span>
-                </div>
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Strategi Negosiasi Gaji & Transisi Karir</span>
-                  <span class="lang lang-en">Salary Negotiation & Career Transition</span>
-                </div>
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Dukungan Diskusi Asinkronus via WhatsApp</span>
-                  <span class="lang lang-en">Asynchronous WhatsApp Support</span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20saya%20ingin%20mendaftar%20paket%201-on-1%20Coaching." target="_blank" rel="noopener noreferrer"
-                 class="w-full py-3.5 px-4 rounded-xl font-display font-semibold text-xs uppercase tracking-wider text-center flex items-center justify-center space-x-2 bg-slate-800 hover:bg-emerald-600 text-white border border-white/10 transition-all transform hover:-translate-y-0.5">
-                <span>
-                  <span class="lang lang-id">Daftar Sesi Coaching ➔</span>
-                  <span class="lang lang-en">Book Coaching Session ➔</span>
-                </span>
-                <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
-              </a>
-            </div>
-          </div>
-
-          <!-- Service Card 5: Aviation English & Cabin Crew Prep -->
-          <div class="glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between border-t-4 border-t-sky-400 group" data-aos="fade-up" data-aos-delay="250">
-            <div>
-              <div class="w-14 h-14 rounded-2xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-plane-departure"></i>
-              </div>
-              <span class="text-xs font-bold font-display uppercase tracking-wider text-sky-400">Aviation Specialized Coaching</span>
-              <h3 class="font-serif text-2xl font-bold text-white mt-1 mb-3">Aviation English & Crew Prep</h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-4 font-sans">
-                <span class="lang lang-id">Pelatihan khusus bagi calon Cabin Crew & Ground Staff maskapai (Garuda, Lion Group, Emirates, Qatar Airways): grooming, mental aviasi, dan penguasaan Aviation English aktif.</span>
-                <span class="lang lang-en">Specialized coaching for Cabin Crew & Ground Staff candidates (methodology tested at Aeronef & Jogja Flight): personality grooming, aviation mindset, & active English.</span>
-              </p>
-
-              <div class="p-3 rounded-xl bg-sky-950/30 border border-sky-500/30 text-xs text-sky-200 mb-6 font-sans">
-                <i class="fa-solid fa-award text-sky-400 mr-1"></i>
-                <span class="lang lang-id"><strong>Rekam Jejak:</strong> 150+ Alumni Lolos Maskapai • Investasi fleksibel &amp; bisa dinegosiasikan</span>
-                <span class="lang lang-en"><strong>Track Record:</strong> 150+ Cadets Placed • Flexible &amp; negotiable coaching fees</span>
-              </div>
-
-              <div class="space-y-2.5 text-xs text-slate-300 mb-8 border-t border-white/10 pt-4 font-sans">
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Public Announcement (PA) & Pronunciation Drills</span>
-                  <span class="lang lang-en">PA Announcements & Accent Training</span>
-                </div>
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Simulasi Wawancara Maskapai Internasional</span>
-                  <span class="lang lang-en">International Airline Interview Drills</span>
-                </div>
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Evaluasi Grooming & Standar Persona Aviasi</span>
-                  <span class="lang lang-en">Grooming & Professional Persona Review</span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20saya%20ingin%20info%20kelas%20Aviation%20English%20dan%20Cabin%20Crew%20Prep." target="_blank" rel="noopener noreferrer"
-                 class="w-full py-3.5 px-4 rounded-xl font-display font-semibold text-xs uppercase tracking-wider text-center flex items-center justify-center space-x-2 bg-slate-800 hover:bg-sky-600 text-white border border-white/10 transition-all transform hover:-translate-y-0.5">
-                <span>
-                  <span class="lang lang-id">Konsultasi Program Aviasi ➔</span>
-                  <span class="lang lang-en">Aviation Prep Inquiry ➔</span>
-                </span>
-                <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
-              </a>
-            </div>
-          </div>
-
-          <!-- Service Card 6: Keynote Speaking & Guest Lecture -->
-          <div class="glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between border-t-4 border-t-amber-400 group" data-aos="fade-up" data-aos-delay="300">
-            <div>
-              <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
-                <i class="fa-solid fa-microphone"></i>
-              </div>
-              <span class="text-xs font-bold font-display uppercase tracking-wider text-amber-400">Keynote Speaking & Seminar</span>
-              <h3 class="font-serif text-2xl font-bold text-white mt-1 mb-3">Keynote Speaking & Seminar</h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-4 font-sans">
-                <span class="lang lang-id">Pembicara ahli untuk seminar korporat, konferensi nasional, dan webinar industri bertema Masa Depan Kerja (Future of Work), Otomasi HR, dan AI dalam Manajemen SDM.</span>
-                <span class="lang lang-en">Keynote speaker and lecturer for corporate town halls, national conferences, and industry summits on Future of Work, HR Automation, and AI in People Operations.</span>
-              </p>
-
-              <div class="p-3 rounded-xl bg-amber-950/30 border border-amber-500/30 text-xs text-amber-200 mb-6 font-sans">
-                <i class="fa-solid fa-landmark text-amber-400 mr-1"></i>
-                <span class="lang lang-id"><strong>Pengalaman:</strong> 100+ Institusi • Honorarium fleksibel &amp; terbuka untuk negosiasi</span>
-                <span class="lang lang-en"><strong>Track Record:</strong> 100+ Institutions • Flexible &amp; negotiable honorarium</span>
-              </div>
-
-              <div class="space-y-2.5 text-xs text-slate-300 mb-8 border-t border-white/10 pt-4 font-sans">
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Durasi 60-90 Menit / Sesi Interaktif</span>
-                  <span class="lang lang-en">60-90 Minute High-Impact Interactive Session</span>
-                </div>
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Format Fleksibel: Online (Zoom) atau Offline</span>
-                  <span class="lang lang-en">Flexible Format: Online Webinar or Onsite Stage</span>
-                </div>
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-check text-emerald-400"></i>
-                  <span class="lang lang-id">Materi & Studi Kasus Terpersonalisasi</span>
-                  <span class="lang lang-en">Custom Case Studies & Industry Takeaways</span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20saya%20ingin%20booking%20jadwal%20Speaking%20atau%20Seminar." target="_blank" rel="noopener noreferrer"
-                 class="w-full py-3.5 px-4 rounded-xl font-display font-semibold text-xs uppercase tracking-wider text-center flex items-center justify-center space-x-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold shadow-lg shadow-amber-500/25 transition-all transform hover:-translate-y-0.5">
-                <span>
-                  <span class="lang lang-id">Booking Jadwal Speaking ➔</span>
-                  <span class="lang lang-en">Book Speaking Schedule ➔</span>
-                </span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Service Card 7: English Public Speaking Coaching (Online & Offline) + 2-Video Slider -->
-          <div id="english-public-speaking" class="md:col-span-2 lg:col-span-3 glass-card p-6 sm:p-8 rounded-3xl border-t-4 border-t-cyanCustom bg-gradient-to-br from-slate-900/95 via-cardDark to-cyan-950/20 scroll-mt-24" data-aos="fade-up" data-aos-delay="320">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-              <div class="lg:col-span-6 space-y-4">
-                <div class="flex flex-wrap items-center gap-2.5">
-                  <div class="w-11 h-11 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyanCustom text-xl">
-                    <i class="fa-solid fa-comments" aria-hidden="true"></i>
-                  </div>
-                  <span class="text-xs font-bold font-display uppercase tracking-wider text-cyanCustom">Online &amp; Offline Coaching • SMA • Mahasiswa (Mawapres) • Pekerja</span>
-                </div>
-
-                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white leading-tight">
-                  English Public Speaking Coaching (Online &amp; Offline)
-                </h3>
-
+              <div class="space-y-4">
                 <p class="text-sm text-slate-300 leading-relaxed font-sans">
-                  <span class="lang lang-id">Pelatihan praktik public speaking bahasa Inggris terstruktur untuk <strong>Siswa SMA</strong> (lomba debat/speech &amp; presentasi), <strong>Mahasiswa</strong> (termasuk persiapan <strong>Mahasiswa Berprestasi / Mawapres</strong> &amp; konferensi), serta <strong>Pekerja &amp; Profesional</strong> (presentasi manajemen, rapat global, dan wawancara internasional).</span>
-                  <span class="lang lang-en">Structured English public speaking coaching for <strong>High School Students</strong> (speech/debate &amp; competitions), <strong>University Students</strong> (including <strong>Mawapres / Outstanding Student</strong> &amp; conference prep), and <strong>Working Professionals</strong> (executive presentations, global meetings, &amp; interviews).</span>
+                  <span class="lang lang-id">Asisten chat AI internal yang bisa langsung dipakai <strong>Business Owner maupun tim HR</strong>. Saat ada <strong>karyawan baru masuk (onboarding)</strong> mereka tidak bingung bertanya aturan dasar, dan ketika perusahaan merilis <strong>update aturan baru</strong>, semua orang di perusahaan langsung mendapatkan jawaban resmi yang sama dalam &lt;2 detik 24/7.</span>
+                  <span class="lang lang-en">Internal AI chat assistant ready for both <strong>Business Owners and HR teams</strong>. <strong>New hires during onboarding</strong> get instant clarity on company rules, and whenever <strong>new policies roll out</strong>, everyone stays aligned with accurate answers in &lt;2 seconds 24/7.</span>
                 </p>
 
-                <div class="p-3.5 rounded-xl bg-cyan-950/35 border border-cyan-500/35 text-xs text-cyan-100 font-sans space-y-1">
-                  <div>
-                    <i class="fa-solid fa-tags text-cyanCustom mr-1.5" aria-hidden="true"></i>
-                    <span class="lang lang-id"><strong>Skema Harga:</strong> 1-on-1 mulai <strong>Rp 150.000/sesi</strong> • Paket grup/kampus/sekolah fleksibel menyesuaikan kebutuhan.</span>
-                    <span class="lang lang-en"><strong>Pricing:</strong> 1-on-1 from <strong>IDR 150,000/session</strong> • Flexible group/campus/school packages tailored to your goals.</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-300 font-sans">
+                  <div class="flex items-start gap-2">
+                    <i class="fa-solid fa-check text-emerald-400 mt-0.5" aria-hidden="true"></i>
+                    <span class="lang lang-id">Onboarding karyawan baru &amp; update aturan kantor tanpa bingung</span>
+                    <span class="lang lang-en">Smooth new-hire onboarding &amp; clear policy updates</span>
                   </div>
-                  <div class="text-emerald-300">
-                    <i class="fa-solid fa-handshake-angle mr-1.5" aria-hidden="true"></i>
-                    <span class="lang lang-id">Harga fleksibel &amp; Mas Amdal sangat terbuka untuk negosiasi demi mencapai kesepakatan terbaik.</span>
-                    <span class="lang lang-en">Flexible pricing &amp; Mas Amdal is very open to negotiation to reach the best mutual agreement.</span>
+                  <div class="flex items-start gap-2">
+                    <i class="fa-solid fa-check text-emerald-400 mt-0.5" aria-hidden="true"></i>
+                    <span class="lang lang-id">Akses aman dibedakan sesuai jabatan (Staf / Manajer / HR)</span>
+                    <span class="lang lang-en">Safe role-based access (Staff / Manager / HR) — no salary leaks</span>
                   </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-300 font-sans">
-                  <div class="flex items-center space-x-2">
-                    <i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i>
-                    <span class="lang lang-id">Latihan Stage Presence &amp; Pronunciation</span>
-                    <span class="lang lang-en">Stage Presence &amp; Pronunciation</span>
+                  <div class="flex items-start gap-2">
+                    <i class="fa-solid fa-check text-emerald-400 mt-0.5" aria-hidden="true"></i>
+                    <span class="lang lang-id">10+ aturan SOP perusahaan &amp; tombol ajukan cuti/klaim 1-klik</span>
+                    <span class="lang lang-en">10+ custom company SOPs &amp; 1-click leave/claim request buttons</span>
                   </div>
-                  <div class="flex items-center space-x-2">
-                    <i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i>
-                    <span class="lang lang-id">Simulasi Q&amp;A &amp; Mawapres Jury Drill</span>
-                    <span class="lang lang-en">Live Q&amp;A &amp; Jury Panel Drills</span>
-                  </div>
-                  <div class="flex items-center space-x-2">
-                    <i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i>
-                    <span class="lang lang-id">Jadwal Fleksibel (Online / Offline)</span>
-                    <span class="lang lang-en">Flexible Online / Offline Schedule</span>
+                  <div class="flex items-start gap-2">
+                    <i class="fa-solid fa-check text-emerald-400 mt-0.5" aria-hidden="true"></i>
+                    <span class="lang lang-id">Semua pengajuan &amp; catatan otomatis masuk ke Google Sheets</span>
+                    <span class="lang lang-en">All requests &amp; logs sync automatically to Google Sheets</span>
                   </div>
                 </div>
 
-                <div class="pt-1">
-                  <a href="https://wa.me/6285395940406?text=Halo%20Mas%20Amdal%2C%20saya%20tertarik%20diskusi%20dan%20negosiasi%20program%20English%20Public%20Speaking%20Coaching%20(Online%20%2F%20Offline)." target="_blank" rel="noopener noreferrer"
-                     class="inline-flex items-center justify-center space-x-2 py-3.5 px-6 rounded-xl font-display font-semibold text-xs uppercase tracking-wider bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold shadow-lg transition-all transform hover:-translate-y-0.5">
-                    <span>
-                      <span class="lang lang-id">Konsultasi &amp; Nego English Public Speaking ➔</span>
-                      <span class="lang lang-en">Consult &amp; Negotiate English Coaching ➔</span>
-                    </span>
-                    <i class="fa-brands fa-whatsapp text-slate-950 text-sm" aria-hidden="true"></i>
+                <div class="p-3.5 rounded-xl bg-emerald-950/35 border border-emerald-500/35 text-xs font-sans">
+                  <div class="text-slate-300 font-semibold mb-0.5">
+                    <i class="fa-solid fa-coins text-emerald-400 mr-1.5" aria-hidden="true"></i>
+                    <span class="lang lang-id">Investasi Setup Lengkap: <strong class="text-emerald-300 text-sm">Mulai Rp 12.000.000 – Rp 25.000.000</strong></span>
+                    <span class="lang lang-en">Turnkey Setup Investment: <strong class="text-emerald-300 text-sm">From IDR 12,000,000 – 25,000,000</strong></span>
+                  </div>
+                  <p class="text-slate-400 text-[11px] italic">
+                    <span class="lang lang-id">Termasuk penyesuaian SOP internal &amp; training tim — harga fleksibel &amp; terbuka untuk negosiasi.</span>
+                    <span class="lang lang-en">Includes internal SOP setup &amp; team handover training — flexible &amp; open to negotiation.</span>
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap gap-2.5 pt-1">
+                  <a href="hr-chat-assistant-dashboard.html" target="_blank" rel="noopener noreferrer"
+                     class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-display font-semibold text-xs inline-flex items-center gap-2 shadow-lg transition-all">
+                    <i class="fa-solid fa-desktop" aria-hidden="true"></i>
+                    <span class="lang lang-id">Coba Simulasi Live UI ➔</span>
+                    <span class="lang lang-en">Try Live UI Simulator ➔</span>
+                  </a>
+                  <a href="stories.html#hr-chat-assistant"
+                     class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/15 font-display font-semibold text-xs inline-flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-book-open text-cyanCustom" aria-hidden="true"></i>
+                    <span class="lang lang-id">Studi Kasus</span>
+                    <span class="lang lang-en">Case Study</span>
+                  </a>
+                  <a href="https://wa.me/6285395940406?text=Halo%20Mas%20Amdal%2C%20saya%20sudah%20lihat%20demo%20Asisten%20Chat%20AI%20Perusahaan%20dan%20tertarik%20diskusi%20implementasi%20untuk%20tim%20kami." target="_blank" rel="noopener noreferrer"
+                     class="px-4 py-2.5 rounded-xl bg-blue-600/25 hover:bg-blue-600 text-cyan-200 hover:text-white border border-blue-400/40 font-display font-semibold text-xs inline-flex items-center gap-2 transition-all">
+                    <i class="fa-brands fa-whatsapp text-emerald-400" aria-hidden="true"></i>
+                    <span class="lang lang-id">Konsultasi &amp; Nego ➔</span>
+                    <span class="lang lang-en">Consult &amp; Negotiate ➔</span>
                   </a>
                 </div>
               </div>
+            </div>
+          </article>
 
-              <!-- 2-Video Click-to-Load YouTube Slider -->
-              <div class="lg:col-span-6" tabindex="0" aria-label="Video carousel dokumentasi English Public Speaking Coaching" data-yt-carousel data-slides='[{"id":"R9Pi-F6L7cw","titleId":"Coaching English Public Speaking Universitas Brawijaya","titleEn":"English Public Speaking Coaching — Universitas Brawijaya","captionId":"Dokumentasi sesi online pendampingan public speaking bahasa Inggris mahasiswa Universitas Brawijaya.","captionEn":"Online English public speaking coaching session for Universitas Brawijaya students."},{"id":"2sHSTzyCYPA","titleId":"Coaching English Public Speaking Mahasiswa Berprestasi Malang","titleEn":"English Public Speaking Coaching — Mawapres Malang","captionId":"Dokumentasi sesi online latihan presentasi ilmiah &amp; tanya jawab Mahasiswa Berprestasi Malang.","captionEn":"Online presentation &amp; jury Q&amp;A coaching session for Outstanding Students (Mawapres) in Malang."}]'>
-                <div class="aspect-video w-full rounded-2xl overflow-hidden border border-white/15 bg-slate-950 shadow-2xl" data-yt-stage></div>
-                <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
-                  <div class="min-w-0 flex-1">
-                    <div class="text-xs sm:text-sm font-display font-bold text-white truncate" data-yt-title>Coaching English Public Speaking Universitas Brawijaya</div>
-                    <div class="text-[11px] text-slate-400 truncate" data-yt-caption>Dokumentasi sesi online pendampingan public speaking bahasa Inggris mahasiswa Universitas Brawijaya.</div>
+          <!-- ITEM 2: HRIS, Payroll & Recruitment Automation Setup (Merged Advisory + Rate Card) -->
+          <article id="hr-tech-automation" data-catalog-item data-audience="business" data-open="false"
+                   class="glass-card rounded-2xl border border-white/10 hover:border-cyan-400/40 transition-all overflow-hidden scroll-mt-28">
+            <button type="button" data-catalog-trigger aria-expanded="false" aria-controls="panel-hr-tech-automation"
+                    class="w-full text-left px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanCustom">
+              <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyanCustom text-lg sm:text-xl shrink-0">
+                  <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold font-display text-cyanCustom mb-0.5">Turnkey Setup &amp; Fractional HR Tech</div>
+                  <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-snug">
+                    <span class="lang lang-id">HRIS, Payroll (PPh 21 TER), Recruitment &amp; EVP Setup</span>
+                    <span class="lang lang-en">HRIS, Payroll (PPh 21 TER), Recruitment &amp; EVP Setup</span>
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-300 line-clamp-1 mt-0.5 font-sans">
+                    <span class="lang lang-id">Otomasi HRIS 27-Sheet Zero-Macro, Recruitment &amp; MPP Hub, EVP Diagnostic, &amp; LMS Rp0 lisensi.</span>
+                    <span class="lang lang-en">27-Sheet Zero-Macro HRIS &amp; Payroll, Recruitment &amp; MPP Hub, EVP Diagnostic, &amp; zero-license LMS.</span>
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="hidden md:block text-right">
+                  <div class="text-xs font-bold text-cyanCustom font-display">Mulai Rp 15 jt</div>
+                  <div class="text-[11px] text-slate-400 font-sans">
+                    <span class="lang lang-id">One-Time • Nego</span>
+                    <span class="lang lang-en">One-Time • Negotiable</span>
                   </div>
-                  <div class="flex items-center gap-2 shrink-0">
-                    <button type="button" data-yt-prev aria-label="Previous video" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white border border-white/15 flex items-center justify-center transition-colors">
-                      <i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i>
-                    </button>
-                    <div class="flex items-center gap-1.5 px-1.5">
-                      <button type="button" data-yt-dot="0" aria-label="Slide 1" aria-current="true" class="h-2 rounded-full bg-cyanCustom w-6 transition-all"></button>
-                      <button type="button" data-yt-dot="1" aria-label="Slide 2" aria-current="false" class="h-2 rounded-full bg-slate-600 w-2.5 transition-all"></button>
-                    </div>
-                    <span class="text-[11px] font-display font-bold text-slate-300 tabular-nums" data-yt-counter>1/2</span>
-                    <button type="button" data-yt-next aria-label="Next video" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white border border-white/15 flex items-center justify-center transition-colors">
-                      <i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>
-                    </button>
+                </div>
+                <span class="px-3 py-2 rounded-xl bg-slate-800/90 border border-white/15 text-xs font-display font-semibold text-cyanCustom inline-flex items-center gap-1.5">
+                  <span data-label-open>
+                    <span class="lang lang-id">Lihat Detail</span>
+                    <span class="lang lang-en">View Details</span>
+                  </span>
+                  <span data-label-close class="hidden">
+                    <span class="lang lang-id">Tutup</span>
+                    <span class="lang lang-en">Close</span>
+                  </span>
+                  <i data-catalog-chevron class="fa-solid fa-chevron-down text-[11px] transition-transform duration-200" aria-hidden="true"></i>
+                </span>
+              </div>
+            </button>
+
+            <div id="panel-hr-tech-automation" data-catalog-panel class="hidden border-t border-white/10 px-4 sm:px-6 pb-6 pt-5 bg-slate-950/45 space-y-5">
+              <p class="text-sm text-slate-300 leading-relaxed font-sans">
+                <span class="lang lang-id">Setup sistem harga putus (one-time turnkey) maupun kemitraan Fractional Head of HR Tech: memangkas beban administrasi HR 30%–95% tanpa biaya langganan SaaS mahal, lengkap dengan handover &amp; pelatihan tim internal.</span>
+                <span class="lang lang-en">One-time turnkey setup or Fractional Head of HR Tech advisory: cuts HR admin overhead by 30%–95% with zero recurring SaaS vendor lock-in, complete with internal HR handover and training.</span>
+              </p>
+
+              <!-- 3 Live Proof Engines -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+                <div class="p-4 rounded-xl bg-slate-900/90 border border-emerald-500/30 flex flex-col justify-between gap-3">
+                  <div>
+                    <div class="font-bold text-emerald-400 font-display mb-1">1. HRIS &amp; Payroll (27 Modul)</div>
+                    <p class="text-slate-300 leading-relaxed font-sans">
+                      <span class="lang lang-id">Zero-Macro: PPh 21 TER, Pasal 17, BPJS, pesangon PP 35/2021, &amp; 33 aturan audit otomatis.</span>
+                      <span class="lang lang-en">Zero-Macro: PPh 21 TER, Pasal 17, BPJS, PP 35/2021 severance, &amp; 33 audit rules.</span>
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    <a href="hris-dashboard.html" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-2.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-300 font-display font-semibold text-[11px] text-center">Simulasi UI ➔</a>
+                    <a href="https://docs.google.com/spreadsheets/d/1pP88IkNPFuhmDDGQXu2AijxQprn5hrVNawwlZHRL9mg/preview" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-200 font-display font-semibold text-[11px] text-center">Sheets ↗</a>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-900/90 border border-cyan-500/30 flex flex-col justify-between gap-3">
+                  <div>
+                    <div class="font-bold text-cyan-400 font-display mb-1">2. Recruitment &amp; MPP Hub</div>
+                    <p class="text-slate-300 leading-relaxed font-sans">
+                      <span class="lang lang-id">10 Modul: Kuota MPP, SLA hari kerja, Talent Pool consent, &amp; generator undangan WA/Email.</span>
+                      <span class="lang lang-en">10 Modules: Annual MPP quota, working-day SLA, consent Talent Pool, &amp; WA/Email inviter.</span>
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    <a href="recruitment-dashboard.html" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-2.5 rounded-lg bg-cyan-600/20 hover:bg-cyan-600/35 border border-cyan-500/40 text-cyan-300 font-display font-semibold text-[11px] text-center">Simulasi UI ➔</a>
+                    <a href="https://docs.google.com/spreadsheets/d/1jEyWThrkrcBAh1gMRVEz1IpD3dTopV6L6Ar8SeBNOyA/preview" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-200 font-display font-semibold text-[11px] text-center">Sheets ↗</a>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-900/90 border border-purple-500/30 flex flex-col justify-between gap-3">
+                  <div>
+                    <div class="font-bold text-purple-300 font-display mb-1">3. EVP &amp; Culture Diagnostic</div>
+                    <p class="text-slate-300 leading-relaxed font-sans">
+                      <span class="lang lang-id">Ukur Credibility Gap, Give-Get Ratio, Voice of Employee (VoE), &amp; Priority Action Score.</span>
+                      <span class="lang lang-en">Measures Credibility Gap, Give-Get Ratio, Voice of Employee (VoE), &amp; Priority Action Score.</span>
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    <a href="evp-dashboard.html" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-2.5 rounded-lg bg-purple-600/20 hover:bg-purple-600/35 border border-purple-500/40 text-purple-200 font-display font-semibold text-[11px] text-center">Simulasi UI ➔</a>
+                    <a href="https://docs.google.com/spreadsheets/d/1bjEXI_uyu5ojFN9foBvKK7BhsLbYXDJkyymYlNb2fnc/preview" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-200 font-display font-semibold text-[11px] text-center">Sheets ↗</a>
                   </div>
                 </div>
               </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-purple-950/30 border border-purple-500/30">
+                <div class="text-xs font-sans">
+                  <div class="text-slate-300 font-semibold">
+                    <span class="lang lang-id">Investasi Turnkey Setup: <strong class="text-purple-300 text-sm">Mulai Rp 15.000.000 – Rp 35.000.000</strong></span>
+                    <span class="lang lang-en">Turnkey Setup Investment: <strong class="text-purple-300 text-sm">From IDR 15,000,000 – 35,000,000</strong></span>
+                  </div>
+                  <div class="text-slate-400 text-[11px] italic mt-0.5">
+                    <span class="lang lang-id">Bisa dinegosiasikan sesuai kompleksitas modul &amp; skala organisasi.</span>
+                    <span class="lang lang-en">Negotiable based on module complexity and organization scale.</span>
+                  </div>
+                </div>
+                <a href="https://wa.me/6285395940406?text=Halo%20Mas%20Amdal%2C%20saya%20tertarik%20diskusi%20setup%20sistem%20HRIS%20%2F%20Recruitment%20%2F%20EVP%20atau%20HR%20Tech%20Advisory." target="_blank" rel="noopener noreferrer"
+                   class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-display font-semibold text-xs inline-flex items-center justify-center gap-2 shrink-0 shadow-lg transition-all">
+                  <i class="fa-brands fa-whatsapp text-emerald-300" aria-hidden="true"></i>
+                  <span class="lang lang-id">Konsultasi Setup &amp; Nego ➔</span>
+                  <span class="lang lang-en">Consult Setup &amp; Negotiate ➔</span>
+                </a>
+              </div>
             </div>
-          </div>
+          </article>
+
+          <!-- ITEM 3: Career Clarity App -->
+          <article id="career-clarity" data-catalog-item data-audience="individual" data-open="false"
+                   class="glass-card rounded-2xl border border-white/10 hover:border-cyan-400/40 transition-all overflow-hidden scroll-mt-28">
+            <button type="button" data-catalog-trigger aria-expanded="false" aria-controls="panel-career-clarity"
+                    class="w-full text-left px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanCustom">
+              <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyanCustom text-lg sm:text-xl shrink-0">
+                  <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold font-display text-cyanCustom mb-0.5">AI Web Application • Flagship</div>
+                  <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-snug">Career Clarity App</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 line-clamp-1 mt-0.5 font-sans">
+                    <span class="lang lang-id">Audit CV otomatis standar ATS global, analisis Role Fit, &amp; rekomendasi celah kompetensi.</span>
+                    <span class="lang lang-en">Automated global ATS resume audit, Role Fit diagnostics, &amp; actionable competency gap fixes.</span>
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="hidden md:block text-right">
+                  <div class="text-xs font-bold text-emerald-300 font-display">
+                    <span class="lang lang-id">Akses Mandiri</span>
+                    <span class="lang lang-en">Self-Serve App</span>
+                  </div>
+                  <div class="text-[11px] text-slate-400 font-sans">Web App</div>
+                </div>
+                <span class="px-3 py-2 rounded-xl bg-slate-800/90 border border-white/15 text-xs font-display font-semibold text-cyanCustom inline-flex items-center gap-1.5">
+                  <span data-label-open>
+                    <span class="lang lang-id">Lihat Detail</span>
+                    <span class="lang lang-en">View Details</span>
+                  </span>
+                  <span data-label-close class="hidden">
+                    <span class="lang lang-id">Tutup</span>
+                    <span class="lang lang-en">Close</span>
+                  </span>
+                  <i data-catalog-chevron class="fa-solid fa-chevron-down text-[11px] transition-transform duration-200" aria-hidden="true"></i>
+                </span>
+              </div>
+            </button>
+
+            <div id="panel-career-clarity" data-catalog-panel class="hidden border-t border-white/10 px-4 sm:px-6 pb-6 pt-5 bg-slate-950/45">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 space-y-4">
+                  <p class="text-sm text-slate-300 leading-relaxed font-sans">
+                    <span class="lang lang-id">Audit CV otomatis terhadap standar Applicant Tracking System (ATS), analisis kesesuaian posisi (Role Fit Analysis), dan rekomendasi keyword semantik untuk menembus seleksi administrasi rekruter global.</span>
+                    <span class="lang lang-en">Automated ATS resume audit, job qualification alignment diagnostics, and AI-powered semantic keyword optimization to bypass recruiter ATS filters.</span>
+                  </p>
+                  <div class="space-y-2 text-xs text-slate-300 font-sans">
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i><span class="lang lang-id">Skor Relevansi Kata Kunci ATS Instan</span><span class="lang lang-en">Instant ATS Keyword Match Scoring</span></div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i><span class="lang lang-id">Rekomendasi Celah Kompetensi (Gap Analysis)</span><span class="lang lang-en">Actionable Competency Gap Fixes</span></div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i><span class="lang lang-id">100% Deterministik Bebas Halusinasi</span><span class="lang lang-en">Deterministic Logic &amp; Accurate Scoring</span></div>
+                  </div>
+                  <div class="pt-1">
+                    <a href="https://careerclarity-app.vercel.app/" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl font-display font-semibold text-xs uppercase tracking-wider bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg transition-all">
+                      <span class="lang lang-id">Gunakan Tools ATS Ini Sekarang ➔</span>
+                      <span class="lang lang-en">Use This ATS Tool Now ➔</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="lg:col-span-5 space-y-2">
+                  <div class="text-xs font-display font-bold text-white"><span class="text-red-500 mr-1">▶</span>Review: AI Rasa "Ordal" Industri</div>
+                  <p class="text-[11px] text-slate-400 italic font-sans">"Bukan sekadar perbaiki CV, tapi ngasih saran karir detail &amp; realistis persis kayak orang dalam industri."</p>
+                  <div class="aspect-video w-full rounded-xl overflow-hidden border border-white/15 bg-slate-900 shadow-lg"
+                       data-yt-facade data-yt-defer
+                       data-yt-id="o9I9-OQx9QI"
+                       data-yt-title-id="Testimoni Career Clarity AI"
+                       data-yt-title-en="Career Clarity AI User Review"
+                       data-yt-badge-id="Testimoni"
+                       data-yt-badge-en="Review"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ITEM 4: Job Apply AI -->
+          <article id="job-apply-ai" data-catalog-item data-audience="individual" data-open="false"
+                   class="glass-card rounded-2xl border border-white/10 hover:border-blue-400/40 transition-all overflow-hidden scroll-mt-28">
+            <button type="button" data-catalog-trigger aria-expanded="false" aria-controls="panel-job-apply-ai"
+                    class="w-full text-left px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanCustom">
+              <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-400 text-lg sm:text-xl shrink-0">
+                  <i class="fa-solid fa-file-signature" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold font-display text-blue-400 mb-0.5">Productivity Engine</div>
+                  <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-snug">Job Apply AI</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 line-clamp-1 mt-0.5 font-sans">
+                    <span class="lang lang-id">Generator cover letter kontekstual, pelacak pipeline lamaran, &amp; template outreach LinkedIn.</span>
+                    <span class="lang lang-en">Contextual cover letter generator, application pipeline tracker, &amp; LinkedIn outreach templates.</span>
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="hidden md:block text-right">
+                  <div class="text-xs font-bold text-blue-300 font-display">AI Toolkit</div>
+                  <div class="text-[11px] text-slate-400 font-sans">
+                    <span class="lang lang-id">Akses via WA</span>
+                    <span class="lang lang-en">Request Access</span>
+                  </div>
+                </div>
+                <span class="px-3 py-2 rounded-xl bg-slate-800/90 border border-white/15 text-xs font-display font-semibold text-cyanCustom inline-flex items-center gap-1.5">
+                  <span data-label-open>
+                    <span class="lang lang-id">Lihat Detail</span>
+                    <span class="lang lang-en">View Details</span>
+                  </span>
+                  <span data-label-close class="hidden">
+                    <span class="lang lang-id">Tutup</span>
+                    <span class="lang lang-en">Close</span>
+                  </span>
+                  <i data-catalog-chevron class="fa-solid fa-chevron-down text-[11px] transition-transform duration-200" aria-hidden="true"></i>
+                </span>
+              </div>
+            </button>
+
+            <div id="panel-job-apply-ai" data-catalog-panel class="hidden border-t border-white/10 px-4 sm:px-6 pb-6 pt-5 bg-slate-950/45 space-y-4">
+              <p class="text-sm text-slate-300 leading-relaxed font-sans">
+                <span class="lang lang-id">Generator surat lamaran (cover letter) otomatis yang disesuaikan dengan deskripsi pekerjaan target, manajemen pipeline lamaran kerja terpusat, dan generator pesan koneksi LinkedIn ke hiring manager.</span>
+                <span class="lang lang-en">Contextual cover letter generator customized for specific job postings, application pipeline tracker, and executive LinkedIn networking templates.</span>
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-slate-300 font-sans">
+                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i><span class="lang lang-id">Personalisasi Surat Lamaran Instan</span><span class="lang lang-en">Instant Contextual Cover Letters</span></div>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i><span class="lang lang-id">Pelacak Status Rekrutmen Terpusat</span><span class="lang lang-en">Centralized Job Application Tracker</span></div>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i><span class="lang lang-id">Template Cold Message Recruiter LinkedIn</span><span class="lang lang-en">Recruiter Outreach Templates</span></div>
+              </div>
+              <div>
+                <a href="https://wa.me/6285395940406?text=Halo%20Mas%20Amdal%2C%20saya%20tertarik%20mengakses%20Job%20Apply%20AI." target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 py-3 px-5 rounded-xl font-display font-semibold text-xs uppercase tracking-wider bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg transition-all">
+                  <span class="lang lang-id">Coba Job Apply AI ➔</span>
+                  <span class="lang lang-en">Try Job Apply AI ➔</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[11px]" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ITEM 5: HR Operations & KPI Bundle -->
+          <article id="hr-ops-bundle" data-catalog-item data-audience="business" data-open="false"
+                   class="glass-card rounded-2xl border border-white/10 hover:border-emerald-400/40 transition-all overflow-hidden scroll-mt-28">
+            <button type="button" data-catalog-trigger aria-expanded="false" aria-controls="panel-hr-ops-bundle"
+                    class="w-full text-left px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanCustom">
+              <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emeraldCustom text-lg sm:text-xl shrink-0">
+                  <i class="fa-solid fa-box-archive" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold font-display text-emerald-300 mb-0.5">Digital Toolkit • Ready to Use</div>
+                  <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-snug">HR Operations &amp; KPI Bundle</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 line-clamp-1 mt-0.5 font-sans">
+                    <span class="lang lang-id">50+ template spreadsheet KPI, Kirkpatrick 4-Level, matriks kompetensi, rubrik STAR, &amp; SOP HR.</span>
+                    <span class="lang lang-en">50+ ready-to-use HR spreadsheets, Kirkpatrick evaluation forms, competency matrices, &amp; SOPs.</span>
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="hidden md:block text-right">
+                  <div class="text-xs font-bold text-emerald-300 font-display">50+ Templates</div>
+                  <div class="text-[11px] text-slate-400 font-sans">Digital Bundle</div>
+                </div>
+                <span class="px-3 py-2 rounded-xl bg-slate-800/90 border border-white/15 text-xs font-display font-semibold text-cyanCustom inline-flex items-center gap-1.5">
+                  <span data-label-open>
+                    <span class="lang lang-id">Lihat Detail</span>
+                    <span class="lang lang-en">View Details</span>
+                  </span>
+                  <span data-label-close class="hidden">
+                    <span class="lang lang-id">Tutup</span>
+                    <span class="lang lang-en">Close</span>
+                  </span>
+                  <i data-catalog-chevron class="fa-solid fa-chevron-down text-[11px] transition-transform duration-200" aria-hidden="true"></i>
+                </span>
+              </div>
+            </button>
+
+            <div id="panel-hr-ops-bundle" data-catalog-panel class="hidden border-t border-white/10 px-4 sm:px-6 pb-6 pt-5 bg-slate-950/45 space-y-4">
+              <p class="text-sm text-slate-300 leading-relaxed font-sans">
+                <span class="lang lang-id">Paket 50+ template spreadsheet formula siap pakai, form asesmen Kirkpatrick Model, matriks leveling kompetensi, rubrik interview STAR, dan dokumen SOP operasional SDM.</span>
+                <span class="lang lang-en">Turnkey collection of 50+ standardized HR spreadsheets, Kirkpatrick training evaluation sheets, employee leveling matrices, and onboarding SOPs.</span>
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-slate-300 font-sans">
+                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i><span class="lang lang-id">Spreadsheet KPI &amp; Balanced Scorecard</span><span class="lang lang-en">KPI &amp; Balanced Scorecard Template</span></div>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i><span class="lang lang-id">Form Evaluasi Pelatihan Kirkpatrick 4-Level</span><span class="lang lang-en">Kirkpatrick 4-Level Evaluation Form</span></div>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i><span class="lang lang-id">BNSP Level 4 Training Needs Analysis (TNA)</span><span class="lang lang-en">BNSP Level 4 TNA Worksheets</span></div>
+              </div>
+              <div>
+                <a href="https://wa.me/6285395940406?text=Halo%20Mas%20Amdal%2C%20saya%20ingin%20meminta%20info%20HR%20Operations%20Starter%20Bundle." target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 py-3 px-5 rounded-xl font-display font-semibold text-xs uppercase tracking-wider bg-slate-800 hover:bg-emerald-600 text-white border border-white/15 transition-all">
+                  <i class="fa-brands fa-whatsapp text-emerald-400 text-sm" aria-hidden="true"></i>
+                  <span class="lang lang-id">Dapatkan Template Bundle ➔</span>
+                  <span class="lang lang-en">Get Template Bundle ➔</span>
+                </a>
+              </div>
+            </div>
+          </article>
 
         </div>
-
       </div>
     </section>
 
-    <!-- ==================== SECTION 3: KOLABORASI TRANSPARAN / RATE CARD ==================== -->
-    <section id="services-rates" class="py-20 lg:py-24 relative bg-cardDark/40 border-t border-white/5 scroll-mt-24">
-      <div class="max-w-[1180px] mx-auto px-5 sm:px-6 lg:px-8">
-        
-        <div class="max-w-3xl mb-14" data-aos="fade-up">
-          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-blue-600/20 border border-blue-500/30 text-xs font-bold uppercase tracking-wider text-cyanCustom font-display mb-3">
-            <i class="fa-solid fa-coins"></i>
-            <span class="lang lang-id">Kolaborasi Transparan & Rate Card</span>
-            <span class="lang lang-en">Transparent Collaboration & Rate Card</span>
+    <!-- ==================== GROUP 2: CORPORATE TRAINING, COACHING & MENTORSHIP ==================== -->
+    <section id="professional-services" data-catalog-group class="py-14 sm:py-16 relative scroll-mt-24 cv-auto">
+      <div class="max-w-[1040px] mx-auto px-5 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl mb-8">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-amber-500/20 border border-amber-500/30 text-xs font-bold uppercase tracking-wider text-amber-300 font-display mb-3">
+            <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+            <span class="lang lang-id">Grup 2 • Corporate Training, Coaching &amp; Mentorship</span>
+            <span class="lang lang-en">Group 2 • Corporate Training, Coaching &amp; Mentorship</span>
           </div>
-          <h2 class="font-serif text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold text-white leading-[1.2] mb-4">
-            <span class="lang lang-id">Referensi Investasi Layanan Kolaborasi Transparan.</span>
-            <span class="lang lang-en">Transparent Collaboration Investment Reference.</span>
+          <h2 class="font-serif text-[clamp(1.6rem,2.4vw,2.2rem)] font-bold text-white leading-[1.2] mb-2.5">
+            <span class="lang lang-id">Pelatihan Korporat, Speaking &amp; Program Coaching.</span>
+            <span class="lang lang-en">Corporate Training, Speaking &amp; Coaching Programs.</span>
           </h2>
-          <p class="text-[15px] sm:text-base text-slate-300 leading-[1.65] max-w-prose font-sans">
-            <span class="lang lang-id">Berikut adalah baseline referensi resmi investasi untuk coaching 1-on-1, <strong>English Public Speaking Coaching</strong>, corporate training, setup sistem HRIS &amp; AI, hingga speaking engagement. <strong>Seluruh harga bersifat fleksibel dan Mas Amdal sangat terbuka untuk negosiasi maupun diskusi</strong> demi mencapai kesepakatan terbaik.</span>
-            <span class="lang lang-en">Official reference baseline rates for 1-on-1 coaching, <strong>English Public Speaking Coaching</strong>, corporate training, HRIS &amp; AI system setup, and speaking engagements. <strong>All pricing is flexible and Mas Amdal is very open to negotiation and discussion</strong> to reach the best mutual agreement.</span>
+          <p class="text-sm sm:text-[15px] text-slate-300 leading-[1.6] max-w-prose font-sans">
+            <span class="lang lang-id">Seluruh harga merupakan referensi baseline yang fleksibel — Mas Amdal sangat terbuka untuk diskusi &amp; negosiasi sesuai kebutuhan Anda.</span>
+            <span class="lang lang-en">All rates are flexible baseline references — Mas Amdal is very open to budget discussions and tailored negotiation.</span>
           </p>
         </div>
 
-        <!-- Rate Card 6-Grid (3x2 Symmetrical) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          
-          <!-- Card 1: Coaching 1-on-1 -->
-          <div class="glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between border-t-4 border-t-emerald-400" data-aos="fade-up" data-aos-delay="50">
-            <div>
-              <div class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-display text-[10px] font-bold uppercase tracking-wider mb-2 border border-emerald-500/30">
-                Tiered Pricing
-              </div>
-              <h3 class="font-serif text-xl font-bold text-white mb-2">Career & Executive Coaching (1-on-1)</h3>
-              <p class="text-xs text-slate-300 leading-relaxed font-sans mb-5">
-                <span class="lang lang-id">Mentorship privat intensif yang disesuaikan dengan level karier Anda. Opsi paket bulanan (4 sesi) tersedia dengan harga khusus (nego). Untuk Corporate-Sponsored, tarif disesuaikan untuk cover pajak & administrasi B2B.</span>
-                <span class="lang lang-en">Intensive 1-on-1 mentorship tailored to your career stage. Monthly package options (4 sessions) available with special negotiable rates. For corporate-sponsored cohorts, rates include B2B tax & administration.</span>
-              </p>
+        <div class="space-y-3.5">
 
-              <div class="space-y-3 text-xs font-sans">
-                <div class="pb-2.5 border-b border-white/10">
-                  <div class="text-slate-400 text-[11px]">Fresh Grad / Junior:</div>
-                  <div class="font-bold text-white text-sm">Mulai Rp 150.000 <span class="text-[11px] font-normal text-slate-400">/ sesi</span></div>
+          <!-- ITEM 6: Corporate Training & ToT Workshop (BNSP Level 4) -->
+          <article id="corporate-training" data-catalog-item data-audience="business" data-open="false"
+                   class="glass-card rounded-2xl border border-white/10 hover:border-purple-400/40 transition-all overflow-hidden scroll-mt-28">
+            <button type="button" data-catalog-trigger aria-expanded="false" aria-controls="panel-corporate-training"
+                    class="w-full text-left px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanCustom">
+              <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-purple-500/20 border border-purple-400/40 flex items-center justify-center text-purple-300 text-lg sm:text-xl shrink-0">
+                  <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
                 </div>
-                <div class="pb-2.5 border-b border-white/10">
-                  <div class="text-slate-400 text-[11px]">Professional / Mid-Manager:</div>
-                  <div class="font-bold text-emerald-400 text-sm">Mulai Rp 500.000 <span class="text-[11px] font-normal text-slate-400">/ sesi</span></div>
-                </div>
-                <div>
-                  <div class="text-slate-400 text-[11px]">C-Level / BUMN:</div>
-                  <div class="font-bold text-white text-sm">Rp 2.000.000 - Rp 5.000.000 <span class="text-[11px] font-normal text-slate-400">/ sesi</span></div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 mb-0.5">
+                    <span class="text-[11px] font-bold font-display text-purple-300">BNSP Level 4 • Bundling Batch</span>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-[10px] font-display font-semibold text-amber-200">12 Modul • PDF</span>
+                  </div>
+                  <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-snug">Corporate Training &amp; ToT Workshop</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 line-clamp-1 mt-0.5 font-sans">
+                    <span class="lang lang-id">Pelatihan in-house flat-rate 1 batch (30+ peserta tanpa biaya tambahan) • Leadership, HR AI, Business English.</span>
+                    <span class="lang lang-en">Flat-rate in-house training (30+ participants with zero per-seat fees) • Leadership, HR AI, Business English.</span>
+                  </p>
                 </div>
               </div>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-white/10">
-              <a href="https://wa.me/6285395940406?text=Halo%20Mas%20Nugroho%2C%20saya%20tertarik%20untuk%20diskusi%20mengenai%20sesi%20Coaching%201-on-1.%20Bisa%20info%20jadwal%20dan%20detail%20paketnya%3F" target="_blank" rel="noopener noreferrer"
-                 class="w-full py-2.5 rounded-xl bg-blue-600/30 hover:bg-blue-600 text-cyanCustom hover:text-white border border-blue-500/40 font-display font-semibold text-xs text-center block transition-all">
-                <span class="lang lang-id">Diskusi & Nego Jadwal Coaching ➔</span>
-                <span class="lang lang-en">Discuss & Negotiate Coaching ➔</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 2: Corporate Training -->
-          <div class="glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between border-t-4 border-t-orange-400" data-aos="fade-up" data-aos-delay="100">
-            <div>
-              <div class="inline-block px-2.5 py-0.5 rounded-md bg-orange-500/20 text-orange-300 font-display text-[10px] font-bold uppercase tracking-wider mb-2 border border-orange-500/30">
-                Bundling Batch
-              </div>
-              <h3 class="font-serif text-xl font-bold text-white mb-2">Corporate Training & L&D</h3>
-              <p class="text-xs text-slate-300 leading-relaxed font-sans mb-4">
-                <span class="lang lang-id">Pelatihan In-house (Offline/Online). Sistem bundling 1 harga untuk 1 batch (maks 30 peserta). <strong>JIKA LEBIH DARI 30 PESERTA, HARGA TETAP SAMA</strong> (Flat Rate All-in tanpa tambahan biaya per kepala).</span>
-                <span class="lang lang-en">In-house corporate training (Offline/Online). Flat-rate bundling for 1 batch (up to 30 participants). <strong>IF MORE THAN 30 PARTICIPANTS, PRICE REMAINS THE SAME</strong> (Flat Rate All-in with no extra per-seat fees).</span>
-              </p>
-
-              <div class="p-3 rounded-xl bg-orange-950/30 border border-orange-500/30 text-xs mb-2">
-                <div class="text-slate-400 text-[11px] mb-1">Investasi Flat Rate All-in:</div>
-                <div class="font-bold text-orange-400 text-base">Rp 10.000.000 - Rp 25.000.000</div>
-                <div class="text-slate-400 text-[10px] mt-0.5">per batch (hingga 30+ peserta)</div>
-                <div class="text-emerald-300/90 text-[10px] mt-1 italic">
-                  <span class="lang lang-id">(Harga fleksibel &amp; sangat terbuka untuk negosiasi anggaran institusi/perusahaan)</span>
-                  <span class="lang lang-en">(Flexible pricing &amp; very open to negotiation to fit institutional budgets)</span>
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="hidden md:block text-right">
+                  <div class="text-xs font-bold text-purple-300 font-display">Rp 4 jt – 25 jt</div>
+                  <div class="text-[11px] text-slate-400 font-sans">
+                    <span class="lang lang-id">Per Batch • Nego</span>
+                    <span class="lang lang-en">Per Batch • Negotiable</span>
+                  </div>
                 </div>
+                <span class="px-3 py-2 rounded-xl bg-slate-800/90 border border-white/15 text-xs font-display font-semibold text-cyanCustom inline-flex items-center gap-1.5">
+                  <span data-label-open>
+                    <span class="lang lang-id">Lihat Detail</span>
+                    <span class="lang lang-en">View Details</span>
+                  </span>
+                  <span data-label-close class="hidden">
+                    <span class="lang lang-id">Tutup</span>
+                    <span class="lang lang-en">Close</span>
+                  </span>
+                  <i data-catalog-chevron class="fa-solid fa-chevron-down text-[11px] transition-transform duration-200" aria-hidden="true"></i>
+                </span>
               </div>
-            </div>
+            </button>
 
-            <div class="mt-6 pt-4 border-t border-white/10">
-              <a href="https://wa.me/6285395940406?text=Halo%20Mas%20Nugroho%2C%20perusahaan%20kami%20tertarik%20mengadakan%20In-house%20Training%2FWorkshop.%20Bisa%20minta%20dikirimkan%20katalog%20dan%20proposalnya%3F" target="_blank" rel="noopener noreferrer"
-                 class="w-full py-2.5 rounded-xl bg-blue-600/30 hover:bg-blue-600 text-cyanCustom hover:text-white border border-blue-500/40 font-display font-semibold text-xs text-center block transition-all">
-                <span class="lang lang-id">Request Proposal Training dan Nego ➔</span>
-                <span class="lang lang-en">Request Training Proposal ➔</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 3: HRIS & Payroll Architecture Setup -->
-          <div class="glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between border-t-4 border-t-purple-400" data-aos="fade-up" data-aos-delay="150">
-            <div>
-              <div class="inline-block px-2.5 py-0.5 rounded-md bg-purple-500/20 text-purple-300 font-display text-[10px] font-bold uppercase tracking-wider mb-2 border border-purple-500/30">
-                Project-Based
-              </div>
-              <h3 class="font-serif text-xl font-bold text-white mb-2">HRIS & Payroll Automation Setup</h3>
-              <p class="text-xs text-slate-300 leading-relaxed font-sans mb-4">
-                <span class="lang lang-id">Pembuatan & setup ekosistem HRIS 27-Sheet Zero Macro (PPh 21 TER, Cuti, BPJS, Dashboard). Sistem harga putus (one-time setup) + handover & training HR internal.</span>
-                <span class="lang lang-en">Full-lifecycle 27-Sheet Zero-Macro HRIS & Payroll ecosystem setup (PPh 21 TER, Leave Logs, BPJS, Dashboard). One-time turnkey setup + internal HR handover & training.</span>
-              </p>
-
-              <div class="p-3 rounded-xl bg-purple-950/30 border border-purple-500/30 text-xs mb-2">
-                <div class="text-slate-400 text-[11px] mb-1">Investasi Turnkey Project:</div>
-                <div class="font-bold text-purple-400 text-base">Mulai Rp 15.000.000 - Rp 35.000.000</div>
-                <div class="text-slate-400 text-[10px] mt-1 italic">
-                  <span class="lang lang-id">(Bisa dinegosiasikan menyesuaikan kompleksitas sistem)</span>
-                  <span class="lang lang-en">(Negotiable based on system architecture complexity)</span>
+            <div id="panel-corporate-training" data-catalog-panel class="hidden border-t border-white/10 px-4 sm:px-6 pb-6 pt-5 bg-slate-950/45">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 space-y-4">
+                  <p class="text-sm text-slate-300 leading-relaxed font-sans">
+                    <span class="lang lang-id">Pelatihan in-house interaktif (Offline/Online/Hybrid) bersertifikasi BNSP Level 4: Training of Trainers (ToT), kurikulum kompetensi, evaluasi Kirkpatrick L1–L4, hingga kapabilitas People Ops. Sistem <strong>bundling flat-rate 1 batch (maks 30 peserta) — jika lebih dari 30 peserta, harga tetap sama</strong>.</span>
+                    <span class="lang lang-en">Interactive BNSP Level 4 certified in-house training (Offline/Online/Hybrid): Training of Trainers (ToT), competency curriculum design, Kirkpatrick L1–L4 evaluations, and People Ops capability. <strong>Flat-rate bundling per batch (30+ participants, price remains the same with zero extra per-seat fees)</strong>.</span>
+                  </p>
+                  <div class="p-3.5 rounded-xl bg-purple-950/35 border border-purple-500/35 text-xs font-sans space-y-1">
+                    <div class="text-purple-200">
+                      <span class="lang lang-id"><strong>SME / Startup:</strong> Mulai Rp 4.000.000 • <strong>Corporate Flat-Rate Batch:</strong> Rp 10.000.000 – Rp 25.000.000</span>
+                      <span class="lang lang-en"><strong>SME / Startup:</strong> From IDR 4,000,000 • <strong>Corporate Flat-Rate Batch:</strong> IDR 10,000,000 – 25,000,000</span>
+                    </div>
+                    <div class="text-emerald-300/90 text-[11px] italic">
+                      <span class="lang lang-id">Harga fleksibel &amp; sangat terbuka untuk negosiasi anggaran institusi/perusahaan.</span>
+                      <span class="lang lang-en">Flexible pricing &amp; very open to negotiation to fit institutional budgets.</span>
+                    </div>
+                  </div>
+                  <div>
+                    <a href="https://wa.me/6285395940406?text=Halo%20Mas%20Amdal%2C%20perusahaan%20kami%20tertarik%20mengadakan%20In-house%20Training%2FWorkshop.%20Bisa%20minta%20katalog%20dan%20proposalnya%3F" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 py-3 px-5 rounded-xl font-display font-semibold text-xs uppercase tracking-wider bg-slate-800 hover:bg-purple-600 text-white border border-white/15 transition-all">
+                      <i class="fa-brands fa-whatsapp text-emerald-400 text-sm" aria-hidden="true"></i>
+                      <span class="lang lang-id">Request Proposal Training &amp; Nego ➔</span>
+                      <span class="lang lang-en">Request Training Proposal ➔</span>
+                    </a>
+                  </div>
                 </div>
-              </div>
-            </div>
 
-            <div class="mt-6 pt-4 border-t border-white/10">
-              <a href="https://wa.me/6285395940406?text=Halo%20Mas%20Nugroho%2C%20saya%20tertarik%20dengan%20sistem%20otomasi%20HRIS%20dan%20Payroll%20Zero-Macro%20Anda.%20Bisa%20jadwalkan%20meeting%20untuk%20konsultasi%20setup%3F" target="_blank" rel="noopener noreferrer"
-                 class="w-full py-2.5 rounded-xl bg-blue-600/30 hover:bg-blue-600 text-cyanCustom hover:text-white border border-blue-500/40 font-display font-semibold text-xs text-center block transition-all">
-                <span class="lang lang-id">Konsultasi Setup HRIS dan Nego ➔</span>
-                <span class="lang lang-en">Consult HRIS Setup & Nego ➔</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 3B: HR Chat Assistant & AI Helpdesk Setup -->
-          <div class="glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between border-t-4 border-t-emerald-400" data-aos="fade-up" data-aos-delay="180">
-            <div>
-              <div class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-display text-[10px] font-bold uppercase tracking-wider mb-2 border border-emerald-500/30">
-                Turnkey AI Setup
-              </div>
-              <h3 class="font-serif text-xl font-bold text-white mb-2">AI HR Chat Assistant & Helpdesk Setup</h3>
-              <p class="text-xs text-slate-300 leading-relaxed font-sans mb-4">
-                <span class="lang lang-id">Implementasi Employee Self-Service AI dengan proteksi Anti-Prompt Injection, deterministik RBAC 3-tingkat (Staff/Manager/HR), 10 SOP modul kustom, & integrasi tiket Google Sheets real-time.</span>
-                <span class="lang lang-en">Turnkey Employee Self-Service AI deployment featuring Anti-Prompt Injection, 3-tier deterministic RBAC (Staff/Manager/HR), 10 custom SOP modules, & live Google Sheets ticket queue.</span>
-              </p>
-
-              <div class="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30 text-xs mb-2">
-                <div class="text-slate-400 text-[11px] mb-1">Investasi Turnkey Solution:</div>
-                <div class="font-bold text-emerald-400 text-base">Mulai Rp 12.000.000 - Rp 25.000.000</div>
-                <div class="text-slate-400 text-[10px] mt-1 italic">
-                  <span class="lang lang-id">(Termasuk fine-tuning SOP internal &amp; training tim HR — harga terbuka untuk nego)</span>
-                  <span class="lang lang-en">(Includes internal SOP fine-tuning &amp; HR team training — open to negotiation)</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-white/10">
-              <a href="https://wa.me/6285395940406?text=Halo%20Mas%20Nugroho%2C%20saya%20tertarik%20dengan%20sistem%20HR%20Chat%20Assistant%20Self-Service%20dan%20Helpdesk%20ini.%20Bisa%20jadwalkan%20diskusi%20implementasi%3F" target="_blank" rel="noopener noreferrer"
-                 class="w-full py-2.5 rounded-xl bg-emerald-600/30 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/40 font-display font-semibold text-xs text-center block transition-all">
-                <span class="lang lang-id">Konsultasi AI Helpdesk dan Nego ➔</span>
-                <span class="lang lang-en">Consult AI Helpdesk & Nego ➔</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 4: Speaking / Keynote / Panelist -->
-          <div class="glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between border-t-4 border-t-blue-400" data-aos="fade-up" data-aos-delay="200">
-            <div>
-              <div class="inline-block px-2.5 py-0.5 rounded-md bg-blue-500/20 text-blue-300 font-display text-[10px] font-bold uppercase tracking-wider mb-2 border border-blue-500/30">
-                Per Session
-              </div>
-              <h3 class="font-serif text-xl font-bold text-white mb-2">Speaking / Keynote / Panelist</h3>
-              <p class="text-xs text-slate-300 leading-relaxed font-sans mb-5">
-                <span class="lang lang-id">Pengisi acara / pembicara dengan durasi 60-120 menit untuk konferensi, seminar korporat, townhall, dan webinar.</span>
-                <span class="lang lang-en">Keynote speaker, panelist, or guest speaker with 60-120 minute sessions for corporate townhalls, national summits, and webinars.</span>
-              </p>
-
-              <div class="space-y-3 text-xs font-sans">
-                <div class="pb-2.5 border-b border-white/10">
-                  <div class="text-slate-400 text-[11px]">Corporate & Gov:</div>
-                  <div class="font-bold text-white text-sm">Rp 3.000.000 - Rp 8.000.000</div>
-                </div>
-                <div>
-                  <div class="text-slate-400 text-[11px]">Non-Profit & Edu:</div>
-                  <div class="font-bold text-blue-400 text-sm">Rp 1.000.000 - Rp 2.000.000</div>
-                  <div class="text-emerald-300/90 text-[10px] mt-1 italic">
-                    <span class="lang lang-id">(Terbuka untuk negosiasi &amp; penyesuaian anggaran acara)</span>
-                    <span class="lang lang-en">(Open to negotiation &amp; event budget adjustments)</span>
+                <!-- Executive Document Mockup Card: Trainer Profile & Syllabus Catalog -->
+                <div class="lg:col-span-5 rounded-2xl bg-[#0F172A] border border-amber-400/35 overflow-hidden shadow-xl">
+                  <div class="px-3.5 py-2.5 bg-[#0F172A] border-b border-amber-400/30 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0" aria-hidden="true"></span>
+                      <span class="text-[10px] font-display font-bold uppercase tracking-wider text-amber-300 truncate">Official Catalog • 12 Modules</span>
+                    </div>
+                    <span class="px-1.5 py-0.5 rounded bg-blue-600/25 border border-blue-400/40 text-[10px] font-display font-bold text-cyanCustom shrink-0">PDF</span>
+                  </div>
+                  <div class="p-4 bg-gradient-to-b from-[#0F172A] to-slate-950 space-y-3">
+                    <div>
+                      <div class="font-serif text-base font-bold text-white leading-snug">Trainer Profile &amp; Syllabus Catalog</div>
+                      <p class="text-[11px] text-slate-300 mt-0.5 font-sans">Nugroho Amdal, S.S., CI. • Certified Instructor BNSP Level 4</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1.5 text-[11px] text-slate-200 font-sans">
+                      <div class="px-2 py-1.5 rounded-lg bg-slate-900/90 border border-white/10 truncate"><i class="fa-solid fa-crown text-amber-300 mr-1" aria-hidden="true"></i>Leadership &amp; ToT</div>
+                      <div class="px-2 py-1.5 rounded-lg bg-slate-900/90 border border-white/10 truncate"><i class="fa-solid fa-microchip text-cyanCustom mr-1" aria-hidden="true"></i>Technical/Digital &amp; HR AI</div>
+                      <div class="px-2 py-1.5 rounded-lg bg-slate-900/90 border border-white/10 truncate"><i class="fa-solid fa-comments text-emerald-400 mr-1" aria-hidden="true"></i>Soft Skills &amp; Business English</div>
+                      <div class="px-2 py-1.5 rounded-lg bg-slate-900/90 border border-white/10 truncate"><i class="fa-solid fa-people-group text-purple-300 mr-1" aria-hidden="true"></i>Team Building</div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                      <button type="button" data-syllabus-preview data-track-event="syllabus_catalog_preview" data-track-target="products_syllabus_preview"
+                              class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-display font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-lg transition-all cursor-pointer">
+                        <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                        <span class="lang lang-id">Pratinjau Dokumen</span>
+                        <span class="lang lang-en">Preview Document</span>
+                      </button>
+                      <a href="https://drive.google.com/file/d/1EoJEW8vu1aJrkAT1aTf7LKw8d2il33fw/view?usp=sharing" target="_blank" rel="noopener noreferrer"
+                         data-track-event="syllabus_catalog_open" data-track-target="products_syllabus_pdf"
+                         class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-cyan-400/40 font-display font-semibold text-[11px] flex items-center justify-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-file-pdf text-cyanCustom" aria-hidden="true"></i>
+                        <span class="lang lang-id">Buka / Unduh PDF ↗</span>
+                        <span class="lang lang-en">Open / Download ↗</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
+          </article>
 
-            <div class="mt-6 pt-4 border-t border-white/10">
-              <a href="https://wa.me/6285395940406?text=Halo%20Mas%20Nugroho%2C%20kami%20ingin%20mengundang%20Anda%20sebagai%20pembicara%20di%20acara%20kami.%20Apakah%20bisa%20cek%20ketersediaan%20jadwal%3F" target="_blank" rel="noopener noreferrer"
-                 class="w-full py-2.5 rounded-xl bg-blue-600/30 hover:bg-blue-600 text-cyanCustom hover:text-white border border-blue-500/40 font-display font-semibold text-xs text-center block transition-all">
-                <span class="lang lang-id">Cek Jadwal Speaking dan Nego ➔</span>
-                <span class="lang lang-en">Check Speaking Availability ➔</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Card 5: English Public Speaking Coaching (Online & Offline) -->
-          <div class="glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between border-t-4 border-t-cyanCustom" data-aos="fade-up" data-aos-delay="240">
-            <div>
-              <div class="inline-block px-2.5 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 font-display text-[10px] font-bold uppercase tracking-wider mb-2 border border-cyan-500/30">
-                1-on-1 &amp; Group Coaching
+          <!-- ITEM 7: Talent Up Career Development Bootcamp -->
+          <article id="talent-up-bootcamp" data-catalog-item data-audience="individual" data-open="false"
+                   class="glass-card rounded-2xl border border-white/10 hover:border-amber-400/40 transition-all overflow-hidden scroll-mt-28">
+            <button type="button" data-catalog-trigger aria-expanded="false" aria-controls="panel-talent-up-bootcamp"
+                    class="w-full text-left px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanCustom">
+              <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-gold text-lg sm:text-xl shrink-0">
+                  <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold font-display text-gold mb-0.5">Bootcamp Intensif • Lifetime Access</div>
+                  <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-snug">Talent Up Career Development Bootcamp</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 line-clamp-1 mt-0.5 font-sans">
+                    <span class="lang lang-id">Mentorship sekali bayar seumur hidup: audit CV ATS &amp; LinkedIn mingguan + strategi kerja remote global.</span>
+                    <span class="lang lang-en">Pay-once lifetime career mentorship: weekly ATS CV &amp; LinkedIn audits + global remote job strategy.</span>
+                  </p>
+                </div>
               </div>
-              <h3 class="font-serif text-xl font-bold text-white mb-2">English Public Speaking Coaching</h3>
-              <p class="text-xs text-slate-300 leading-relaxed font-sans mb-4">
-                <span class="lang lang-id">Pelatihan public speaking bahasa Inggris (Online &amp; Offline) untuk <strong>Siswa SMA, Mahasiswa (Mawapres)</strong>, hingga <strong>Pekerja/Profesional</strong>.</span>
-                <span class="lang lang-en">English public speaking coaching (Online &amp; Offline) for <strong>High Schoolers, University Students (Mawapres)</strong>, &amp; <strong>Professionals</strong>.</span>
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="hidden md:block text-right">
+                  <div class="text-xs font-bold text-amber-300 font-display">Lifetime Access</div>
+                  <div class="text-[11px] text-slate-400 font-sans">1,150+ Alumni</div>
+                </div>
+                <span class="px-3 py-2 rounded-xl bg-slate-800/90 border border-white/15 text-xs font-display font-semibold text-cyanCustom inline-flex items-center gap-1.5">
+                  <span data-label-open>
+                    <span class="lang lang-id">Lihat Detail</span>
+                    <span class="lang lang-en">View Details</span>
+                  </span>
+                  <span data-label-close class="hidden">
+                    <span class="lang lang-id">Tutup</span>
+                    <span class="lang lang-en">Close</span>
+                  </span>
+                  <i data-catalog-chevron class="fa-solid fa-chevron-down text-[11px] transition-transform duration-200" aria-hidden="true"></i>
+                </span>
+              </div>
+            </button>
+
+            <div id="panel-talent-up-bootcamp" data-catalog-panel class="hidden border-t border-white/10 px-4 sm:px-6 pb-6 pt-5 bg-slate-950/45">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 space-y-4">
+                  <p class="text-sm text-slate-300 leading-relaxed font-sans">
+                    <span class="lang lang-id">Program intensif komprehensif bagi Fresh Graduate, Career Switcher, dan penyintas PHK: rekonstruksi CV berstandar ATS, personal branding LinkedIn, mock interview bersama praktisi HR global, dan strategi tembus kerja remote lintas negara.</span>
+                    <span class="lang lang-en">Comprehensive career intensive for Fresh Graduates, Job Seekers, &amp; Layoff Survivors: ATS resume overhaul, executive LinkedIn branding, live mock interviews with global HR, and cross-border remote career strategy.</span>
+                  </p>
+                  <div class="p-3 rounded-xl bg-amber-950/30 border border-amber-500/30 text-xs text-amber-200 font-sans">
+                    <i class="fa-solid fa-infinity text-gold mr-1.5" aria-hidden="true"></i>
+                    <span class="lang lang-id"><strong>Mentorship Sekali Bayar:</strong> Didampingi seumur hidup hingga lolos karir impian.</span>
+                    <span class="lang lang-en"><strong>Pay-Once Lifetime Access:</strong> Continuous mentorship until you land your dream role.</span>
+                  </div>
+                  <div class="space-y-2 text-xs text-slate-300 font-sans">
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i><span class="lang lang-id">Audit CV &amp; LinkedIn 1-on-1 Mingguan</span><span class="lang lang-en">Weekly 1-on-1 CV &amp; LinkedIn Audits</span></div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i><span class="lang lang-id">Simulasi Mock Interview dengan HR Global</span><span class="lang lang-en">Live Mock Interviews with Global HR</span></div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i><span class="lang lang-id">Akses Komunitas &amp; Peluang Karir Eksklusif</span><span class="lang lang-en">Exclusive Job Board &amp; Alumni Network</span></div>
+                  </div>
+                  <div class="pt-1">
+                    <a href="https://talentup.myscalev.com/careerdevelopment" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 py-3 px-5 rounded-xl font-display font-semibold text-xs uppercase tracking-wider bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold shadow-lg transition-all">
+                      <span class="lang lang-id">Daftar Mentorship Sekali Bayar ➔</span>
+                      <span class="lang lang-en">Join Lifetime Mentorship ➔</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="lg:col-span-5 space-y-2">
+                  <div class="text-xs font-display font-bold text-white"><span class="text-red-500 mr-1">▶</span>Bukti Nyata: Kebanjiran Tawaran Kerja &lt; 2 Bulan</div>
+                  <p class="text-[11px] text-slate-400 italic font-sans">"Awalnya ekspektasi 3 bulan, ternyata di bawah 2 bulan udah dapet kerja sampai nolak-nolak tawaran interview lain!"</p>
+                  <div class="aspect-video w-full rounded-xl overflow-hidden border border-white/15 bg-slate-900 shadow-lg"
+                       data-yt-facade data-yt-defer
+                       data-yt-id="-oqf20U85gs"
+                       data-yt-title-id="Testimoni Talent Up Career Development Bootcamp"
+                       data-yt-title-en="Talent Up Career Bootcamp Alumni Testimonial"
+                       data-yt-badge-id="Testimoni"
+                       data-yt-badge-en="Alumni Story"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ITEM 8: 1-on-1 Career & Executive Coaching (Merged Rate Card) -->
+          <article id="executive-coaching" data-catalog-item data-audience="business individual" data-open="false"
+                   class="glass-card rounded-2xl border border-white/10 hover:border-emerald-400/40 transition-all overflow-hidden scroll-mt-28">
+            <button type="button" data-catalog-trigger aria-expanded="false" aria-controls="panel-executive-coaching"
+                    class="w-full text-left px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanCustom">
+              <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emeraldCustom text-lg sm:text-xl shrink-0">
+                  <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold font-display text-emeraldCustom mb-0.5">Private 1-on-1 • Tiered Pricing</div>
+                  <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-snug">1-on-1 Career &amp; Executive Coaching</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 line-clamp-1 mt-0.5 font-sans">
+                    <span class="lang lang-id">Pendampingan privat untuk Fresh Grad, Profesional, hingga C-Level/BUMN (BLUF &amp; negosiasi strategis).</span>
+                    <span class="lang lang-en">Private 1-on-1 coaching from Fresh Graduates and Managers to C-Level/SOE leaders (BLUF &amp; negotiation).</span>
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="hidden md:block text-right">
+                  <div class="text-xs font-bold text-emerald-300 font-display">Mulai Rp 150 rb</div>
+                  <div class="text-[11px] text-slate-400 font-sans">
+                    <span class="lang lang-id">Per Sesi • Nego</span>
+                    <span class="lang lang-en">Per Session • Nego</span>
+                  </div>
+                </div>
+                <span class="px-3 py-2 rounded-xl bg-slate-800/90 border border-white/15 text-xs font-display font-semibold text-cyanCustom inline-flex items-center gap-1.5">
+                  <span data-label-open>
+                    <span class="lang lang-id">Lihat Detail</span>
+                    <span class="lang lang-en">View Details</span>
+                  </span>
+                  <span data-label-close class="hidden">
+                    <span class="lang lang-id">Tutup</span>
+                    <span class="lang lang-en">Close</span>
+                  </span>
+                  <i data-catalog-chevron class="fa-solid fa-chevron-down text-[11px] transition-transform duration-200" aria-hidden="true"></i>
+                </span>
+              </div>
+            </button>
+
+            <div id="panel-executive-coaching" data-catalog-panel class="hidden border-t border-white/10 px-4 sm:px-6 pb-6 pt-5 bg-slate-950/45 space-y-4">
+              <p class="text-sm text-slate-300 leading-relaxed font-sans">
+                <span class="lang lang-id">Pendampingan privat intensif yang disesuaikan dengan level karier Anda: audit CV/LinkedIn &amp; narasi eksekutif, negosiasi gaji, transisi karier, hingga Executive Presence &amp; BLUF Framework. Opsi paket bulanan (4 sesi) tersedia dengan harga khusus.</span>
+                <span class="lang lang-en">Intensive 1-on-1 mentorship tailored to your career stage: CV/LinkedIn &amp; executive narrative audit, salary negotiation, career transitions, and Executive Presence / BLUF Framework. Monthly 4-session packages available.</span>
               </p>
-
-              <div class="space-y-3 text-xs font-sans">
-                <div class="pb-2.5 border-b border-white/10">
-                  <div class="text-slate-400 text-[11px]">1-on-1 Privat (SMA / Mahasiswa / Pekerja):</div>
-                  <div class="font-bold text-cyanCustom text-sm">Mulai Rp 150.000 <span class="text-[11px] font-normal text-slate-400">/ sesi</span></div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-sans">
+                <div class="p-3.5 rounded-xl bg-slate-900/90 border border-white/10">
+                  <div class="text-slate-400 text-[11px]">Fresh Grad / Junior</div>
+                  <div class="font-bold text-white text-sm mt-0.5">Mulai Rp 150.000 <span class="text-[11px] font-normal text-slate-400">/ sesi</span></div>
                 </div>
-                <div>
-                  <div class="text-slate-400 text-[11px]">Paket Grup / Sekolah / Kampus / Tim:</div>
-                  <div class="font-bold text-white text-sm">
-                    <span class="lang lang-id">Fleksibel Menyesuaikan Kebutuhan</span>
-                    <span class="lang lang-en">Flexible Tailored Packages</span>
+                <div class="p-3.5 rounded-xl bg-slate-900/90 border border-emerald-500/30">
+                  <div class="text-slate-400 text-[11px]">Professional / Mid-Manager</div>
+                  <div class="font-bold text-emerald-400 text-sm mt-0.5">Mulai Rp 500.000 <span class="text-[11px] font-normal text-slate-400">/ sesi</span></div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/90 border border-white/10">
+                  <div class="text-slate-400 text-[11px]">C-Level / BUMN (Corporate)</div>
+                  <div class="font-bold text-white text-sm mt-0.5">Rp 2.000.000 – 5.000.000 <span class="text-[11px] font-normal text-slate-400">/ sesi</span></div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span class="text-xs text-emerald-300/90 italic font-sans">
+                  <span class="lang lang-id">Dukungan WhatsApp asinkronus • Paket bulanan &amp; tarif terbuka untuk negosiasi.</span>
+                  <span class="lang lang-en">Async WhatsApp support • Monthly bundles &amp; rates are negotiable.</span>
+                </span>
+                <a href="https://wa.me/6285395940406?text=Halo%20Mas%20Amdal%2C%20saya%20tertarik%20diskusi%20sesi%201-on-1%20Career%20%2F%20Executive%20Coaching." target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 py-2.5 px-5 rounded-xl font-display font-semibold text-xs uppercase tracking-wider bg-slate-800 hover:bg-emerald-600 text-white border border-white/15 transition-all">
+                  <i class="fa-brands fa-whatsapp text-emerald-400 text-sm" aria-hidden="true"></i>
+                  <span class="lang lang-id">Diskusi &amp; Nego Jadwal Coaching ➔</span>
+                  <span class="lang lang-en">Discuss &amp; Book Coaching ➔</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ITEM 9: English Public Speaking Coaching (Online & Offline) + 2-Video Slider -->
+          <article id="english-public-speaking" data-catalog-item data-audience="business individual" data-open="false"
+                   class="glass-card rounded-2xl border border-white/10 hover:border-cyan-400/40 transition-all overflow-hidden scroll-mt-28">
+            <button type="button" data-catalog-trigger aria-expanded="false" aria-controls="panel-english-public-speaking"
+                    class="w-full text-left px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanCustom">
+              <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyanCustom text-lg sm:text-xl shrink-0">
+                  <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 mb-0.5">
+                    <span class="text-[11px] font-bold font-display text-cyanCustom">Online &amp; Offline • SMA • Mahasiswa • Pekerja</span>
+                    <span class="px-2 py-0.5 rounded-full bg-red-500/20 border border-red-400/30 text-[10px] font-display font-semibold text-red-200">2 Video</span>
                   </div>
-                  <div class="text-emerald-300/90 text-[10px] mt-1 italic">
-                    <span class="lang lang-id">(Harga fleksibel &amp; sangat terbuka untuk negosiasi)</span>
-                    <span class="lang lang-en">(Flexible rates &amp; very open to negotiation)</span>
+                  <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-snug">English Public Speaking Coaching</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 line-clamp-1 mt-0.5 font-sans">
+                    <span class="lang lang-id">Latihan public speaking bahasa Inggris (lomba SMA, Mawapres kampus, hingga presentasi kerja global).</span>
+                    <span class="lang lang-en">English public speaking drills for high schoolers, Mawapres students, &amp; working professionals.</span>
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="hidden md:block text-right">
+                  <div class="text-xs font-bold text-cyanCustom font-display">Mulai Rp 150 rb</div>
+                  <div class="text-[11px] text-slate-400 font-sans">
+                    <span class="lang lang-id">1-on-1 / Grup • Nego</span>
+                    <span class="lang lang-en">1-on-1 / Group • Nego</span>
+                  </div>
+                </div>
+                <span class="px-3 py-2 rounded-xl bg-slate-800/90 border border-white/15 text-xs font-display font-semibold text-cyanCustom inline-flex items-center gap-1.5">
+                  <span data-label-open>
+                    <span class="lang lang-id">Lihat Detail</span>
+                    <span class="lang lang-en">View Details</span>
+                  </span>
+                  <span data-label-close class="hidden">
+                    <span class="lang lang-id">Tutup</span>
+                    <span class="lang lang-en">Close</span>
+                  </span>
+                  <i data-catalog-chevron class="fa-solid fa-chevron-down text-[11px] transition-transform duration-200" aria-hidden="true"></i>
+                </span>
+              </div>
+            </button>
+
+            <div id="panel-english-public-speaking" data-catalog-panel class="hidden border-t border-white/10 px-4 sm:px-6 pb-6 pt-5 bg-slate-950/45">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-6 space-y-4">
+                  <p class="text-sm text-slate-300 leading-relaxed font-sans">
+                    <span class="lang lang-id">Pelatihan praktik public speaking bahasa Inggris terstruktur untuk <strong>Siswa SMA</strong> (lomba debat/speech &amp; presentasi), <strong>Mahasiswa</strong> (termasuk persiapan <strong>Mahasiswa Berprestasi / Mawapres</strong> &amp; konferensi), serta <strong>Pekerja &amp; Profesional</strong> (presentasi manajemen, rapat global, dan wawancara internasional).</span>
+                    <span class="lang lang-en">Structured English public speaking coaching for <strong>High School Students</strong> (speech/debate &amp; competitions), <strong>University Students</strong> (including <strong>Mawapres / Outstanding Student</strong> &amp; conference prep), and <strong>Working Professionals</strong> (executive presentations, global meetings, &amp; interviews).</span>
+                  </p>
+                  <div class="p-3.5 rounded-xl bg-cyan-950/35 border border-cyan-500/35 text-xs text-cyan-100 font-sans space-y-1">
+                    <div>
+                      <i class="fa-solid fa-tags text-cyanCustom mr-1.5" aria-hidden="true"></i>
+                      <span class="lang lang-id"><strong>Skema Harga:</strong> 1-on-1 mulai <strong>Rp 150.000/sesi</strong> • Paket grup/kampus/sekolah fleksibel.</span>
+                      <span class="lang lang-en"><strong>Pricing:</strong> 1-on-1 from <strong>IDR 150,000/session</strong> • Flexible group/campus/school packages.</span>
+                    </div>
+                    <div class="text-emerald-300 text-[11px] italic">
+                      <span class="lang lang-id">Harga fleksibel &amp; Mas Amdal sangat terbuka untuk negosiasi demi mencapai kesepakatan terbaik.</span>
+                      <span class="lang lang-en">Flexible pricing &amp; Mas Amdal is very open to negotiation to reach the best mutual agreement.</span>
+                    </div>
+                  </div>
+                  <div class="space-y-2 text-xs text-slate-300 font-sans">
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i><span class="lang lang-id">Latihan Stage Presence &amp; Pronunciation</span><span class="lang lang-en">Stage Presence &amp; Pronunciation</span></div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i><span class="lang lang-id">Simulasi Q&amp;A &amp; Mawapres Jury Drill</span><span class="lang lang-en">Live Q&amp;A &amp; Jury Panel Drills</span></div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i><span class="lang lang-id">Jadwal Fleksibel (Online / Offline)</span><span class="lang lang-en">Flexible Online / Offline Schedule</span></div>
+                  </div>
+                  <div class="pt-1">
+                    <a href="https://wa.me/6285395940406?text=Halo%20Mas%20Amdal%2C%20saya%20tertarik%20diskusi%20dan%20negosiasi%20program%20English%20Public%20Speaking%20Coaching%20(Online%20%2F%20Offline)." target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 py-3 px-5 rounded-xl font-display font-semibold text-xs uppercase tracking-wider bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold shadow-lg transition-all">
+                      <span class="lang lang-id">Konsultasi &amp; Nego English Coaching ➔</span>
+                      <span class="lang lang-en">Consult &amp; Negotiate English Coaching ➔</span>
+                      <i class="fa-brands fa-whatsapp text-slate-950 text-sm" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- 2-Video Click-to-Load YouTube Slider (Deferred until Expanded) -->
+                <div class="lg:col-span-6" tabindex="0" aria-label="Video carousel dokumentasi English Public Speaking Coaching" data-yt-carousel data-yt-defer data-slides='[{"id":"R9Pi-F6L7cw","titleId":"Coaching English Public Speaking Universitas Brawijaya","titleEn":"English Public Speaking Coaching — Universitas Brawijaya","captionId":"Dokumentasi sesi online pendampingan public speaking bahasa Inggris mahasiswa Universitas Brawijaya.","captionEn":"Online English public speaking coaching session for Universitas Brawijaya students."},{"id":"2sHSTzyCYPA","titleId":"Coaching English Public Speaking Mahasiswa Berprestasi Malang","titleEn":"English Public Speaking Coaching — Mawapres Malang","captionId":"Dokumentasi sesi online latihan presentasi ilmiah &amp; tanya jawab Mahasiswa Berprestasi Malang.","captionEn":"Online presentation &amp; jury Q&amp;A coaching session for Outstanding Students (Mawapres) in Malang."}]'>
+                  <div class="aspect-video w-full rounded-xl overflow-hidden border border-white/15 bg-slate-950 shadow-xl" data-yt-stage></div>
+                  <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+                    <div class="min-w-0 flex-1">
+                      <div class="text-xs sm:text-sm font-display font-bold text-white truncate" data-yt-title>Coaching English Public Speaking Universitas Brawijaya</div>
+                      <div class="text-[11px] text-slate-400 truncate" data-yt-caption>Dokumentasi sesi online pendampingan public speaking bahasa Inggris mahasiswa Universitas Brawijaya.</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button type="button" data-yt-prev aria-label="Previous video" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white border border-white/15 flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i>
+                      </button>
+                      <div class="flex items-center gap-1.5 px-1.5">
+                        <button type="button" data-yt-dot="0" aria-label="Slide 1" aria-current="true" class="h-2 rounded-full bg-cyanCustom w-6 transition-all"></button>
+                        <button type="button" data-yt-dot="1" aria-label="Slide 2" aria-current="false" class="h-2 rounded-full bg-slate-600 w-2.5 transition-all"></button>
+                      </div>
+                      <span class="text-[11px] font-display font-bold text-slate-300 tabular-nums" data-yt-counter>1/2</span>
+                      <button type="button" data-yt-next aria-label="Next video" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white border border-white/15 flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
+          </article>
 
-            <div class="mt-6 pt-4 border-t border-white/10">
-              <a href="https://wa.me/6285395940406?text=Halo%20Mas%20Amdal%2C%20saya%20ingin%20konsultasi%20dan%20negosiasi%20program%20English%20Public%20Speaking%20Coaching." target="_blank" rel="noopener noreferrer"
-                 class="w-full py-2.5 rounded-xl bg-cyan-600/30 hover:bg-cyan-600 text-cyan-200 hover:text-white border border-cyan-500/40 font-display font-semibold text-xs text-center block transition-all">
-                <span class="lang lang-id">Diskusi &amp; Nego English Coaching ➔</span>
-                <span class="lang lang-en">Discuss &amp; Negotiate English Coaching ➔</span>
-              </a>
+          <!-- ITEM 10: Aviation English & Cabin Crew Prep -->
+          <article id="aviation-english" data-catalog-item data-audience="individual" data-open="false"
+                   class="glass-card rounded-2xl border border-white/10 hover:border-sky-400/40 transition-all overflow-hidden scroll-mt-28">
+            <button type="button" data-catalog-trigger aria-expanded="false" aria-controls="panel-aviation-english"
+                    class="w-full text-left px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanCustom">
+              <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-400 text-lg sm:text-xl shrink-0">
+                  <i class="fa-solid fa-plane-departure" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold font-display text-sky-400 mb-0.5">Aviation Specialized • 150+ Alumni</div>
+                  <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-snug">Aviation English &amp; Cabin Crew Prep</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 line-clamp-1 mt-0.5 font-sans">
+                    <span class="lang lang-id">Persiapan panel interview maskapai, PA pronunciation, &amp; grooming (Aeronef &amp; Jogja Flight track record).</span>
+                    <span class="lang lang-en">Airline panel interview drills, PA pronunciation, &amp; grooming (Aeronef &amp; Jogja Flight track record).</span>
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="hidden md:block text-right">
+                  <div class="text-xs font-bold text-sky-300 font-display">
+                    <span class="lang lang-id">Fleksibel</span>
+                    <span class="lang lang-en">Flexible</span>
+                  </div>
+                  <div class="text-[11px] text-slate-400 font-sans">
+                    <span class="lang lang-id">Bisa Nego</span>
+                    <span class="lang lang-en">Negotiable</span>
+                  </div>
+                </div>
+                <span class="px-3 py-2 rounded-xl bg-slate-800/90 border border-white/15 text-xs font-display font-semibold text-cyanCustom inline-flex items-center gap-1.5">
+                  <span data-label-open>
+                    <span class="lang lang-id">Lihat Detail</span>
+                    <span class="lang lang-en">View Details</span>
+                  </span>
+                  <span data-label-close class="hidden">
+                    <span class="lang lang-id">Tutup</span>
+                    <span class="lang lang-en">Close</span>
+                  </span>
+                  <i data-catalog-chevron class="fa-solid fa-chevron-down text-[11px] transition-transform duration-200" aria-hidden="true"></i>
+                </span>
+              </div>
+            </button>
+
+            <div id="panel-aviation-english" data-catalog-panel class="hidden border-t border-white/10 px-4 sm:px-6 pb-6 pt-5 bg-slate-950/45 space-y-4">
+              <p class="text-sm text-slate-300 leading-relaxed font-sans">
+                <span class="lang lang-id">Pelatihan khusus bagi calon Cabin Crew &amp; Ground Staff maskapai (Garuda, Lion Group, Emirates, Qatar Airways): grooming, mental aviasi, dan penguasaan Aviation English aktif.</span>
+                <span class="lang lang-en">Specialized coaching for Cabin Crew &amp; Ground Staff candidates (methodology tested at Aeronef &amp; Jogja Flight): personality grooming, aviation mindset, &amp; active English.</span>
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-slate-300 font-sans">
+                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i><span class="lang lang-id">Public Announcement (PA) &amp; Pronunciation Drills</span><span class="lang lang-en">PA Announcements &amp; Accent Training</span></div>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i><span class="lang lang-id">Simulasi Wawancara Maskapai Internasional</span><span class="lang lang-en">International Airline Interview Drills</span></div>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i><span class="lang lang-id">Evaluasi Grooming &amp; Standar Persona Aviasi</span><span class="lang lang-en">Grooming &amp; Professional Persona Review</span></div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs text-sky-200 font-sans">
+                  <i class="fa-solid fa-award text-sky-400 mr-1" aria-hidden="true"></i>
+                  <span class="lang lang-id">150+ alumni terbina • Investasi fleksibel &amp; bisa dinegosiasikan.</span>
+                  <span class="lang lang-en">150+ cadets guided • Flexible &amp; negotiable coaching fees.</span>
+                </span>
+                <a href="https://wa.me/6285395940406?text=Halo%20Mas%20Amdal%2C%20saya%20ingin%20info%20kelas%20Aviation%20English%20dan%20Cabin%20Crew%20Prep." target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 py-2.5 px-5 rounded-xl font-display font-semibold text-xs uppercase tracking-wider bg-slate-800 hover:bg-sky-600 text-white border border-white/15 transition-all">
+                  <i class="fa-brands fa-whatsapp text-emerald-400 text-sm" aria-hidden="true"></i>
+                  <span class="lang lang-id">Konsultasi Program Aviasi ➔</span>
+                  <span class="lang lang-en">Aviation Prep Inquiry ➔</span>
+                </a>
+              </div>
             </div>
-          </div>
+          </article>
+
+          <!-- ITEM 11: Keynote Speaking, Seminar & Webinar (Merged Rate Card) -->
+          <article id="keynote-speaking" data-catalog-item data-audience="business" data-open="false"
+                   class="glass-card rounded-2xl border border-white/10 hover:border-amber-400/40 transition-all overflow-hidden scroll-mt-28">
+            <button type="button" data-catalog-trigger aria-expanded="false" aria-controls="panel-keynote-speaking"
+                    class="w-full text-left px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanCustom">
+              <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 text-lg sm:text-xl shrink-0">
+                  <i class="fa-solid fa-microphone" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold font-display text-amber-400 mb-0.5">Per Session • 100+ Institutions</div>
+                  <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-snug">Keynote Speaking, Seminar &amp; Webinar</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 line-clamp-1 mt-0.5 font-sans">
+                    <span class="lang lang-id">Pembicara 60–120 menit untuk korporasi, kampus, &amp; konferensi: Future of Work, AI HR, &amp; Karier Global.</span>
+                    <span class="lang lang-en">60–120 min keynote speaker for enterprises, universities, &amp; summits on Future of Work &amp; HR AI.</span>
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="hidden md:block text-right">
+                  <div class="text-xs font-bold text-amber-300 font-display">Rp 1 jt – 8 jt</div>
+                  <div class="text-[11px] text-slate-400 font-sans">
+                    <span class="lang lang-id">Per Sesi • Nego</span>
+                    <span class="lang lang-en">Per Session • Nego</span>
+                  </div>
+                </div>
+                <span class="px-3 py-2 rounded-xl bg-slate-800/90 border border-white/15 text-xs font-display font-semibold text-cyanCustom inline-flex items-center gap-1.5">
+                  <span data-label-open>
+                    <span class="lang lang-id">Lihat Detail</span>
+                    <span class="lang lang-en">View Details</span>
+                  </span>
+                  <span data-label-close class="hidden">
+                    <span class="lang lang-id">Tutup</span>
+                    <span class="lang lang-en">Close</span>
+                  </span>
+                  <i data-catalog-chevron class="fa-solid fa-chevron-down text-[11px] transition-transform duration-200" aria-hidden="true"></i>
+                </span>
+              </div>
+            </button>
+
+            <div id="panel-keynote-speaking" data-catalog-panel class="hidden border-t border-white/10 px-4 sm:px-6 pb-6 pt-5 bg-slate-950/45 space-y-4">
+              <p class="text-sm text-slate-300 leading-relaxed font-sans">
+                <span class="lang lang-id">Pembicara ahli untuk seminar korporat, townhall, konferensi nasional, dan kuliah tamu (60–120 menit, Online atau Offline) bertema Future of Work, Otomasi HR, AI dalam Manajemen SDM, serta Kesiapan Karier Global.</span>
+                <span class="lang lang-en">Keynote speaker, panelist, and guest lecturer (60–120 mins, Online or Onsite) for corporate townhalls, national summits, and universities on Future of Work, HR Automation, AI in People Ops, and Global Career Readiness.</span>
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-sans">
+                <div class="p-3.5 rounded-xl bg-slate-900/90 border border-white/10">
+                  <div class="text-slate-400 text-[11px]">Corporate &amp; Government</div>
+                  <div class="font-bold text-white text-sm mt-0.5">Rp 3.000.000 – Rp 8.000.000</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/90 border border-blue-500/30">
+                  <div class="text-slate-400 text-[11px]">University, Non-Profit &amp; Edu</div>
+                  <div class="font-bold text-blue-300 text-sm mt-0.5">Rp 1.000.000 – Rp 2.000.000</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs text-emerald-300/90 italic font-sans">
+                  <span class="lang lang-id">Honorarium fleksibel &amp; sangat terbuka untuk penyesuaian anggaran acara.</span>
+                  <span class="lang lang-en">Flexible honorarium &amp; open to event budget adjustments.</span>
+                </span>
+                <a href="https://wa.me/6285395940406?text=Halo%20Mas%20Amdal%2C%20kami%20ingin%20mengundang%20Anda%20sebagai%20pembicara%20di%20acara%20kami.%20Bisa%20cek%20ketersediaan%20jadwal%3F" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 py-2.5 px-5 rounded-xl font-display font-semibold text-xs uppercase tracking-wider bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold shadow-lg transition-all">
+                  <span class="lang lang-id">Booking Jadwal Speaking &amp; Nego ➔</span>
+                  <span class="lang lang-en">Book Speaking Schedule ➔</span>
+                </a>
+              </div>
+            </div>
+          </article>
 
         </div>
 
-        <!-- Ketentuan & Catatan Rate Card Transparan -->
-        <div class="mt-12 p-6 sm:p-7 rounded-2xl bg-cardDark/80 border border-white/10 text-xs sm:text-sm text-slate-300 space-y-2 font-sans" data-aos="fade-up">
+        <!-- Ketentuan & Syarat Kolaborasi Layanan (Compact Reference Box) -->
+        <div class="mt-10 p-5 sm:p-6 rounded-2xl bg-cardDark/80 border border-white/10 text-xs sm:text-sm text-slate-300 space-y-1.5 font-sans">
           <div class="font-bold font-display uppercase tracking-wider text-slate-200 mb-2">
-            <i class="fa-solid fa-circle-info text-sky-400 mr-1.5"></i>
-            <span class="lang lang-id">Ketentuan & Syarat Kolaborasi Layanan:</span>
-            <span class="lang lang-en">Collaboration Terms & Booking Policies:</span>
+            <i class="fa-solid fa-circle-info text-sky-400 mr-1.5" aria-hidden="true"></i>
+            <span class="lang lang-id">Ketentuan &amp; Fleksibilitas Kolaborasi Layanan:</span>
+            <span class="lang lang-en">Collaboration Terms &amp; Flexible Booking Policy:</span>
           </div>
-          <p class="lang lang-id">• Seluruh investasi di atas merupakan baseline acuan resmi. <strong>Mas Amdal sangat terbuka untuk berdiskusi dan negosiasi harga di semua layanan</strong> agar sesuai dengan skala audiens, kustomisasi materi, durasi acara, dan anggaran Anda.</p>
-          <p class="lang lang-en">• All listed figures represent baseline reference rates. <strong>Mas Amdal is very open to budget discussions and negotiation across every service</strong> to match your audience scale, custom curriculum depth, event duration, and goals.</p>
-          <p class="lang lang-id">• Untuk penugasan luar kota (di luar area Surabaya & sekitarnya), biaya transportasi, akomodasi, dan konsumsi ditanggung oleh pihak pengundang.</p>
-          <p class="lang lang-en">• For travel outside greater Surabaya, necessary flights/trains, accommodation, and per diem meals are covered by the host organization.</p>
-          <p class="lang lang-id">• Pemesanan jadwal dapat dikonfirmasi langsung melalui WhatsApp resmi (+62 853-9594-0406) atau email nugrohoamdal@gmail.com minimal 14 hari sebelum acara.</p>
-          <p class="lang lang-en">• Schedule confirmations can be secured directly via official WhatsApp (+62 853-9594-0406) or email nugrohoamdal@gmail.com at least 14 days in advance.</p>
+          <p class="lang lang-id">• Seluruh nominal di atas merupakan baseline acuan resmi. <strong>Mas Amdal sangat terbuka untuk berdiskusi dan negosiasi harga di semua layanan</strong> agar sesuai dengan skala audiens, kustomisasi materi, dan anggaran Anda.</p>
+          <p class="lang lang-en">• All listed figures are baseline reference rates. <strong>Mas Amdal is very open to budget discussions and negotiation across every service</strong> to match your audience scale, custom scope, and goals.</p>
+          <p class="lang lang-id">• Untuk penugasan luar kota (di luar Surabaya &amp; sekitarnya), biaya transportasi, akomodasi, dan konsumsi ditanggung oleh pihak pengundang.</p>
+          <p class="lang lang-en">• For onsite engagements outside greater Surabaya, flights/trains, accommodation, and per diem meals are covered by the host organization.</p>
+          <p class="lang lang-id">• Konfirmasi jadwal dapat dilakukan via WhatsApp (+62 853-9594-0406) atau email nugrohoamdal@gmail.com minimal 14 hari sebelum acara.</p>
+          <p class="lang lang-en">• Schedule confirmations can be arranged via WhatsApp (+62 853-9594-0406) or email nugrohoamdal@gmail.com at least 14 days in advance.</p>
         </div>
 
       </div>
@@ -1916,6 +1972,7 @@
   <!-- ==================== ZERO-COOKIE TELEMETRY & ASISTEN MAS AMDAL ==================== -->
   <script src="assets/js/analytics-hook.js" defer></script>
   <script src="assets/js/yt-carousel.js" defer></script>
+  <script src="assets/js/products-catalog.js" defer></script>
   <script src="assets/js/syllabus-modal.js" defer></script>
   <script src="assets/js/assistant-widget.js?v=2.3" defer></script>
 </body>

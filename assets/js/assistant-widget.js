@@ -1196,8 +1196,17 @@ const CLOUD_RUN_ENDPOINT = 'https://backend-assistant-one.vercel.app';
     }
   }
 
+  let widgetBooted = false;
+  function ensureWidgetBooted() {
+    if (widgetBooted) return;
+    widgetBooted = true;
+    injectStyles();
+    createWidgetDOM();
+  }
+
   // Global Function for external trigger
   window.openAmdalAssistant = function (initialPrompt) {
+    ensureWidgetBooted();
     toggleChat(true);
     if (initialPrompt && typeof initialPrompt === 'string') {
       setTimeout(() => {
@@ -1206,14 +1215,18 @@ const CLOUD_RUN_ENDPOINT = 'https://backend-assistant-one.vercel.app';
     }
   };
 
-  // Initialize once DOM is ready
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      injectStyles();
-      createWidgetDOM();
-    });
+  // Defer widget DOM mount until browser is idle to protect FCP/TBT on initial open
+  function scheduleIdleBoot() {
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(ensureWidgetBooted, { timeout: 2200 });
+    } else {
+      setTimeout(ensureWidgetBooted, 1200);
+    }
+  }
+
+  if (document.readyState === 'complete') {
+    scheduleIdleBoot();
   } else {
-    injectStyles();
-    createWidgetDOM();
+    window.addEventListener('load', scheduleIdleBoot, { once: true });
   }
 })();

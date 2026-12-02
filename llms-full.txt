@@ -103,8 +103,11 @@
 - **Interactive Live Simulator:** https://nugrohoamdalportfolio.dpdns.org/evp-dashboard.html
 
 ### 4.4. HR Chat Assistant & Employee Helpdesk Orchestration Engine
+- **Target Use Cases (HR & Business Owners):** Designed for both People Ops teams and Business Owners — eliminates new-hire onboarding confusion and keeps every employee aligned whenever company rules or SOP policies are updated.
 - **Technology Stack:** Tailwind CSS, Alpine.js, Deterministic Regex Pre-Filters, RBAC Multi-Tier Kernel, Google Sheets Real-Time Sync.
 - **Core Modules:** 400-char Anti-Prompt Injection Input Guard, 3-Tier Role-Based Access Control (Staff Tier 1, Manager Tier 2, HR Lead Tier 3), 10 Master SOP Policies (POL-01 to POL-10: Cuti Tahunan, Izin Sakit, PP 35/2021 Statutory Special Leave, Kacamata/Medical, BPJS & Paklaring, SPPD Travel, Office Hours, KPI & Promotion, Hiring SLA, Salary Scales & SP1-SP3), 1-Click Action Cards, Live Google Sheets Approval Queue & Security Audit Log.
+- **Feature Demo Video (YouTube):** https://www.youtube.com/watch?v=TPD2Ff6jZ6U
+- **Catalog & Turnkey Pricing:** https://nugrohoamdalportfolio.dpdns.org/products.html#hr-chat-assistant
 - **Interactive Live Simulator:** https://nugrohoamdalportfolio.dpdns.org/hr-chat-assistant-dashboard.html
 - **Case Study Deep Dive:** https://nugrohoamdalportfolio.dpdns.org/stories.html#hr-chat-assistant
 
