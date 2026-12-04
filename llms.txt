@@ -77,6 +77,7 @@ This section serves as the unified catalog combining production AI applications,
 
 5. **Corporate Training & L&D Workshop (ToT BNSP Level 4):**
    - In-house corporate training and certified Training of Trainers (ToT) programs for corporate enterprises, startups, and higher education institutions.
+   - Cross-Industry Training Track Record: Aviation (PT Angkasa Pura II, InJourney Airports, Aeronef, Jogja Flight), **Hospitality & Manufacturing** (pre-deployment workforce training at TEI Recruitment for **Saudi Arabia, Qatar, Turkey, Romania, and Slovakia**), Corporate Tech, and Higher Education.
    - Features: BNSP Level 4 Instructional Design, Kirkpatrick 4-Level Evaluation Framework, Flexible Delivery (Online, In-Person, or Hybrid).
    - **Official Trainer Profile & Syllabus Catalog (12 Modules • 4 Pillars):** Covers *Leadership & ToT*, *Technical/Digital & HR AI*, *Soft Skills & Business English*, and *Team Building*.
    - **Trainer Profile & Syllabus Catalog (PDF / Preview):** https://drive.google.com/file/d/1EoJEW8vu1aJrkAT1aTf7LKw8d2il33fw/view?usp=sharing

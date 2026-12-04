@@ -32,7 +32,7 @@ Versatile Human Resources, People Operations, and Learning & Development (L&D) p
 - **Executive Reporting & Training Cost Optimization:** Prepared recurring headcount, time-to-fill, turnover, and retention analytics presented directly to C-level leaders for headcount planning, and designed an internal facilitator development model that saved 40% in external training costs.
 
 ### Learning and Development (L&D) Specialist | TEI Recruitment
-*Apr 2024 - Jan 2025 | Indonesia (International Client Scope: Europe & Middle East | Manufacturing, Automotive, Hospitality & Healthcare) | Cross-Timezone Remote*
+*Apr 2024 - Jan 2025 | Indonesia (International Client Scope: Middle East & Europe — Saudi Arabia, Qatar, Turkey, Romania, & Slovakia | Hospitality, Manufacturing, Automotive & Healthcare) | Cross-Timezone Remote*
 - **Trainer Leadership & Program Delivery:** Led and coordinated a team of 5 to 7 trainers across time zones (~4 online classes per trainer), delivering structured onboarding and mentoring programs that improved trainee performance scores by 20% and 3-month retention by 30%.
 - **Competency Curricula & 100+ IDPs:** Created competency-based training modules, assessment rubrics, and Individual Development Plans (IDPs) for 100+ trainees, evaluating learning outcomes using pre/post assessments and the Kirkpatrick model.
 - **Zero-Cost Internal LMS Architecture:** Built a custom internal Learning Management System (LMS) from scratch using Google Workspace (Sheets, Slides, Forms, Apps Script) and Zoom to manage trainer onboarding, curriculum delivery, and trainee progress tracking without paid LMS licensing.

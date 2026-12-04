@@ -534,6 +534,9 @@
     .levitate-right {
       animation: floatLevitateB 6.2s ease-in-out 0.8s infinite;
     }
+    .levitate-cta {
+      animation: floatLevitateA 6.8s ease-in-out 1.4s infinite;
+    }
 
     #amdalOrbitCanvas {
       display: block;
@@ -660,7 +663,7 @@
           <span class="lang lang-id">Kredensial</span><span class="lang lang-en">Credentials</span>
         </a>
         <a href="products.html" onclick="handleNavClick(event, 'products.html')" class="text-[13px] font-medium whitespace-nowrap text-gray-300 hover:text-white transition-colors duration-200 py-1">
-          <span class="lang lang-id">Produk &amp; Service</span><span class="lang lang-en">Products &amp; Services</span>
+          <span class="lang lang-id">Training &amp; Produk</span><span class="lang lang-en">Training &amp; Products</span>
         </a>
         <a href="stories.html" onclick="handleNavClick(event, 'stories.html')" class="text-[13px] font-medium whitespace-nowrap text-gray-300 hover:text-white transition-colors duration-200 py-1">
           <span class="lang lang-id">Cerita &amp; Insight</span><span class="lang lang-en">Stories</span>
@@ -732,7 +735,7 @@
         <span class="lang lang-id">Ekosistem Talent Up</span><span class="lang lang-en">Talent Up Spotlight</span>
       </a>
       <a href="products.html" class="block px-3 py-2 text-sm font-medium text-cyan-300 hover:text-white hover:bg-gray-800/80 rounded-lg transition-colors" onclick="handleNavClick(event, 'products.html')">
-        <span class="lang lang-id">Produk &amp; Service</span><span class="lang lang-en">Products &amp; Services</span>
+        <span class="lang lang-id">Training &amp; Produk</span><span class="lang lang-en">Training &amp; Products</span>
       </a>
       <a href="stories.html" class="block px-3 py-2 text-sm font-medium text-cyan-300 hover:text-white hover:bg-gray-800/80 rounded-lg transition-colors" onclick="handleNavClick(event, 'stories.html')">
         <span class="lang lang-id">Cerita Solusi &amp; Insight Karir</span><span class="lang lang-en">Stories &amp; Career Insights</span>
@@ -787,10 +790,10 @@
             <span class="lang lang-en">Global HR (26 Countries) • Certified Instructor (CI) BNSP Level 4 • HR Technology Workflow Architect</span>
           </div>
 
-          <!-- Compact Mobile Portrait Window with Left & Right Levitating Editorial Pills -->
-          <div id="mobileOrbitWindow" class="relative w-full h-[250px] sm:h-[280px] pointer-events-none select-none">
-            <!-- Floating Left Pill (BNSP Certified) -->
-            <div class="editorial-float-pill levitate-left pointer-events-auto absolute left-0 bottom-4 rounded-2xl px-3 py-2 flex items-center gap-2 text-left max-w-[47%]">
+          <!-- Compact Mobile Portrait Window with 3 Levitating Editorial Pills (Left, Right, Bottom-Right CTA) -->
+          <div id="mobileOrbitWindow" class="relative w-full h-[255px] sm:h-[285px] pointer-events-none select-none">
+            <!-- Floating Top-Left Pill (BNSP Certified — lifted higher, closer to Best HR) -->
+            <div class="editorial-float-pill levitate-left pointer-events-auto absolute left-0 top-12 rounded-2xl px-3 py-2 flex items-center gap-2 text-left max-w-[47%]">
               <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)] shrink-0" aria-hidden="true"></span>
               <div class="min-w-0 leading-tight">
                 <div class="text-[9px] uppercase tracking-[0.12em] font-display font-semibold text-emerald-300 truncate">BNSP Lv.4 • ToT</div>
@@ -798,14 +801,22 @@
               </div>
             </div>
 
-            <!-- Floating Right Pill (Best HR 2023) -->
-            <div class="editorial-float-pill levitate-right pointer-events-auto absolute right-0 top-10 rounded-2xl px-3 py-2 flex items-center gap-2 text-left max-w-[47%]">
+            <!-- Floating Top-Right Pill (Best HR 2023) -->
+            <div class="editorial-float-pill levitate-right pointer-events-auto absolute right-0 top-6 rounded-2xl px-3 py-2 flex items-center gap-2 text-left max-w-[47%]">
               <span class="w-2 h-2 rounded-full bg-[#D6B26E] shadow-[0_0_8px_rgba(214,178,110,0.9)] shrink-0" aria-hidden="true"></span>
               <div class="min-w-0 leading-tight">
                 <div class="text-[9px] uppercase tracking-[0.12em] font-display font-semibold text-goldLight truncate">Awarded 2023</div>
                 <div class="text-[11px] font-display font-bold text-white truncate">Best HR of the Year</div>
               </div>
             </div>
+
+            <!-- Floating Interactive 3rd Pill (Corporate Training & Coaching -> Opens 12-Module Syllabus Preview) -->
+            <button type="button" data-syllabus-preview data-track-event="syllabus_catalog_preview" data-track-target="hero_mobile_floating_pill"
+                    class="editorial-float-pill levitate-cta pointer-events-auto cursor-pointer absolute left-1/2 -translate-x-1/2 bottom-1.5 rounded-full pl-3.5 pr-2 py-1.5 flex items-center gap-2.5 border-[#D6B26E]/40 hover:border-[#D6B26E]">
+              <span class="w-2 h-2 rounded-full bg-[#D6B26E] shadow-[0_0_8px_rgba(214,178,110,0.9)] shrink-0" aria-hidden="true"></span>
+              <span class="text-[11px] font-display font-bold text-white whitespace-nowrap">Corporate Training &amp; Coaching</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#D6B26E]/20 border border-[#D6B26E]/40 text-[9px] font-display font-bold text-goldLight whitespace-nowrap">12 Modul ↗</span>
+            </button>
           </div>
         </div>
 
@@ -821,13 +832,13 @@
               <span class="lang lang-en">Global HR (26 Countries) • Certified Instructor (CI) BNSP Level 4 • HR Technology Workflow Architect</span>
             </div>
 
-            <!-- Main Headline: Tight Geometric Display Sans + Editorial Italic Serif Champagne Gold Accent -->
-            <h1 class="font-display text-[clamp(2.1rem,3.6vw,3.35rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
+            <!-- Main Headline: Tight Geometric Display Sans + Editorial Italic Serif Champagne Gold on Corporate Training -->
+            <h1 class="font-display text-[clamp(2.05rem,3.45vw,3.2rem)] font-extrabold leading-[1.09] tracking-[-0.03em] text-white">
               <span class="lang lang-id">
-                Menjembatani <span class="font-serif italic font-semibold text-goldLight tracking-[-0.01em]">Operasional HR Global</span>, Otomasi AI Deterministik, dan Kapabilitas Manusia.
+                Menjembatani Operasional HR Global, Otomasi AI, serta <span class="font-serif italic font-semibold text-goldLight tracking-[-0.01em]">Corporate Training</span> &amp; Pengembangan Talenta.
               </span>
               <span class="lang lang-en">
-                Bridging <span class="font-serif italic font-semibold text-goldLight tracking-[-0.01em]">Global HR Operations</span>, Deterministic AI Workflows, and Human Capability.
+                Bridging Global HR Operations, AI Automation, and <span class="font-serif italic font-semibold text-goldLight tracking-[-0.01em]">Corporate Training</span> &amp; Talent Development.
               </span>
             </h1>
 
@@ -894,24 +905,24 @@
 
             </div>
 
-            <!-- Primary CTAs & Social Links (Recruiter-Friendly Email/LinkedIn + Corporate WhatsApp Funnels) -->
+            <!-- Primary CTAs & Social Links (Corporate Training Primary Gold + Recruiter/Career Funnel) -->
             <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20saya%20melihat%20portofolio%20Anda%20dan%20tertarik%20mendiskusikan%20peluang%20karir%20%2F%20peran%20HR%20profesional." 
-                 target="_blank" rel="noopener noreferrer"
-                 data-track-event="cta_recruiter_click" data-track-target="hero_whatsapp_career"
-                 class="px-4 py-3 rounded-xl font-display font-bold text-[13px] bg-gradient-to-r from-[#D6B26E] via-[#E5C583] to-[#C69E56] hover:from-[#E5C583] hover:to-[#D6B26E] text-[#070B12] shadow-xl shadow-[#D6B26E]/20 transition-all transform hover:-translate-y-0.5 inline-flex items-center space-x-2 max-w-full">
-                <i class="fa-brands fa-whatsapp text-[#070B12] text-base flex-shrink-0"></i>
-                <span class="lang lang-id">Diskusi Peluang Karir</span>
-                <span class="lang lang-en">Hiring &amp; Career Inquiry</span>
-              </a>
-
               <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20kami%20tertarik%20berdiskusi%20mengenai%20sesi%20In-House%20Training%20%2F%20Keynote%20Speaking%20%2F%20Konsultasi%20HR%20korporat." 
                  target="_blank" rel="noopener noreferrer"
                  data-track-event="cta_corporate_click" data-track-target="hero_whatsapp_corporate"
+                 class="px-4 py-3 rounded-xl font-display font-bold text-[13px] bg-gradient-to-r from-[#D6B26E] via-[#E5C583] to-[#C69E56] hover:from-[#E5C583] hover:to-[#D6B26E] text-[#070B12] shadow-xl shadow-[#D6B26E]/20 transition-all transform hover:-translate-y-0.5 inline-flex items-center space-x-2 max-w-full">
+                <i class="fa-brands fa-whatsapp text-[#070B12] text-base flex-shrink-0"></i>
+                <span class="lang lang-id">Kolaborasi &amp; Training Korporat</span>
+                <span class="lang lang-en">Corporate Training &amp; Advisory</span>
+              </a>
+
+              <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20saya%20melihat%20portofolio%20Anda%20dan%20tertarik%20mendiskusikan%20peluang%20karir%20%2F%20peran%20HR%20profesional." 
+                 target="_blank" rel="noopener noreferrer"
+                 data-track-event="cta_recruiter_click" data-track-target="hero_whatsapp_career"
                  class="px-4 py-3 rounded-xl font-display font-semibold text-[13px] bg-[#0D1424]/85 hover:bg-[#162033] text-[#F3DFB6] border border-[#D6B26E]/40 transition-all transform hover:-translate-y-0.5 inline-flex items-center space-x-2 max-w-full">
                 <i class="fa-brands fa-whatsapp text-[#D6B26E] text-base flex-shrink-0"></i>
-                <span class="lang lang-id">Kolaborasi &amp; Training Korporat</span>
-                <span class="lang lang-en">Corporate &amp; Training</span>
+                <span class="lang lang-id">Diskusi Peluang Karir</span>
+                <span class="lang lang-en">Hiring &amp; Career Inquiry</span>
               </a>
 
               <a href="mailto:nugrohoamdal@gmail.com?subject=Request%20Tailored%20CV%20%2F%20Career%20Opportunity%20-%20Nugroho%20Amdal" 
@@ -934,12 +945,24 @@
 
           </div>
 
-          <!-- Column Right (Desktop): Open Stage for Ultra-HD Orbit Hero flanked Left & Right by Levitating Editorial Pills (5 Cols) -->
+          <!-- Column Right (Desktop): Open Stage for Ultra-HD Orbit Hero with 3 Staggered Levitating Editorial Pills (5 Cols) -->
           <div class="hidden lg:flex lg:col-span-5 relative flex-col items-end justify-end w-full max-w-full">
             <div class="relative w-full h-[460px] pointer-events-none select-none">
 
-              <!-- Floating Left Pill (BNSP Certified — Levitating gently near left side of hero portrait) -->
-              <div class="editorial-float-pill levitate-left pointer-events-auto absolute -left-4 bottom-24 rounded-full pl-3.5 pr-2 py-2 flex items-center gap-3 z-20">
+              <!-- Pill 1 (Top-Right): Best HR of the Year 2023 -->
+              <div class="editorial-float-pill levitate-right pointer-events-auto absolute right-0 top-[14%] rounded-full pl-3.5 pr-2 py-2 flex items-center gap-3 z-20">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-[#D6B26E] shadow-[0_0_8px_rgba(214,178,110,0.9)] shrink-0" aria-hidden="true"></span>
+                  <div class="min-w-0 leading-tight">
+                    <div class="text-[10px] uppercase tracking-[0.14em] font-display font-semibold text-slate-400">Awarded • Mr. BOB</div>
+                    <div class="text-xs font-display font-semibold text-white whitespace-nowrap">Best HR of the Year</div>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-[#D6B26E]/15 border border-[#D6B26E]/30 text-[10px] font-display font-semibold text-goldLight shrink-0">2023</span>
+              </div>
+
+              <!-- Pill 2 (Mid-Left): BNSP Certified Instructor Level 4 (Lifted up closer to Best HR pill!) -->
+              <div class="editorial-float-pill levitate-left pointer-events-auto absolute -left-6 top-[40%] rounded-full pl-3.5 pr-2 py-2 flex items-center gap-3 z-20">
                 <div class="flex items-center gap-2.5 min-w-0">
                   <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)] shrink-0" aria-hidden="true"></span>
                   <div class="min-w-0 leading-tight">
@@ -950,17 +973,18 @@
                 <span class="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-display font-semibold text-emerald-300 shrink-0">ToT</span>
               </div>
 
-              <!-- Floating Right Pill (Best HR 2023 — Levitating gently on right side of hero portrait) -->
-              <div class="editorial-float-pill levitate-right pointer-events-auto absolute right-0 top-24 rounded-full pl-3.5 pr-2 py-2 flex items-center gap-3 z-20">
+              <!-- Pill 3 (Lower-Right — CLICKABLE BUTTON): Corporate Training & Coaching -> Opens 12-Module Syllabus PDF Preview -->
+              <button type="button" data-syllabus-preview data-track-event="syllabus_catalog_preview" data-track-target="hero_desktop_floating_pill"
+                      class="editorial-float-pill levitate-cta pointer-events-auto cursor-pointer absolute right-2 top-[65%] rounded-full pl-3.5 pr-2 py-2 flex items-center gap-3 z-20 border-[#D6B26E]/45 hover:border-[#D6B26E] text-left group">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="w-2 h-2 rounded-full bg-[#D6B26E] shadow-[0_0_8px_rgba(214,178,110,0.9)] shrink-0" aria-hidden="true"></span>
+                  <span class="w-2 h-2 rounded-full bg-[#D6B26E] shadow-[0_0_8px_rgba(214,178,110,0.95)] shrink-0" aria-hidden="true"></span>
                   <div class="min-w-0 leading-tight">
-                    <div class="text-[10px] uppercase tracking-[0.14em] font-display font-semibold text-slate-400">Awarded • Mr. BOB</div>
-                    <div class="text-xs font-display font-semibold text-white whitespace-nowrap">Best HR of the Year</div>
+                    <div class="text-[10px] uppercase tracking-[0.14em] font-display font-semibold text-goldLight">In-House &amp; Executive</div>
+                    <div class="text-xs font-display font-bold text-white group-hover:text-goldLight transition-colors whitespace-nowrap">Corporate Training &amp; Coaching</div>
                   </div>
                 </div>
-                <span class="px-2.5 py-1 rounded-full bg-[#D6B26E]/15 border border-[#D6B26E]/30 text-[10px] font-display font-semibold text-goldLight shrink-0">2023</span>
-              </div>
+                <span class="px-2.5 py-1 rounded-full bg-[#D6B26E] text-[#070B12] text-[10px] font-display font-bold shrink-0">12 Modul ↗</span>
+              </button>
 
             </div>
           </div>
@@ -1165,8 +1189,8 @@
           <div class="px-3 py-2" data-aos="fade-up" data-aos-delay="250">
             <div class="font-serif text-3xl sm:text-4xl font-bold text-white tracking-tight">1.150+</div>
             <div class="text-xs text-slate-300 mt-1.5 leading-snug">
-              <span class="lang lang-id">Profesional & Talenta Dibimbing<br><span class="text-slate-200 font-medium">Coaching, L&D & Aviasi</span></span>
-              <span class="lang lang-en">Professionals & Talents Mentored<br><span class="text-slate-200 font-medium">Coaching, L&D & Aviation</span></span>
+              <span class="lang lang-id">Profesional &amp; Talenta Dibimbing<br><span class="text-slate-200 font-medium">Aviasi, Hospitality &amp; Manufaktur</span></span>
+              <span class="lang lang-en">Professionals &amp; Talents Mentored<br><span class="text-slate-200 font-medium">Aviation, Hospitality &amp; Manufacturing</span></span>
             </div>
           </div>
 
@@ -1761,8 +1785,8 @@
                 <span class="lang lang-en">Engineered a Zero-Cost Internal LMS from scratch using Google Workspace and Zoom to coordinate 5-7 trainers (~4 classes/trainer).</span>
               </li>
               <li>
-                <span class="lang lang-id">Merancang kurikulum berbasis kompetensi dan evaluasi Kirkpatrick untuk klien industri manufaktur, perhotelan, dan medis di Eropa & Timur Tengah.</span>
-                <span class="lang lang-en">Designed competency-based curricula and Kirkpatrick evaluations for manufacturing, hospitality, and medical clients in Europe & Middle East.</span>
+                <span class="lang lang-id">Merancang kurikulum berbasis kompetensi, pelatihan pra-penempatan, dan evaluasi Kirkpatrick untuk mempersiapkan talenta industri <strong>Hospitality, Manufaktur, Otomotif, &amp; Medis</strong> ke pasar Timur Tengah &amp; Eropa (<strong>Saudi Arabia, Qatar, Turki, Rumania, &amp; Slovakia</strong>).</span>
+                <span class="lang lang-en">Designed competency-based curricula, pre-deployment workforce training, and Kirkpatrick evaluations preparing <strong>Hospitality, Manufacturing, Automotive, &amp; Medical</strong> talents for Middle East &amp; Europe placements (<strong>Saudi Arabia, Qatar, Turkey, Romania, &amp; Slovakia</strong>).</span>
               </li>
             </ul>
           </div>
@@ -3308,7 +3332,7 @@
               </div>
               <div class="flex items-start space-x-3 text-sm text-slate-300">
                 <i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i>
-                <span><strong>English for Specific Purposes (ESP):</strong> Kurikulum khusus untuk sektor aviasi, hospitality, dan korporat.</span>
+                <span><strong>English for Specific Purposes (ESP) &amp; Cross-Industry Workforce Training:</strong> Kurikulum teruji untuk sektor <strong>Aviasi, Hospitality, Manufaktur</strong> (persiapan talenta ke <strong>Saudi Arabia, Qatar, Turki, Rumania, &amp; Slovakia</strong>), hingga korporat &amp; BUMN.</span>
               </div>
               <div class="flex items-start space-x-3 text-sm text-slate-300">
                 <i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i>
