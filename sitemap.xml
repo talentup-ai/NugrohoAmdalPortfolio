@@ -78,6 +78,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nugrohoamdalportfolio.dpdns.org/hr-chat-assistant-dashboard.html" />
   </url>
   <url>
+    <loc>https://nugrohoamdalportfolio.dpdns.org/bio/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://nugrohoamdalportfolio.dpdns.org/llms-full.txt</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>

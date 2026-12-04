@@ -20,33 +20,34 @@ const CLOUD_RUN_ENDPOINT = 'https://backend-assistant-one.vercel.app';
 
   // Language Detection (id or en)
   const isEn = document.documentElement.getAttribute('data-lang') === 'en';
+  const AMEL_AVATAR_URL = '/assets/avatar-amel.webp';
 
-  // Text Dictionaries
+  // Text Dictionaries (Persona: Amel — Asisten Portofolio Mas Amdal)
   const I18N = {
     id: {
-      callout: 'Butuh bantuan jelajahi portofolio? Tanya Asisten Mas Amdal di sini 😸',
-      btnLabel: 'Tanya Asisten Mas Amdal',
+      callout: 'Halo! Aku Amel, asisten Mas Amdal. Butuh bantuan jelajahi portofolio? Tanya di sini ✨',
+      btnLabel: 'Tanya Amel • Asisten Mas Amdal',
       onlineStatus: 'Online',
-      headerTitle: 'Asisten Mas Amdal',
-      headerSubtitle: 'Hospitality Concierge & Diagnostic Advisor',
-      welcome: 'Halo! Selamat datang di portofolio Mas Amdal. Lagi cari solusi untuk tim/perusahaan atau mau diskusi seputar pengembangan karier nih? Cerita santai aja, aku siap bantu arahin 😊',
+      headerTitle: 'Amel',
+      headerSubtitle: 'Asisten Portofolio Mas Amdal',
+      welcome: 'Halo! Kenalin, aku **Amel**, asisten portofolio Mas Amdal 😊 Lagi cari solusi untuk tim/perusahaan atau mau diskusi seputar pengembangan karier nih? Cerita santai aja, Amel siap bantu arahin!',
       quickPromptsLabel: 'Topik cepat yang sering ditanyakan:',
       prompts: [
         'Lihat demo sistem HRIS & Rekrutmen',
         'Diskusi persiapan karier & interview',
         'Info In-House Training & Speaking'
       ],
-      placeholder: 'Tulis pesan Anda di sini...',
-      sendBtnAria: 'Kirim pesan ke asisten',
+      placeholder: 'Tulis pesan ke Amel di sini...',
+      sendBtnAria: 'Kirim pesan ke Amel',
       closeBtnAria: 'Tutup jendela asisten'
     },
     en: {
-      callout: "Need help exploring? Ask Mas Amdal's Assistant here 😸",
-      btnLabel: "Ask Mas Amdal's Assistant",
+      callout: "Hi! I'm Amel, Mas Amdal's assistant. Need help exploring? Ask me here ✨",
+      btnLabel: "Ask Amel • Mas Amdal's Assistant",
       onlineStatus: 'Online',
-      headerTitle: "Mas Amdal's Assistant",
-      headerSubtitle: 'Hospitality Concierge & Diagnostic Advisor',
-      welcome: "Hi there! Welcome to Mas Amdal's portfolio. Are you exploring HR solutions for your team or looking for career guidance? Feel free to share what's on your mind—happy to help!",
+      headerTitle: 'Amel',
+      headerSubtitle: "Mas Amdal's Portfolio Assistant",
+      welcome: "Hi there! I'm **Amel**, Mas Amdal's portfolio assistant 😊 Are you exploring HR/training solutions for your team or looking for career guidance? Feel free to share what's on your mind—happy to help!",
       quickPromptsLabel: 'Frequently explored topics:',
       prompts: [
         'Explore live HRIS & Recruitment demos',
@@ -766,9 +767,9 @@ const CLOUD_RUN_ENDPOINT = 'https://backend-assistant-one.vercel.app';
     // 1. Simple Greetings & Small Talk (0 Links, Empathetic Listening)
     if (/^(halo|hai|hi|hello|pagi|siang|sore|malam|test|tes|permisi|assalamu|p)[\s!.,?]*$/i.test(text)) {
       if (isEn) {
-        return "Hello! Warm welcome to Mas Amdal's portfolio. Are you exploring HR solutions for your team or looking for career guidance? Feel free to share what's on your mind—happy to help!";
+        return "Hello! I'm Amel, Mas Amdal's portfolio assistant 😊 Are you exploring HR/training solutions for your team or looking for career guidance? Feel free to share what's on your mind—happy to help!";
       } else {
-        return "Halo! Senang sekali Anda mampir ke portofolio Mas Amdal. Apakah Anda sedang mencari solusi sistem HR untuk tim, atau ingin berdiskusi seputar pengembangan karier? Boleh cerita santai apa yang sedang menjadi fokus Anda saat ini 😊";
+        return "Halo! Kenalin aku Amel, asisten portofolio Mas Amdal 😊 Apakah Kakak sedang mencari solusi training/sistem HR untuk tim, atau ingin berdiskusi seputar pengembangan karier? Boleh cerita santai apa yang sedang jadi fokus Kakak saat ini!";
       }
     }
 
@@ -863,8 +864,8 @@ const CLOUD_RUN_ENDPOINT = 'https://backend-assistant-one.vercel.app';
     chatWindow.innerHTML = `
       <div class="amdal-chat-header" id="amdal-chat-header">
         <div class="amdal-header-profile" id="amdal-header-profile">
-          <div class="amdal-header-avatar">
-            MA
+          <div class="amdal-header-avatar" style="padding:0; background:#0D1424; border:1.5px solid rgba(214,178,110,0.65);">
+            <img src="${AMEL_AVATAR_URL}" alt="Amel - Asisten Mas Amdal" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:9999px;display:block;">
             <div class="amdal-online-dot"></div>
           </div>
           <div class="amdal-header-info">
@@ -914,8 +915,8 @@ const CLOUD_RUN_ENDPOINT = 'https://backend-assistant-one.vercel.app';
     triggerBtn.className = 'amdal-widget-trigger';
     triggerBtn.setAttribute('aria-label', t.btnLabel);
     triggerBtn.innerHTML = `
-      <div class="amdal-trigger-avatar">
-        MA
+      <div class="amdal-trigger-avatar" style="padding:0; background:#0D1424; border:1.5px solid rgba(214,178,110,0.65);">
+        <img src="${AMEL_AVATAR_URL}" alt="Amel - Asisten Mas Amdal" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:9999px;display:block;">
         <div class="amdal-online-dot"></div>
       </div>
       <span class="amdal-trigger-text">${t.btnLabel}</span>
