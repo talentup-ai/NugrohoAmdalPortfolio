@@ -111,6 +111,17 @@
 - **Interactive Live Simulator:** https://nugrohoamdalportfolio.dpdns.org/hr-chat-assistant-dashboard.html
 - **Case Study Deep Dive:** https://nugrohoamdalportfolio.dpdns.org/stories.html#hr-chat-assistant
 
+### 4.4b. 26-Country Global Salary Benchmarking & AI Compensation Assistant
+- **Context & Methodology:** Engineered for ~500 employees across 26 countries and ~16 entities, combining local market data with academic compensation approaches from universities in Spain and Italy.
+- **Core Modules:** 26-country local-currency databank per role & level (L1–L6), automatic USD conversion, P25/P50/P75 quartile & Compa-Ratio simulator, and an AI Compensation Chat Assistant for Hiring Managers & Recruiters.
+- **Interactive Live Simulator:** https://nugrohoamdalportfolio.dpdns.org/salary-benchmark-dashboard.html
+- **Commercial Positioning:** One-Time Ownership setup (from IDR 12M – 28M / $750 – $1,750, flexible & negotiable, 0% recurring SaaS seat fees, 30-day warranty).
+
+### 4.4c. Automated Employee Lifecycle & Cross-Department People Ops Engine (Drive/Sheets → Asana API)
+- **Context & Impact:** Serverless Google Apps Script engine scanning 24/7 Google Drive/Sheets employee databanks (~500 staff) and pushing 12+ lifecycle triggers (birthdays, probation, quarterly/360 reviews, promotions, salary reviews, anniversaries, contract renewals, anti-burnout check-ins) to Asana API (customizable to ClickUp, Jira, Notion, or Trello) with D-14, D-7, and D-0 cross-department early warnings. Slashed manual checking from 1 hour/day to 0 minutes with 100% on-time execution.
+- **Interactive Live Simulator:** https://nugrohoamdalportfolio.dpdns.org/people-ops-automation-dashboard.html
+- **Commercial Positioning:** One-Time Serverless setup (from IDR 10M – 24M / $650 – $1,500, flexible & negotiable, $0 monthly middleware fees, 30-day warranty).
+
 ### 4.5. Service Catalog & Pricing Flexibility Policy
 - **Official Trainer Profile & Syllabus Catalog (12 Modules • 4 Pillars: Leadership & ToT, Technical/Digital & HR AI, Soft Skills & Business English, Team Building):** https://drive.google.com/file/d/1EoJEW8vu1aJrkAT1aTf7LKw8d2il33fw/view?usp=sharing
 - **Services Covered:** Corporate Training & BNSP Level 4 ToT, Fractional HR Tech & HRIS/AI Turnkey Setup, Keynote Speaking / Seminars, 1-on-1 Career & Executive Coaching, Aviation English & Crew Prep, and **English Training & Professional Communication (4,000+ Hours — Online & Offline)** for Individuals (1-on-1 from Rp150.000/session), Groups/Organizations, and Corporates (flexible & negotiable packages), spanning foundational speaking to business & executive communication.

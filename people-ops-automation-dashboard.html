@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automated Employee Lifecycle & People Ops Engine (Sheets → Asana API) | Nugroho Amdal, S.S., CI.</title>
+  <meta name="description" content="Simulasi interaktif Automated Employee Lifecycle & Cross-Department People Ops Engine (Google Drive/Sheets + Google Apps Script ke Asana API / ClickUp / Jira / Notion) karya Nugroho Amdal, S.S., CI. 1 jam/hari cek manual menjadi 0 menit, 100% on-time.">
+  <link rel="canonical" href="https://nugrohoamdalportfolio.dpdns.org/people-ops-automation-dashboard.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:url" content="https://nugrohoamdalportfolio.dpdns.org/people-ops-automation-dashboard.html">
+  <meta property="og:site_name" content="Nugroho Amdal Professional Portfolio">
+  <meta property="og:title" content="Automated People Ops & Employee Lifecycle Engine (Sheets → Asana API) | Nugroho Amdal">
+  <meta property="og:description" content="Otomasi 12+ milestone karyawan (Ultah, Probation, Quarterly Assessment, Promosi, Salary Review, Work Anniversary, Kontrak) ke Asana / Task Manager lintas departemen — 0 menit cek manual, 100% on-time.">
+  <meta property="og:image" content="https://nugrohoamdalportfolio.dpdns.org/assets/hero-cutout.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23059669'/><circle cx='50' cy='34' r='11' fill='%23FFFFFF'/><circle cx='33' cy='64' r='11' fill='%23FFFFFF'/><circle cx='67' cy='64' r='11' fill='%23FFFFFF'/></svg>">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pageBg: '#F8FAFC',
+            surface: '#FFFFFF',
+            cardBorder: '#E2E8F0',
+            brandEmerald: '#059669',
+            brandBlue: '#2563EB',
+            brandCoral: '#F06A6A',
+            brandAmber: '#D97706'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <style>
+    html, body { max-width: 100%; overflow-x: clip; }
+    body { background: #F8FAFC; color: #0F172A; font-family: 'Inter', sans-serif; }
+    [x-cloak] { display: none !important; }
+  </style>
+</head>
+<body x-data="peopleOpsApp()" x-init="init()" class="antialiased min-h-screen flex flex-col">
+
+  <!-- Clean Light SaaS Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="products.html#people-ops-automation" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-brandEmerald transition px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-50 shrink-0">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span x-text="lang === 'id' ? 'Katalog' : 'Catalog'"></span>
+        </a>
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <i class="fa-solid fa-bolt text-sm"></i>
+          </div>
+          <div class="truncate">
+            <h1 class="font-display font-bold text-sm sm:text-base text-slate-900 truncate">
+              <span>People Ops Lifecycle Automation</span>
+              <span class="hidden md:inline text-emerald-600 font-semibold">• Drive/Sheets → <span x-text="targetTool"></span></span>
+            </h1>
+            <p class="text-[11px] text-slate-500 truncate" x-text="lang === 'id' ? 'Otomasi 12+ Milestone Karyawan & Koordinasi Lintas Departemen (Zero Manual Checking)' : 'Automated 12+ Employee Milestones & Cross-Department Coordination (Zero Manual Checking)'"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <span class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold">
+          <i class="fa-solid fa-leaf text-emerald-600"></i>
+          Green Forest HR • NDA-Safe
+        </span>
+
+        <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 text-xs font-semibold">
+          <button @click="lang = 'id'" :class="lang === 'id' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'" class="px-2.5 py-1 rounded-md transition">ID</button>
+          <button @click="lang = 'en'" :class="lang === 'en' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'" class="px-2.5 py-1 rounded-md transition">EN</button>
+        </div>
+
+        <a href="https://wa.me/6285395940406?text=Halo%20Mas%20Amdal%2C%20saya%20tertarik%20diskusi%20implementasi%20People%20Ops%20Lifecycle%20Automation%20(Google%20Drive%2FSheets%20ke%20Asana%2FTask%20Manager)%20untuk%20tim%20kami." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brandEmerald hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span x-text="lang === 'id' ? 'Pesan Custom Setup' : 'Request Setup'"></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 space-y-6 flex-1">
+
+    <!-- Visual Architecture Workflow Diagram -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs"><i class="fa-solid fa-diagram-project"></i></span>
+          <h2 class="font-display font-bold text-sm text-slate-900" x-text="lang === 'id' ? 'Visual Workflow: Dari Data Bank 24/7 ke Notifikasi Pagi Lintas Departemen' : 'Visual Workflow: From 24/7 Employee Databank to Cross-Department Morning Alerts'"></h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-semibold text-slate-500" x-text="lang === 'id' ? 'Task Manager Klien:' : 'Client Task Manager:'"></span>
+          <select x-model="targetTool" class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1 focus:outline-none">
+            <option value="Asana">Asana (Native)</option>
+            <option value="ClickUp">ClickUp</option>
+            <option value="Jira">Jira</option>
+            <option value="Notion">Notion</option>
+            <option value="Trello">Trello</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="p-5">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+          <div class="rounded-xl border border-emerald-100 bg-emerald-50/50 p-3.5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">01 • Source 24/7</span>
+              <i class="fa-brands fa-google-drive text-emerald-600"></i>
+            </div>
+            <h3 class="font-bold text-xs text-slate-900 mb-1" x-text="lang === 'id' ? 'Data Bank Online 24/7' : '24/7 Cloud Databank'"></h3>
+            <p class="text-[11px] text-slate-600 leading-relaxed" x-text="lang === 'id' ? 'Google Sheets / Google Drive / Cloud DB perusahaan (~500 karyawan lintas 16 entitas).' : 'Google Sheets / Google Drive / company cloud DB (~500 employees across 16 entities).'"></p>
+          </div>
+
+          <div class="rounded-xl border border-blue-100 bg-blue-50/50 p-3.5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full">02 • Engine</span>
+              <i class="fa-solid fa-code text-blue-600"></i>
+            </div>
+            <h3 class="font-bold text-xs text-slate-900 mb-1">Google Apps Script</h3>
+            <p class="text-[11px] text-slate-600 leading-relaxed" x-text="lang === 'id' ? 'Serverless Cron 07:00 pagi memindai 12+ aturan milestone (H-14, H-7, & Hari-H) — Rp 0 biaya server.' : 'Serverless 07:00 AM cron scans 12+ lifecycle rules (D-14, D-7, D-0) at $0 middleware cost.'"></p>
+          </div>
+
+          <div class="rounded-xl border border-rose-100 bg-rose-50/50 p-3.5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full">03 • API Push</span>
+              <i class="fa-solid fa-plug text-rose-500"></i>
+            </div>
+            <h3 class="font-bold text-xs text-slate-900 mb-1" x-text="targetTool + ' REST API'"></h3>
+            <p class="text-[11px] text-slate-600 leading-relaxed" x-text="lang === 'id' ? 'Otomatis membuat task terstruktur, due date, checklist subtugas, dan prioritas di ' + targetTool + '.' : 'Auto-creates structured tasks, due dates, subtask checklists, and priority tags in ' + targetTool + '.'"></p>
+          </div>
+
+          <div class="rounded-xl border border-indigo-100 bg-indigo-50/50 p-3.5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-full">04 • Cross-Dept</span>
+              <i class="fa-solid fa-users-gear text-indigo-600"></i>
+            </div>
+            <h3 class="font-bold text-xs text-slate-900 mb-1" x-text="lang === 'id' ? 'Pihak Ketiga Tidak Dadakan' : 'Zero Last-Minute Ambush'"></h3>
+            <p class="text-[11px] text-slate-600 leading-relaxed" x-text="lang === 'id' ? 'IT, Finance, Legal & Line Manager langsung ter-tag H-7/H-14 sehingga semua punya waktu persiapan.' : 'IT, Finance, Legal & Line Managers are tagged D-7/D-14 so every team prepares smoothly.'"></p>
+          </div>
+
+          <div class="rounded-xl border border-amber-100 bg-amber-50/50 p-3.5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">05 • Green Forest</span>
+              <i class="fa-solid fa-seedling text-emerald-600"></i>
+            </div>
+            <h3 class="font-bold text-xs text-slate-900 mb-1" x-text="lang === 'id' ? '0 Menit Cek Manual' : '0 Mins Manual Checking'"></h3>
+            <p class="text-[11px] text-slate-600 leading-relaxed" x-text="lang === 'id' ? '100% on-time. HR fokus membangun kultur positif, retensi, & terobosan profit perusahaan.' : '100% on-time execution. HR focuses on employee retention, growth & business breakthroughs.'"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact Metrics Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1" x-text="lang === 'id' ? 'Waktu Cek Data Pagi' : 'Daily Data Checking Time'"></div>
+        <div class="flex items-baseline gap-2">
+          <span class="text-sm line-through text-slate-400">60m</span>
+          <i class="fa-solid fa-arrow-right text-[10px] text-emerald-500"></i>
+          <span class="font-display text-2xl font-extrabold text-emerald-600">0 min</span>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-1" x-text="lang === 'id' ? 'Hemat ~20+ jam kerja HR setiap bulan' : 'Saves ~20+ HR hours every single month'"></p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1" x-text="lang === 'id' ? 'Tingkat Ketepatan Waktu' : 'On-Time Execution Rate'"></div>
+        <div class="flex items-baseline gap-2">
+          <span class="font-display text-2xl font-extrabold text-slate-900">100%</span>
+          <span class="text-xs font-semibold text-emerald-600">Zero Missed</span>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-1" x-text="lang === 'id' ? 'Tidak ada lagi milestone yang terlewat' : 'Zero forgotten birthdays, reviews, or renewals'"></p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1" x-text="lang === 'id' ? 'Trigger Otomatis Aktif' : 'Active Lifecycle Triggers'"></div>
+        <div class="flex items-baseline gap-2">
+          <span class="font-display text-2xl font-extrabold text-blue-600">12</span>
+          <span class="text-xs font-semibold text-slate-500" x-text="lang === 'id' ? 'Kategori (A–L)' : 'Categories (A–L)'"></span>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-1" x-text="lang === 'id' ? 'Termasuk H-7 & H-14 Early Warning' : 'Includes D-7 & D-14 Early Warning alerts'"></p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1" x-text="lang === 'id' ? 'Biaya Middleware Bulanan' : 'Monthly Middleware Cost'"></div>
+        <div class="flex items-baseline gap-2">
+          <span class="font-display text-2xl font-extrabold text-emerald-600">Rp 0</span>
+          <span class="text-xs font-semibold text-slate-500">Serverless</span>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-1" x-text="lang === 'id' ? 'Native Google Apps Script (tanpa Zapier)' : 'Native Google Apps Script (no Zapier fees)'"></p>
+      </div>
+    </section>
+
+    <!-- Main Interactive Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT (8 cols): Live Asana Morning Inbox Simulation -->
+      <section class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <h2 class="font-display font-bold text-base text-slate-900">
+                  <span x-text="targetTool"></span> — <span x-text="lang === 'id' ? 'Morning HR Priority Queue' : 'Morning HR Priority Queue'"></span>
+                </h2>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5" x-text="lang === 'id' ? 'Setiap jam 07:00 pagi, HR cukup buka inbox ini & langsung eksekusi tanpa scroll spreadsheet.' : 'Every morning at 07:00 AM, HR simply opens this queue and executes—zero spreadsheet scrolling.'"></p>
+            </div>
+            <button @click="runCronSync()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brandEmerald hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+              <i class="fa-solid fa-rotate" :class="syncing ? 'animate-spin' : ''"></i>
+              <span x-text="syncing ? 'Scanning 500 rows...' : (lang === 'id' ? 'Simulasi Cron 07:00' : 'Run 07:00 Cron Sync')"></span>
+            </button>
+          </div>
+
+          <!-- Horizon Tabs + Category Filter -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 text-xs font-semibold">
+              <button @click="horizon = 'ALL'" :class="horizon === 'ALL' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'" class="px-3 py-1 rounded-md transition" x-text="(lang === 'id' ? 'Semua' : 'All') + ' (' + tasks.length + ')'"></button>
+              <button @click="horizon = 'H-0'" :class="horizon === 'H-0' ? 'bg-white text-rose-600 shadow-sm' : 'text-slate-500'" class="px-3 py-1 rounded-md transition" x-text="lang === 'id' ? 'Hari Ini (H-0)' : 'Today (D-0)'"></button>
+              <button @click="horizon = 'H-7'" :class="horizon === 'H-7' ? 'bg-white text-amber-700 shadow-sm' : 'text-slate-500'" class="px-3 py-1 rounded-md transition" x-text="lang === 'id' ? 'Minggu Depan (H-7)' : 'Next Week (D-7)'"></button>
+              <button @click="horizon = 'H-14'" :class="horizon === 'H-14' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500'" class="px-3 py-1 rounded-md transition" x-text="lang === 'id' ? 'H-14 Prep' : 'D-14 Prep'"></button>
+            </div>
+
+            <select x-model="categoryFilter" class="text-xs rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 focus:outline-none">
+              <option value="ALL" x-text="lang === 'id' ? 'Semua 12 Trigger (A–L)' : 'All 12 Triggers (A–L)'"></option>
+              <template x-for="cat in categories" :key="cat.id">
+                <option :value="cat.id" x-text="cat.code + '. ' + cat.label"></option>
+              </template>
+            </select>
+          </div>
+        </div>
+
+        <!-- Task List -->
+        <div class="divide-y divide-slate-100">
+          <template x-for="task in filteredTasks" :key="task.id">
+            <div class="p-4 sm:px-5 hover:bg-slate-50/70 transition flex items-start gap-3.5" :class="task.done ? 'opacity-60 bg-slate-50/50' : ''">
+              <button @click="toggleDone(task)" class="mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition" :class="task.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 hover:border-emerald-500'">
+                <i x-show="task.done" class="fa-solid fa-check text-[10px]"></i>
+              </button>
+
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider" :class="task.horizon === 'H-0' ? 'bg-rose-100 text-rose-700' : (task.horizon === 'H-7' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-700')" x-text="task.horizon"></span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-700" x-text="task.triggerLabel"></span>
+                  <span class="text-[11px] text-slate-500 font-medium" x-text="task.flag + ' ' + task.employee + ' • ' + task.entity"></span>
+                </div>
+
+                <h3 class="font-bold text-sm text-slate-900" :class="task.done ? 'line-through text-slate-500' : ''" x-text="task.title"></h3>
+                <p class="text-xs text-slate-600 mt-0.5 leading-relaxed" x-text="task.actionNote"></p>
+
+                <!-- Cross-Department Tags -->
+                <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1" x-text="lang === 'id' ? 'Koordinasi:' : 'Tagged:'"></span>
+                  <template x-for="dept in task.departments" :key="dept">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-[10px] font-semibold">
+                      <i class="fa-solid fa-user-group text-[8px]"></i>
+                      <span x-text="dept"></span>
+                    </span>
+                  </template>
+                </div>
+              </div>
+            </div>
+          </template>
+        </div>
+      </section>
+
+      <!-- RIGHT (4 cols): Trigger New Event Simulator + Live API Log -->
+      <aside class="lg:col-span-4 space-y-5">
+        <!-- Interactive Trigger Simulator -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3.5">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-xs"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+            <div>
+              <h3 class="font-display font-bold text-sm text-slate-900" x-text="lang === 'id' ? 'Uji Trigger Otomatis' : 'Simulate Custom Trigger'"></h3>
+              <p class="text-[11px] text-slate-500" x-text="lang === 'id' ? 'Kirim event baru dari Google Sheets ke ' + targetTool : 'Push a new Google Sheets event into ' + targetTool"></p>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1" x-text="lang === 'id' ? 'Nama Karyawan (Dummy)' : 'Employee Name (Dummy)'"></label>
+              <input type="text" x-model="newEvent.employee" class="w-full text-xs rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1" x-text="lang === 'id' ? 'Jenis Milestone (A–L)' : 'Milestone Trigger (A–L)'"></label>
+              <select x-model="newEvent.category" class="w-full text-xs rounded-lg border border-slate-300 px-3 py-2 focus:outline-none">
+                <template x-for="cat in categories" :key="cat.id">
+                  <option :value="cat.id" x-text="cat.code + '. ' + cat.label"></option>
+                </template>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1" x-text="lang === 'id' ? 'Lead Time Notifikasi' : 'Notification Lead Time'"></label>
+              <select x-model="newEvent.horizon" class="w-full text-xs rounded-lg border border-slate-300 px-3 py-2 focus:outline-none">
+                <option value="H-0">H-0 (Execute Today)</option>
+                <option value="H-7">H-7 (1 Week Early Warning)</option>
+                <option value="H-14">H-14 (2 Weeks Cross-Dept Prep)</option>
+              </select>
+            </div>
+            <button @click="pushCustomEvent()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shadow-sm">
+              <i class="fa-solid fa-paper-plane mr-1.5"></i>
+              <span x-text="'Push via Apps Script → ' + targetTool + ' API'"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Webhook / Apps Script Log -->
+        <div class="bg-slate-900 text-slate-100 rounded-2xl border border-slate-800 p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+              <i class="fa-solid fa-terminal mr-1"></i> Apps Script API Log
+            </span>
+            <span class="text-[10px] font-mono text-slate-400">HTTP 201 Created</span>
+          </div>
+          <pre class="text-[11px] font-mono text-slate-300 bg-slate-950/80 rounded-xl p-3 overflow-x-auto leading-relaxed" x-text="apiLog"></pre>
+        </div>
+
+        <!-- 12 Trigger Checklist Summary -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+          <h4 class="font-display font-bold text-xs text-slate-900 mb-2.5" x-text="lang === 'id' ? '12 Milestone Terotomasi (A–L):' : '12 Automated Milestones (A–L):'"></h4>
+          <div class="grid grid-cols-1 gap-1.5 text-[11px] text-slate-600">
+            <template x-for="cat in categories" :key="cat.id">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i>
+                <span><strong x-text="cat.code + '.'"></strong> <span x-text="cat.label"></span></span>
+              </div>
+            </template>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom Commercial Value Banner -->
+    <section class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+          <i class="fa-solid fa-bolt"></i>
+          <span x-text="lang === 'id' ? 'Siap Dikustomisasi ke Task Manager Perusahaan Anda' : 'Ready to Customize for Your Internal Task Manager'"></span>
+        </span>
+        <h3 class="font-display font-bold text-base sm:text-lg" x-text="lang === 'id' ? 'Bebaskan Tim HR dari Cek Manual — Integrasi Asana, ClickUp, Jira, Notion & Trello' : 'Free HR from Manual Checking — Integrates with Asana, ClickUp, Jira, Notion & Trello'"></h3>
+        <p class="text-xs text-slate-300 max-w-2xl" x-text="lang === 'id' ? 'Investasi 1x bangun (serverless Google Apps Script, Rp 0 biaya middleware bulanan), garansi support 30 hari, handover dokumentasi lengkap, serta harga fleksibel & terbuka untuk negosiasi.' : 'One-time turnkey setup (serverless Google Apps Script, $0 monthly middleware fees), 30-day warranty, full documentation handover, and flexible negotiable terms.'"></p>
+      </div>
+      <a href="https://wa.me/6285395940406?text=Halo%20Mas%20Amdal%2C%20saya%20baru%20mencoba%20simulasi%20People%20Ops%20Lifecycle%20Automation%20dan%20ingin%20diskusi%20implementasinya%20di%20perusahaan%20kami." target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-xs whitespace-nowrap transition shadow-lg">
+        <i class="fa-brands fa-whatsapp mr-1.5"></i>
+        <span x-text="lang === 'id' ? 'Diskusi & Nego via WhatsApp' : 'Discuss & Negotiate via WhatsApp'"></span>
+      </a>
+    </section>
+  </main>
+
+  <script>
+    function peopleOpsApp() {
+      return {
+        lang: 'id',
+        targetTool: 'Asana',
+        horizon: 'ALL',
+        categoryFilter: 'ALL',
+        syncing: false,
+        newEvent: { employee: 'Raka Pratama', category: 'promotion', horizon: 'H-7' },
+        apiLog: '',
+
+        categories: [
+          { id: 'birthday', code: 'A', label: 'Birthday Celebration & Greeting' },
+          { id: 'probation', code: 'B', label: 'End of Onboarding / Probation (30/60/90d)' },
+          { id: 'quarterly', code: 'C', label: 'Quarterly Performance Assessment' },
+          { id: 'annual360', code: 'D', label: 'Annual / 360-Degree Review' },
+          { id: 'promotion', code: 'E', label: 'Promotion Eligibility & Offer Workflow' },
+          { id: 'salary', code: 'F', label: 'Salary Review / Merit Increase' },
+          { id: 'anniversary', code: 'G', label: 'Work Anniversary & Loyalty Recognition' },
+          { id: 'contract', code: 'H', label: 'Contract / PKWT Renewal Alert' },
+          { id: 'greenforest', code: 'I', label: 'Green Forest Care & Anti-Burnout Check-in' },
+          { id: 'ld', code: 'J', label: 'L&D / IDP Training Completion Follow-up' },
+          { id: 'offboarding', code: 'K', label: 'Offboarding & Exit Interview Workflow' },
+          { id: 'earlywarn', code: 'L', label: 'H-7 & H-14 Cross-Department Early Warning' }
+        ],
+
+        tasks: [
+          {
+            id: 1, horizon: 'H-0', category: 'birthday', triggerLabel: 'A. Birthday',
+            employee: 'Elena Popescu', flag: '🇷🇴', entity: 'Research & Advisory Hub',
+            title: 'Send Birthday Card & Team Shout-out — Elena Popescu',
+            actionNote: 'Hari ini ulang tahun Elena! Kirim e-card personal + trigger ucapan di channel tim pagi ini.',
+            departments: ['HR People Ops', 'Line Manager'], done: false
+          },
+          {
+            id: 2, horizon: 'H-0', category: 'probation', triggerLabel: 'B. Probation 90d',
+            employee: 'Dimas Wijaya', flag: '🇮🇩', entity: 'Tech & Platform Cluster',
+            title: 'Final 90-Day Onboarding Evaluation & Confirmation Letter',
+            actionNote: 'Form evaluasi sudah diisi Line Manager sejak H-7. Hari ini finalisasi surat pengangkatan tetap.',
+            departments: ['HR Generalist', 'Engineering Lead', 'Legal/Admin'], done: false
+          },
+          {
+            id: 3, horizon: 'H-7', category: 'quarterly', triggerLabel: 'C. Quarterly Review',
+            employee: 'Sofia Martinez', flag: '🇪🇸', entity: 'EdTech & Learning Labs',
+            title: 'Prep Q4 Performance Assessment & KPI Calibration (Due in 7 Days)',
+            actionNote: 'Early warning H-7: Kirim form self-assessment ke Sofia & jadwalkan sesi kalibrasi bersama Manager.',
+            departments: ['HRBP', 'Head of Content', 'Operations'], done: false
+          },
+          {
+            id: 4, horizon: 'H-7', category: 'promotion', triggerLabel: 'E. Promotion Eligibility',
+            employee: 'Tariq Al-Mansoor', flag: '🇦🇪', entity: 'Advisory & Consulting',
+            title: 'Promotion Readiness Review: Mid → Senior Consultant',
+            actionNote: 'Memenuhi 2 kuartal berturut-turut skor >92%. Siapkan dokumen promosi & approval Finance.',
+            departments: ['HR Manager', 'Practice Director', 'Finance'], done: false
+          },
+          {
+            id: 5, horizon: 'H-7', category: 'salary', triggerLabel: 'F. Salary / Merit Review',
+            employee: 'Aisyah Rahman', flag: '🇲🇾', entity: 'Digital Media & Content',
+            title: 'Annual Compensation Alignment Check (26-Country Band Sync)',
+            actionNote: 'Cek Compa-Ratio terhadap benchmark Malaysia & ajukan proposal merit adjustment ke Finance.',
+            departments: ['HR Comp & Ben', 'Finance', 'Line Manager'], done: false
+          },
+          {
+            id: 6, horizon: 'H-14', category: 'contract', triggerLabel: 'H. Contract Renewal',
+            employee: 'Mateo Silva', flag: '🇧🇷', entity: 'Global Ops Cluster',
+            title: 'Contract Expiry H-14 Alert — Renewal Decision Required',
+            actionNote: 'Peringatan 14 hari sebelum kontrak berakhir agar Legal & Manager tidak mendadak menyiapkan addendum.',
+            departments: ['HR Ops', 'Legal', 'Project Manager'], done: false
+          },
+          {
+            id: 7, horizon: 'H-14', category: 'anniversary', triggerLabel: 'G. Work Anniversary',
+            employee: 'Priya Nair', flag: '🇮🇳', entity: 'EdTech & Learning Labs',
+            title: '2-Year Work Anniversary Appreciation & Care Package',
+            actionNote: 'Siapkan paket apresiasi & sesi career growth check-in untuk menjaga loyalitas top talent.',
+            departments: ['HR Culture', 'Finance/Procurement'], done: false
+          },
+          {
+            id: 8, horizon: 'H-7', category: 'greenforest', triggerLabel: 'I. Green Forest Care',
+            employee: 'Lucas Weber', flag: '🇩🇪', entity: 'Tech & Platform Cluster',
+            title: 'Anti-Burnout Wellness Check-in (0 Leave Taken in 5 Months)',
+            actionNote: 'Terdeteksi belum mengambil cuti 5 bulan terakhir. Ajak manager dorong recharge leave agar tetap produktif.',
+            departments: ['HR People Care', 'Tech Lead'], done: false
+          }
+        ],
+
+        init() {
+          this.updateLog('GET /sheets/Employee_Databank_500 -> 8 active triggers pushed to ' + this.targetTool);
+        },
+
+        get filteredTasks() {
+          return this.tasks.filter(t => {
+            if (this.horizon !== 'ALL' && t.horizon !== this.horizon) return false;
+            if (this.categoryFilter !== 'ALL' && t.category !== this.categoryFilter) return false;
+            return true;
+          });
+        },
+
+        toggleDone(task) {
+          task.done = !task.done;
+          this.updateLog(`PATCH /api/${this.targetTool.toLowerCase()}/tasks/${task.id}\n{ "completed": ${task.done}, "employee": "${task.employee}", "synced_to_sheet": true }`);
+        },
+
+        runCronSync() {
+          this.syncing = true;
+          setTimeout(() => {
+            this.syncing = false;
+            const now = new Date().toLocaleTimeString('en-GB');
+            this.updateLog(`[${now}] Apps Script Cron OK\nScanned: 500 employee rows (16 entities)\nNew Tasks Pushed to ${this.targetTool}: ${this.tasks.length}\nMissed Milestones: 0 | Manual Check: 0 min`);
+          }, 550);
+        },
+
+        pushCustomEvent() {
+          const name = this.newEvent.employee.trim() || 'New Employee';
+          const cat = this.categories.find(c => c.id === this.newEvent.category) || this.categories[0];
+          const newId = Date.now();
+          const item = {
+            id: newId,
+            horizon: this.newEvent.horizon,
+            category: cat.id,
+            triggerLabel: `${cat.code}. ${cat.label.split(' ')[0]}`,
+            employee: name,
+            flag: '🌐',
+            entity: 'Custom Trigger Test',
+            title: `[Auto-Created] ${cat.label} — ${name}`,
+            actionNote: `Otomatis dikirim dari Google Sheets via Apps Script (${this.newEvent.horizon}) agar HR & departemen terkait punya waktu persiapan.`,
+            departments: ['HR People Ops', 'Line Manager', 'Cross-Dept Partner'],
+            done: false
+          };
+          this.tasks.unshift(item);
+          this.horizon = 'ALL';
+          this.categoryFilter = 'ALL';
+          this.updateLog(`POST /api/${this.targetTool.toLowerCase()}/tasks\n{\n  "title": "${item.title}",\n  "lead_time": "${item.horizon}",\n  "followers": ["HR", "Manager", "Cross-Dept"]\n}`);
+        },
+
+        updateLog(text) {
+          this.apiLog = text;
+        }
+      }
+    }
+  </script>
+</body>
+</html>

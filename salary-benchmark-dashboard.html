@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>26-Country Global Salary Benchmarking & AI Compensation Assistant | Nugroho Amdal, S.S., CI.</title>
+  <meta name="description" content="Simulasi interaktif 26-Country Global Salary Benchmarking & Job Leveling Tool dengan AI Compensation Chat Assistant karya Nugroho Amdal, S.S., CI. Konversi mata uang lokal ke USD, P25/P50/P75, Compa-Ratio, dan metodologi riset kompensasi lintas negara.">
+  <link rel="canonical" href="https://nugrohoamdalportfolio.dpdns.org/salary-benchmark-dashboard.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:url" content="https://nugrohoamdalportfolio.dpdns.org/salary-benchmark-dashboard.html">
+  <meta property="og:site_name" content="Nugroho Amdal Professional Portfolio">
+  <meta property="og:title" content="26-Country Global Salary Benchmarking & AI Assistant | Nugroho Amdal">
+  <meta property="og:description" content="Simulasi interaktif Salary Benchmarking 26 negara (mata uang lokal + USD), Job Leveling L1–L6, Compa-Ratio Offer Simulator, dan AI Compensation Chat untuk Hiring Manager & Recruiter.">
+  <meta property="og:image" content="https://nugrohoamdalportfolio.dpdns.org/assets/hero-cutout.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232563EB'/><text x='50' y='66' font-size='52' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23FFFFFF'>$</text></svg>">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pageBg: '#F8FAFC',
+            surface: '#FFFFFF',
+            cardBorder: '#E2E8F0',
+            brandBlue: '#2563EB',
+            brandIndigo: '#4F46E5',
+            brandEmerald: '#059669',
+            brandAmber: '#D97706',
+            brandRose: '#E11D48'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <style>
+    html, body { max-width: 100%; overflow-x: clip; }
+    body { background: #F8FAFC; color: #0F172A; font-family: 'Inter', sans-serif; }
+    [x-cloak] { display: none !important; }
+    .chat-scroll::-webkit-scrollbar { width: 5px; }
+    .chat-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+  </style>
+</head>
+<body x-data="salaryApp()" x-init="init()" class="antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar (Clean Light SaaS) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="products.html#salary-benchmarking" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-brandBlue transition px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 shrink-0">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span x-text="lang === 'id' ? 'Katalog' : 'Catalog'"></span>
+        </a>
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <i class="fa-solid fa-earth-americas text-sm"></i>
+          </div>
+          <div class="truncate">
+            <h1 class="font-display font-bold text-sm sm:text-base text-slate-900 truncate">
+              <span x-text="lang === 'id' ? 'Global Salary Benchmarking' : 'Global Salary Benchmarking'"></span>
+              <span class="hidden md:inline text-brandBlue font-semibold">• 26 Countries + AI</span>
+            </h1>
+            <p class="text-[11px] text-slate-500 truncate" x-text="lang === 'id' ? 'Arsitektur Kompensasi Lintas Negara & AI Assistant untuk Hiring Manager' : 'Multi-Country Compensation Architecture & Hiring Manager AI Assistant'"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <span class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">
+          <i class="fa-solid fa-shield-halved text-amber-600"></i>
+          NDA-Safe Synthetic Dataset
+        </span>
+
+        <!-- Language Switcher -->
+        <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 text-xs font-semibold">
+          <button @click="lang = 'id'" :class="lang === 'id' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'" class="px-2.5 py-1 rounded-md transition">ID</button>
+          <button @click="lang = 'en'" :class="lang === 'en' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'" class="px-2.5 py-1 rounded-md transition">EN</button>
+        </div>
+
+        <a href="https://wa.me/6285395940406?text=Halo%20Mas%20Amdal%2C%20saya%20tertarik%20diskusi%20implementasi%20Global%20Salary%20Benchmarking%20%26%20AI%20Compensation%20Tool%20untuk%20perusahaan%20kami." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brandBlue hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span x-text="lang === 'id' ? 'Pesan Custom Setup' : 'Request Setup'"></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 space-y-6 flex-1">
+
+    <!-- Visual Architecture Workflow Diagram -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-blue-100 text-brandBlue flex items-center justify-center text-xs"><i class="fa-solid fa-diagram-project"></i></span>
+          <h2 class="font-display font-bold text-sm text-slate-900" x-text="lang === 'id' ? 'Visual Workflow: Cara Kerja Sistem Salary Benchmarking 26 Negara + AI' : 'Visual Workflow: How the 26-Country Salary Benchmarking + AI Engine Works'"></h2>
+        </div>
+        <button @click="showWorkflow = !showWorkflow" class="text-xs font-semibold text-brandBlue hover:underline">
+          <span x-text="showWorkflow ? (lang === 'id' ? 'Sembunyikan Alur' : 'Hide Workflow') : (lang === 'id' ? 'Tampilkan Alur' : 'Show Workflow')"></span>
+        </button>
+      </div>
+
+      <div x-show="showWorkflow" x-transition class="p-5">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3 items-stretch relative">
+          <!-- Step 1 -->
+          <div class="rounded-xl border border-blue-100 bg-blue-50/50 p-3.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full">01 • Research</span>
+              <i class="fa-solid fa-graduation-cap text-blue-600"></i>
+            </div>
+            <h3 class="font-bold text-xs text-slate-900 mb-1" x-text="lang === 'id' ? 'Riset Akademis & Pasar' : 'Academic & Market Research'"></h3>
+            <p class="text-[11px] text-slate-600 leading-relaxed" x-text="lang === 'id' ? 'Menggabungkan pendekatan riset kampus Spanyol & Italia + data pasar lokal 26 negara.' : 'Combines Spanish & Italian university compensation frameworks + 26-country market cuts.'"></p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="rounded-xl border border-indigo-100 bg-indigo-50/50 p-3.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-full">02 • Databank</span>
+              <i class="fa-solid fa-table text-indigo-600"></i>
+            </div>
+            <h3 class="font-bold text-xs text-slate-900 mb-1" x-text="lang === 'id' ? 'Spreadsheet 26 Negara' : '26-Country Spreadsheet'"></h3>
+            <p class="text-[11px] text-slate-600 leading-relaxed" x-text="lang === 'id' ? 'Nilai gaji lokal per role & level (L1–L6) lintas 16 cluster entitas, mudah di-update kapan saja.' : 'Local currency pay bands per role & level (L1–L6) across 16 entity clusters, easily updatable.'"></p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="rounded-xl border border-emerald-100 bg-emerald-50/50 p-3.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">03 • Normalize</span>
+              <i class="fa-solid fa-dollar-sign text-emerald-600"></i>
+            </div>
+            <h3 class="font-bold text-xs text-slate-900 mb-1" x-text="lang === 'id' ? 'Konversi USD & Kuartil' : 'USD Normalization & Bands'"></h3>
+            <p class="text-[11px] text-slate-600 leading-relaxed" x-text="lang === 'id' ? 'Otomatis konversi mata uang lokal ke USD dengan pita P25, P50 (Median), P75 & Compa-Ratio.' : 'Auto-converts local currency to USD with P25, P50 (Median), P75 & Compa-Ratio scoring.'"></p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-3.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-violet-700 bg-violet-100 px-2 py-0.5 rounded-full">04 • AI Layer</span>
+              <i class="fa-solid fa-robot text-violet-600"></i>
+            </div>
+            <h3 class="font-bold text-xs text-slate-900 mb-1" x-text="lang === 'id' ? 'AI Compensation Chat' : 'AI Compensation Chat'"></h3>
+            <p class="text-[11px] text-slate-600 leading-relaxed" x-text="lang === 'id' ? 'Tanpa scroll ribuan baris—Hiring Manager & Recruiter cukup tanya ke chat untuk cek budget.' : 'Zero endless scrolling—Hiring Managers & Recruiters simply ask the chat for instant budgets.'"></p>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="rounded-xl border border-amber-100 bg-amber-50/50 p-3.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">05 • Decision</span>
+              <i class="fa-solid fa-handshake text-amber-600"></i>
+            </div>
+            <h3 class="font-bold text-xs text-slate-900 mb-1" x-text="lang === 'id' ? 'Offering Adil & Cepat' : 'Fair & Fast Offer'"></h3>
+            <p class="text-[11px] text-slate-600 leading-relaxed" x-text="lang === 'id' ? 'Keputusan penawaran gaji lintas negara objektif, kompetitif, dan hemat waktu rekrutmen.' : 'Objective, competitive cross-border offers without pay-equity blind spots.'"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1" x-text="lang === 'id' ? 'Cakupan Global' : 'Global Coverage'"></div>
+        <div class="flex items-baseline gap-2">
+          <span class="font-display text-2xl font-extrabold text-slate-900">26</span>
+          <span class="text-xs font-semibold text-brandBlue" x-text="lang === 'id' ? 'Negara (APAC/EMEA/AM)' : 'Countries (APAC/EMEA/AM)'"></span>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-1" x-text="lang === 'id' ? '16 Cluster Entitas • ~500 Skala Talenta' : '16 Entity Clusters • ~500 Talent Scale'"></p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1" x-text="lang === 'id' ? 'Median Pasar (Filter Aktif)' : 'Active Filter Median (P50)'"></div>
+        <div class="flex items-baseline gap-2">
+          <span class="font-display text-2xl font-extrabold text-emerald-600" x-text="formatUSD(filteredStats.avgP50)"></span>
+          <span class="text-xs font-medium text-slate-500">/ mo</span>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-1" x-text="lang === 'id' ? 'Rata-rata P50 USD pada hasil filter' : 'Average P50 USD across filtered rows'"></p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1" x-text="lang === 'id' ? 'Metodologi Riset' : 'Research Methodology'"></div>
+        <div class="flex items-baseline gap-2">
+          <span class="font-display text-lg font-extrabold text-indigo-600" x-text="lang === 'id' ? 'Spanyol & Italia' : 'Spain & Italy'"></span>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-1" x-text="lang === 'id' ? 'Pendekatan riset akademis + pasar lokal' : 'Academic compensation model + local cuts'"></p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1" x-text="lang === 'id' ? 'Baris Benchmark Aktif' : 'Matching Benchmark Rows'"></div>
+        <div class="flex items-baseline gap-2">
+          <span class="font-display text-2xl font-extrabold text-slate-900" x-text="filteredRows.length"></span>
+          <span class="text-xs font-semibold text-slate-500" x-text="lang === 'id' ? 'kombinasi posisi' : 'role combinations'"></span>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-1" x-text="lang === 'id' ? 'Mata uang lokal + konversi USD real-time' : 'Local currency + real-time USD conversion'"></p>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace: Left (Benchmark Explorer + Offer Simulator) | Right (AI Compensation Chat) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN (8 cols) -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- Filter & Databank Explorer Card -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-slate-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-display font-bold text-base text-slate-900" x-text="lang === 'id' ? 'Databank Benchmark Gaji 26 Negara' : '26-Country Salary Benchmark Databank'"></h2>
+                <p class="text-xs text-slate-500" x-text="lang === 'id' ? 'Setiap negara menampilkan nilai mata uang lokal + ekuivalen bulanan dalam USD (P25 / P50 / P75).' : 'Each country displays local currency pay bands + monthly USD equivalents (P25 / P50 / P75).'"></p>
+              </div>
+              <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 text-[11px] font-semibold">
+                <button @click="period = 'monthly'" :class="period === 'monthly' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'" class="px-2.5 py-1 rounded-md transition" x-text="lang === 'id' ? 'Bulanan' : 'Monthly'"></button>
+                <button @click="period = 'annual'" :class="period === 'annual' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'" class="px-2.5 py-1 rounded-md transition" x-text="lang === 'id' ? 'Tahunan (12x)' : 'Annual (12x)'"></button>
+              </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1" x-text="lang === 'id' ? 'Region' : 'Region'"></label>
+                <select x-model="filters.region" @change="filters.country = 'ALL'" class="w-full text-xs rounded-lg border border-slate-300 bg-white px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="ALL" x-text="lang === 'id' ? 'Semua Region (26 Negara)' : 'All Regions (26 Countries)'"></option>
+                  <option value="APAC">APAC (8)</option>
+                  <option value="EMEA">EMEA (13)</option>
+                  <option value="Americas">Americas (5)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1" x-text="lang === 'id' ? 'Negara' : 'Country'"></label>
+                <select x-model="filters.country" class="w-full text-xs rounded-lg border border-slate-300 bg-white px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="ALL" x-text="lang === 'id' ? 'Semua Negara' : 'All Countries'"></option>
+                  <template x-for="c in availableCountries" :key="c.code">
+                    <option :value="c.name" x-text="c.flag + ' ' + c.name + ' (' + c.currency + ')'"></option>
+                  </template>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1" x-text="lang === 'id' ? 'Divisi / Entitas' : 'Job Family / Entity'"></label>
+                <select x-model="filters.family" class="w-full text-xs rounded-lg border border-slate-300 bg-white px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="ALL" x-text="lang === 'id' ? 'Semua Divisi' : 'All Job Families'"></option>
+                  <template x-for="f in jobFamilies" :key="f.id">
+                    <option :value="f.id" x-text="f.label"></option>
+                  </template>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1" x-text="lang === 'id' ? 'Job Level' : 'Job Level'"></label>
+                <select x-model="filters.level" class="w-full text-xs rounded-lg border border-slate-300 bg-white px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <template x-for="lv in levels" :key="lv.code">
+                    <option :value="lv.code" x-text="lv.code + ' — ' + lv.label"></option>
+                  </template>
+                </select>
+              </div>
+            </div>
+
+            <!-- Role Search -->
+            <div class="relative">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <input type="text" x-model="filters.search" :placeholder="lang === 'id' ? 'Cari posisi (mis. Consultant, Instructional Designer, Developer, HR, Marketing)...' : 'Search role (e.g., Consultant, Instructional Designer, Developer, HR, Marketing)...'" class="w-full pl-8 pr-3 py-2 text-xs rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+          </div>
+
+          <!-- Responsive Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <th class="py-3 px-4" x-text="lang === 'id' ? 'Negara & Mata Uang' : 'Country & Currency'"></th>
+                  <th class="py-3 px-4" x-text="lang === 'id' ? 'Posisi & Cluster Entitas' : 'Role & Entity Cluster'"></th>
+                  <th class="py-3 px-4 text-right" x-text="lang === 'id' ? 'Band Lokal (P25 – P75)' : 'Local Band (P25 – P75)'"></th>
+                  <th class="py-3 px-4 text-right" x-text="lang === 'id' ? 'Median USD (P50)' : 'USD Median (P50)'"></th>
+                  <th class="py-3 px-4 text-center" x-text="lang === 'id' ? 'Aksi' : 'Action'"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-xs">
+                <template x-for="row in paginatedRows" :key="row.id">
+                  <tr class="hover:bg-blue-50/40 transition">
+                    <td class="py-3 px-4 whitespace-nowrap">
+                      <div class="font-semibold text-slate-900" x-text="row.flag + ' ' + row.country"></div>
+                      <div class="text-[10px] text-slate-500" x-text="row.region + ' • ' + row.currency + ' (Tier ' + row.tier + ')'"></div>
+                    </td>
+                    <td class="py-3 px-4">
+                      <div class="font-semibold text-slate-800" x-text="row.role"></div>
+                      <div class="text-[10px] text-slate-500" x-text="row.level + ' • ' + row.familyLabel"></div>
+                    </td>
+                    <td class="py-3 px-4 text-right whitespace-nowrap">
+                      <div class="font-semibold text-slate-800" x-text="formatLocal(row.p25Local, row.currency) + ' – ' + formatLocal(row.p75Local, row.currency)"></div>
+                      <div class="text-[10px] text-slate-500" x-text="'P50: ' + formatLocal(row.p50Local, row.currency)"></div>
+                    </td>
+                    <td class="py-3 px-4 text-right whitespace-nowrap">
+                      <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-bold" x-text="formatUSD(row.p50Usd)"></span>
+                      <div class="text-[10px] text-slate-400 mt-0.5" x-text="formatUSD(row.p25Usd) + ' – ' + formatUSD(row.p75Usd)"></div>
+                    </td>
+                    <td class="py-3 px-4 text-center whitespace-nowrap">
+                      <button @click="loadIntoSimulator(row)" class="px-2.5 py-1 rounded-md bg-blue-50 hover:bg-brandBlue text-brandBlue hover:text-white text-[11px] font-semibold transition" x-text="lang === 'id' ? 'Uji Offer' : 'Test Offer'"></button>
+                    </td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+            <span x-text="(lang === 'id' ? 'Menampilkan ' : 'Showing ') + paginatedRows.length + (lang === 'id' ? ' dari ' : ' of ') + filteredRows.length + (lang === 'id' ? ' baris' : ' rows')"></span>
+            <div class="flex items-center gap-2">
+              <button @click="if(page > 1) page--" :disabled="page <= 1" class="px-2.5 py-1 rounded border border-slate-300 bg-white disabled:opacity-40 hover:bg-slate-100">Prev</button>
+              <span class="font-semibold" x-text="page + ' / ' + totalPages"></span>
+              <button @click="if(page < totalPages) page++" :disabled="page >= totalPages" class="px-2.5 py-1 rounded border border-slate-300 bg-white disabled:opacity-40 hover:bg-slate-100">Next</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Candidate Offer & Compa-Ratio Simulator -->
+        <section id="offer-simulator" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs"><i class="fa-solid fa-scale-balanced"></i></span>
+              <div>
+                <h2 class="font-display font-bold text-base text-slate-900" x-text="lang === 'id' ? 'Simulator Compa-Ratio & Penawaran Kandidat' : 'Candidate Offer & Compa-Ratio Simulator'"></h2>
+                <p class="text-xs text-slate-500" x-text="lang === 'id' ? 'Masukkan ekspektasi gaji kandidat (USD/bulan) untuk cek posisi kuartil dan rekomendasi negosiasi HR.' : 'Enter candidate salary expectation (USD/month) to evaluate quartile band and HR negotiation guidance.'"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1" x-text="lang === 'id' ? 'Negara Kandidat' : 'Candidate Country'"></label>
+              <select x-model="sim.country" class="w-full text-xs rounded-lg border border-slate-300 px-2.5 py-2">
+                <template x-for="c in countries" :key="c.code">
+                  <option :value="c.name" x-text="c.flag + ' ' + c.name"></option>
+                </template>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1" x-text="lang === 'id' ? 'Posisi' : 'Role'"></label>
+              <select x-model="sim.role" class="w-full text-xs rounded-lg border border-slate-300 px-2.5 py-2">
+                <template x-for="r in roles" :key="r.title">
+                  <option :value="r.title" x-text="r.title"></option>
+                </template>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Level</label>
+              <select x-model="sim.level" class="w-full text-xs rounded-lg border border-slate-300 px-2.5 py-2">
+                <template x-for="lv in levels" :key="lv.code">
+                  <option :value="lv.code" x-text="lv.code + ' — ' + lv.label"></option>
+                </template>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1" x-text="lang === 'id' ? 'Ekspektasi (USD/bln)' : 'Expected (USD/mo)'"></label>
+              <input type="number" min="100" step="50" x-model.number="sim.offerUsd" class="w-full text-xs font-bold rounded-lg border border-blue-300 bg-blue-50/40 px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+          </div>
+
+          <!-- Computed Result -->
+          <div class="rounded-xl border p-4" :class="simResult.boxClass">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold" :class="simResult.badgeClass" x-text="simResult.statusLabel"></span>
+                <p class="text-xs text-slate-700 mt-1.5 font-medium" x-text="simResult.advice"></p>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Compa-Ratio</div>
+                <div class="font-display text-2xl font-extrabold" :class="simResult.ratioTextClass" x-text="simResult.compaRatio + '%'"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-200/70 text-xs">
+              <div>
+                <span class="text-[10px] text-slate-500 block">P25 (Entry Band)</span>
+                <span class="font-bold text-slate-800" x-text="formatUSD(simResult.p25Usd)"></span>
+                <span class="text-[10px] text-slate-500 block" x-text="formatLocal(simResult.p25Local, simResult.currency)"></span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-500 block">P50 (Market Median)</span>
+                <span class="font-bold text-emerald-700" x-text="formatUSD(simResult.p50Usd)"></span>
+                <span class="text-[10px] text-slate-500 block" x-text="formatLocal(simResult.p50Local, simResult.currency)"></span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-500 block">P75 (Top Talent)</span>
+                <span class="font-bold text-slate-800" x-text="formatUSD(simResult.p75Usd)"></span>
+                <span class="text-[10px] text-slate-500 block" x-text="formatLocal(simResult.p75Local, simResult.currency)"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN (4 cols): AI Compensation Chat Assistant -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-20">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col" style="height: 620px;">
+          <!-- Chat Header -->
+          <div class="px-4 py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center">
+                <i class="fa-solid fa-sparkles text-sm"></i>
+              </div>
+              <div>
+                <h2 class="font-display font-bold text-sm leading-tight">AI Compensation Assistant</h2>
+                <p class="text-[11px] text-blue-100" x-text="lang === 'id' ? 'Tanya budget 26 negara tanpa scroll' : 'Query 26-country budgets instantly'"></p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-[10px] font-bold text-emerald-100">0ms Live</span>
+          </div>
+
+          <!-- Quick Prompts -->
+          <div class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5" x-text="lang === 'id' ? 'Contoh Pertanyaan Hiring Manager:' : 'Quick Hiring Manager Prompts:'"></div>
+            <div class="flex flex-wrap gap-1.5">
+              <button @click="askPrompt('Bandingkan Senior KPI Consultant di Romania vs Indonesia')" class="text-[11px] px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-blue-400 hover:text-brandBlue text-slate-700 transition">Romania vs Indonesia</button>
+              <button @click="askPrompt('Budget Mid Full-Stack Developer di Malaysia')" class="text-[11px] px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-blue-400 hover:text-brandBlue text-slate-700 transition">Dev di Malaysia</button>
+              <button @click="askPrompt('Kandidat minta $2800 untuk Senior Digital Marketing di UAE')" class="text-[11px] px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-blue-400 hover:text-brandBlue text-slate-700 transition">Cek Offer $2,800 UAE</button>
+              <button @click="askPrompt('Negara paling hemat untuk Instructional Designer L3')" class="text-[11px] px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-blue-400 hover:text-brandBlue text-slate-700 transition">Top Cost-Efficient</button>
+            </div>
+          </div>
+
+          <!-- Messages -->
+          <div x-ref="chatBox" class="flex-1 overflow-y-auto p-4 space-y-3 chat-scroll bg-slate-50/40">
+            <template x-for="(msg, i) in messages" :key="i">
+              <div :class="msg.sender === 'user' ? 'flex justify-end' : 'flex justify-start'">
+                <div :class="msg.sender === 'user' ? 'bg-brandBlue text-white rounded-2xl rounded-tr-sm' : 'bg-white border border-slate-200 text-slate-800 rounded-2xl rounded-tl-sm shadow-sm'" class="max-w-[90%] px-3.5 py-2.5 text-xs leading-relaxed">
+                  <div x-html="msg.html"></div>
+                </div>
+              </div>
+            </template>
+          </div>
+
+          <!-- Chat Input -->
+          <form @submit.prevent="sendChat()" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+            <input type="text" x-model="chatInput" :placeholder="lang === 'id' ? 'Tanya negara, posisi, level, atau $offer...' : 'Ask country, role, level, or $offer...'" class="flex-1 text-xs rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <button type="submit" class="w-9 h-9 rounded-xl bg-brandBlue hover:bg-blue-700 text-white flex items-center justify-center shrink-0 transition">
+              <i class="fa-solid fa-paper-plane text-xs"></i>
+            </button>
+          </form>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom Commercial Value Banner -->
+    <section class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+          <i class="fa-solid fa-award"></i>
+          <span x-text="lang === 'id' ? 'Tersedia untuk Implementasi Perusahaan Anda (One-Time Ownership)' : 'Available for Custom Enterprise Deployment (One-Time Ownership)'"></span>
+        </span>
+        <h3 class="font-display font-bold text-base sm:text-lg" x-text="lang === 'id' ? 'Hemat Rp 100 Jt+/Tahun Dibanding Langganan SaaS Kompensasi Global' : 'Save $6,000+/Year vs Recurring Global Compensation SaaS Subscriptions'"></h3>
+        <p class="text-xs text-slate-300 max-w-2xl" x-text="lang === 'id' ? '100% hak milik databank di Google Workspace perusahaan Anda, dilengkapi AI Compensation Chat untuk Hiring Manager & Recruiter, garansi penyesuaian 30 hari, serta harga fleksibel & terbuka untuk negosiasi.' : '100% databank ownership in your Google Workspace, equipped with an AI Compensation Chat for Hiring Managers & Recruiters, 30-day adjustment warranty, and flexible negotiable terms.'"></p>
+      </div>
+      <a href="https://wa.me/6285395940406?text=Halo%20Mas%20Amdal%2C%20saya%20baru%20mencoba%20simulasi%2026-Country%20Salary%20Benchmarking%20%2B%20AI%20dan%20ingin%20diskusi%20implementasinya." target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs whitespace-nowrap transition shadow-lg">
+        <i class="fa-brands fa-whatsapp mr-1.5"></i>
+        <span x-text="lang === 'id' ? 'Diskusi & Nego via WhatsApp' : 'Discuss & Negotiate via WhatsApp'"></span>
+      </a>
+    </section>
+  </main>
+
+  <script>
+    function salaryApp() {
+      return {
+        lang: 'id',
+        showWorkflow: true,
+        period: 'monthly',
+        page: 1,
+        perPage: 10,
+        filters: { region: 'ALL', country: 'ALL', family: 'ALL', level: 'L4', search: '' },
+        sim: { country: 'Romania', role: 'KPI & Strategy Consultant', level: 'L4', offerUsd: 2600 },
+        chatInput: '',
+        messages: [],
+
+        countries: [
+          // APAC (8)
+          { code: 'AU', name: 'Australia', flag: '🇦🇺', region: 'APAC', currency: 'AUD', fx: 1.54, index: 1.00, tier: 1 },
+          { code: 'SG', name: 'Singapore', flag: '🇸🇬', region: 'APAC', currency: 'SGD', fx: 1.35, index: 0.96, tier: 1 },
+          { code: 'MY', name: 'Malaysia', flag: '🇲🇾', region: 'APAC', currency: 'MYR', fx: 4.45, index: 0.42, tier: 2 },
+          { code: 'ID', name: 'Indonesia', flag: '🇮🇩', region: 'APAC', currency: 'IDR', fx: 15800, index: 0.31, tier: 3 },
+          { code: 'PH', name: 'Philippines', flag: '🇵🇭', region: 'APAC', currency: 'PHP', fx: 58.0, index: 0.29, tier: 3 },
+          { code: 'IN', name: 'India', flag: '🇮🇳', region: 'APAC', currency: 'INR', fx: 84.0, index: 0.32, tier: 3 },
+          { code: 'VN', name: 'Vietnam', flag: '🇻🇳', region: 'APAC', currency: 'VND', fx: 25300, index: 0.30, tier: 3 },
+          { code: 'TH', name: 'Thailand', flag: '🇹🇭', region: 'APAC', currency: 'THB', fx: 34.5, index: 0.38, tier: 2 },
+          // EMEA (13)
+          { code: 'GB', name: 'United Kingdom', flag: '🇬🇧', region: 'EMEA', currency: 'GBP', fx: 0.79, index: 0.95, tier: 1 },
+          { code: 'DE', name: 'Germany', flag: '🇩🇪', region: 'EMEA', currency: 'EUR', fx: 0.92, index: 0.92, tier: 1 },
+          { code: 'AE', name: 'UAE', flag: '🇦🇪', region: 'EMEA', currency: 'AED', fx: 3.67, index: 0.84, tier: 1 },
+          { code: 'SA', name: 'Saudi Arabia', flag: '🇸🇦', region: 'EMEA', currency: 'SAR', fx: 3.75, index: 0.80, tier: 1 },
+          { code: 'QA', name: 'Qatar', flag: '🇶🇦', region: 'EMEA', currency: 'QAR', fx: 3.64, index: 0.82, tier: 1 },
+          { code: 'ES', name: 'Spain', flag: '🇪🇸', region: 'EMEA', currency: 'EUR', fx: 0.92, index: 0.66, tier: 2 },
+          { code: 'IT', name: 'Italy', flag: '🇮🇹', region: 'EMEA', currency: 'EUR', fx: 0.92, index: 0.64, tier: 2 },
+          { code: 'PL', name: 'Poland', flag: '🇵🇱', region: 'EMEA', currency: 'PLN', fx: 4.02, index: 0.56, tier: 2 },
+          { code: 'RO', name: 'Romania', flag: '🇷🇴', region: 'EMEA', currency: 'RON', fx: 4.58, index: 0.48, tier: 2 },
+          { code: 'TR', name: 'Turkey', flag: '🇹🇷', region: 'EMEA', currency: 'TRY', fx: 34.2, index: 0.36, tier: 3 },
+          { code: 'ZA', name: 'South Africa', flag: '🇿🇦', region: 'EMEA', currency: 'ZAR', fx: 18.1, index: 0.44, tier: 2 },
+          { code: 'EG', name: 'Egypt', flag: '🇪🇬', region: 'EMEA', currency: 'EGP', fx: 49.0, index: 0.24, tier: 3 },
+          { code: 'PK', name: 'Pakistan', flag: '🇵🇰', region: 'EMEA', currency: 'PKR', fx: 278.0, index: 0.23, tier: 3 },
+          // Americas (5)
+          { code: 'US', name: 'United States', flag: '🇺🇸', region: 'Americas', currency: 'USD', fx: 1.00, index: 1.15, tier: 1 },
+          { code: 'CA', name: 'Canada', flag: '🇨🇦', region: 'Americas', currency: 'CAD', fx: 1.39, index: 0.94, tier: 1 },
+          { code: 'MX', name: 'Mexico', flag: '🇲🇽', region: 'Americas', currency: 'MXN', fx: 20.1, index: 0.43, tier: 2 },
+          { code: 'BR', name: 'Brazil', flag: '🇧🇷', region: 'Americas', currency: 'BRL', fx: 5.80, index: 0.41, tier: 2 },
+          { code: 'CO', name: 'Colombia', flag: '🇨🇴', region: 'Americas', currency: 'COP', fx: 4350, index: 0.35, tier: 3 }
+        ],
+
+        jobFamilies: [
+          { id: 'advisory', label: 'Research & Strategy Advisory' },
+          { id: 'edtech', label: 'EdTech, L&D & Content Labs' },
+          { id: 'marketing', label: 'Marketing & Multimedia' },
+          { id: 'tech', label: 'Technology & Product' },
+          { id: 'ops', label: 'Global Ops, HR & Finance' }
+        ],
+
+        levels: [
+          { code: 'L1', label: 'Intern / Entry', mult: 0.42 },
+          { code: 'L2', label: 'Junior', mult: 0.65 },
+          { code: 'L3', label: 'Mid / Specialist', mult: 1.00 },
+          { code: 'L4', label: 'Senior', mult: 1.38 },
+          { code: 'L5', label: 'Lead / Manager', mult: 1.85 },
+          { code: 'L6', label: 'Head / Director', mult: 2.45 }
+        ],
+
+        roles: [
+          { title: 'KPI & Strategy Consultant', family: 'advisory', baseUsdL3: 4200 },
+          { title: 'Business Research Analyst', family: 'advisory', baseUsdL3: 3600 },
+          { title: 'Instructional Designer', family: 'edtech', baseUsdL3: 3400 },
+          { title: 'Certified Corporate Trainer', family: 'edtech', baseUsdL3: 3900 },
+          { title: 'Content QA & Research Editor', family: 'edtech', baseUsdL3: 2900 },
+          { title: 'Digital Marketing Specialist', family: 'marketing', baseUsdL3: 3300 },
+          { title: 'Multimedia & Podcast Producer', family: 'marketing', baseUsdL3: 3100 },
+          { title: 'Full-Stack Software Developer', family: 'tech', baseUsdL3: 4600 },
+          { title: 'Data & BI Analyst', family: 'tech', baseUsdL3: 4000 },
+          { title: 'Global HR Generalist', family: 'ops', baseUsdL3: 3500 },
+          { title: 'Talent Acquisition Specialist', family: 'ops', baseUsdL3: 3200 },
+          { title: 'Project & Program Manager', family: 'ops', baseUsdL3: 4100 }
+        ],
+
+        init() {
+          this.messages.push({
+            sender: 'ai',
+            html: 'Halo Hiring Manager & Recruiter! 👋 Saya <strong>AI Compensation Assistant</strong> (terhubung ke databank 26 negara). Tanyakan perbandingan negara, budget posisi, atau cek ekspektasi gaji kandidat dalam USD/mata uang lokal.'
+          });
+        },
+
+        get availableCountries() {
+          return this.filters.region === 'ALL'
+            ? this.countries
+            : this.countries.filter(c => c.region === this.filters.region);
+        },
+
+        calcBand(countryObj, roleObj, levelCode) {
+          const lv = this.levels.find(l => l.code === levelCode) || this.levels[2];
+          const multPeriod = this.period === 'annual' ? 12 : 1;
+          const p50Usd = Math.round(roleObj.baseUsdL3 * countryObj.index * lv.mult * multPeriod);
+          const p25Usd = Math.round(p50Usd * 0.85);
+          const p75Usd = Math.round(p50Usd * 1.18);
+          return {
+            p25Usd, p50Usd, p75Usd,
+            p25Local: Math.round(p25Usd * countryObj.fx),
+            p50Local: Math.round(p50Usd * countryObj.fx),
+            p75Local: Math.round(p75Usd * countryObj.fx),
+            currency: countryObj.currency
+          };
+        },
+
+        get filteredRows() {
+          const q = this.filters.search.trim().toLowerCase();
+          const out = [];
+          const countriesPool = this.availableCountries.filter(c => this.filters.country === 'ALL' || c.name === this.filters.country);
+          const rolesPool = this.roles.filter(r => {
+            if (this.filters.family !== 'ALL' && r.family !== this.filters.family) return false;
+            if (q && !r.title.toLowerCase().includes(q)) return false;
+            return true;
+          });
+
+          for (const c of countriesPool) {
+            for (const r of rolesPool) {
+              const fam = this.jobFamilies.find(f => f.id === r.family);
+              const band = this.calcBand(c, r, this.filters.level);
+              out.push({
+                id: `${c.code}-${r.title}-${this.filters.level}`,
+                country: c.name, flag: c.flag, region: c.region, tier: c.tier,
+                role: r.title, familyLabel: fam ? fam.label : '', level: this.filters.level,
+                ...band
+              });
+            }
+          }
+          if (this.page > Math.max(1, Math.ceil(out.length / this.perPage))) this.page = 1;
+          return out;
+        },
+
+        get totalPages() {
+          return Math.max(1, Math.ceil(this.filteredRows.length / this.perPage));
+        },
+
+        get paginatedRows() {
+          const start = (this.page - 1) * this.perPage;
+          return this.filteredRows.slice(start, start + this.perPage);
+        },
+
+        get filteredStats() {
+          if (!this.filteredRows.length) return { avgP50: 0 };
+          const sum = this.filteredRows.reduce((a, b) => a + b.p50Usd, 0);
+          return { avgP50: Math.round(sum / this.filteredRows.length) };
+        },
+
+        get simResult() {
+          const c = this.countries.find(x => x.name === this.sim.country) || this.countries[0];
+          const r = this.roles.find(x => x.title === this.sim.role) || this.roles[0];
+          const savedPeriod = this.period;
+          const lv = this.levels.find(l => l.code === this.sim.level) || this.levels[3];
+          const p50Usd = Math.round(r.baseUsdL3 * c.index * lv.mult);
+          const p25Usd = Math.round(p50Usd * 0.85);
+          const p75Usd = Math.round(p50Usd * 1.18);
+          const offer = Number(this.sim.offerUsd) || 0;
+          const ratio = p50Usd > 0 ? Math.round((offer / p50Usd) * 100) : 0;
+
+          let statusLabel, advice, boxClass, badgeClass, ratioTextClass;
+          if (offer < p25Usd) {
+            statusLabel = this.lang === 'id' ? 'Di Bawah Pasar (< P25) — Risiko Attrition' : 'Below Market (< P25) — Attrition Risk';
+            advice = this.lang === 'id'
+              ? `Ekspektasi masih di bawah P25 (${this.formatUSD(p25Usd)}). Disarankan naikkan minimal ke P25 agar retensi tetap sehat.`
+              : `Expectation is below P25 (${this.formatUSD(p25Usd)}). Recommend offering at least P25 to protect retention.`;
+            boxClass = 'bg-amber-50/70 border-amber-200';
+            badgeClass = 'bg-amber-100 text-amber-800';
+            ratioTextClass = 'text-amber-700';
+          } else if (offer <= p50Usd) {
+            statusLabel = this.lang === 'id' ? 'Ideal & Efisien (P25 – P50)' : 'Optimal & Cost-Efficient (P25 – P50)';
+            advice = this.lang === 'id'
+              ? `Masuk zona optimal! Kompetitif di pasar ${c.name} sekaligus menjaga efisiensi budget departemen.`
+              : `Sweet spot! Competitive in ${c.name} while keeping department budget lean.`;
+            boxClass = 'bg-emerald-50/70 border-emerald-200';
+            badgeClass = 'bg-emerald-100 text-emerald-800';
+            ratioTextClass = 'text-emerald-700';
+          } else if (offer <= p75Usd) {
+            statusLabel = this.lang === 'id' ? 'Kompetitif Top Talent (P50 – P75)' : 'Top Talent Band (P50 – P75)';
+            advice = this.lang === 'id'
+              ? `Di atas median pasar. Layak disetujui jika kandidat memiliki skill niche atau track record langsung siap pakai.`
+              : `Above median. Justifiable for high-impact candidates with niche skills or zero ramp-up time.`;
+            boxClass = 'bg-blue-50/70 border-blue-200';
+            badgeClass = 'bg-blue-100 text-blue-800';
+            ratioTextClass = 'text-brandBlue';
+          } else {
+            statusLabel = this.lang === 'id' ? 'Melebihi Band (> P75) — Perlu Negosiasi' : 'Above Band (> P75) — Negotiate';
+            advice = this.lang === 'id'
+              ? `Melewati batas P75 (${this.formatUSD(p75Usd)}). Disarankan negosiasi turun ke kisaran P50–P75 atau pertimbangkan level berikutnya.`
+              : `Exceeds P75 cap (${this.formatUSD(p75Usd)}). Recommend negotiating toward P50–P75 or evaluating next job band.`;
+            boxClass = 'bg-rose-50/70 border-rose-200';
+            badgeClass = 'bg-rose-100 text-rose-800';
+            ratioTextClass = 'text-rose-700';
+          }
+
+          return {
+            p25Usd, p50Usd, p75Usd,
+            p25Local: Math.round(p25Usd * c.fx),
+            p50Local: Math.round(p50Usd * c.fx),
+            p75Local: Math.round(p75Usd * c.fx),
+            currency: c.currency,
+            compaRatio: ratio,
+            statusLabel, advice, boxClass, badgeClass, ratioTextClass
+          };
+        },
+
+        loadIntoSimulator(row) {
+          this.sim.country = row.country;
+          this.sim.role = row.role;
+          this.sim.level = row.level;
+          const multDiv = this.period === 'annual' ? 12 : 1;
+          this.sim.offerUsd = Math.round(row.p50Usd / multDiv);
+          document.getElementById('offer-simulator').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        },
+
+        formatUSD(val) {
+          return '$' + Number(val || 0).toLocaleString('en-US');
+        },
+
+        formatLocal(val, cur) {
+          return cur + ' ' + Number(val || 0).toLocaleString('en-US');
+        },
+
+        askPrompt(text) {
+          this.chatInput = text;
+          this.sendChat();
+        },
+
+        sendChat() {
+          const q = this.chatInput.trim();
+          if (!q) return;
+          this.messages.push({ sender: 'user', html: this.escapeHtml(q) });
+          this.chatInput = '';
+          const reply = this.generateDeterministicReply(q);
+          this.messages.push({ sender: 'ai', html: reply });
+          this.$nextTick(() => {
+            if (this.$refs.chatBox) this.$refs.chatBox.scrollTop = this.$refs.chatBox.scrollHeight;
+          });
+        },
+
+        escapeHtml(str) {
+          return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+        },
+
+        generateDeterministicReply(q) {
+          const low = q.toLowerCase();
+
+          // Detect level
+          let lvCode = 'L3';
+          if (/\bl1\b|intern|entry/.test(low)) lvCode = 'L1';
+          else if (/\bl2\b|junior|\bjr\b/.test(low)) lvCode = 'L2';
+          else if (/\bl4\b|senior|\bsr\b/.test(low)) lvCode = 'L4';
+          else if (/\bl5\b|lead|manager/.test(low)) lvCode = 'L5';
+          else if (/\bl6\b|head|director/.test(low)) lvCode = 'L6';
+
+          // Detect role
+          let roleObj = this.roles.find(r =>
+            r.title.toLowerCase().split(/[\s&]+/).some(w => w.length > 3 && low.includes(w))
+          ) || this.roles[0];
+          if (/dev|software|engineer/.test(low)) roleObj = this.roles.find(r => r.title.includes('Developer'));
+          else if (/marketing/.test(low)) roleObj = this.roles.find(r => r.title.includes('Marketing'));
+          else if (/instructional|l&d|trainer/.test(low)) roleObj = this.roles.find(r => r.title.includes('Instructional'));
+          else if (/hr|people/.test(low)) roleObj = this.roles.find(r => r.title.includes('HR'));
+
+          // Detect countries mentioned
+          const matchedCountries = this.countries.filter(c => low.includes(c.name.toLowerCase()) || (c.code === 'AE' && low.includes('uae')) || (c.code === 'GB' && /\buk\b/.test(low)) || (c.code === 'US' && /\busa?\b/.test(low)));
+
+          // Special: cost-efficient / termurah / hemat
+          if (/hemat|murah|efficient|cheapest|lowest/.test(low)) {
+            const sorted = [...this.countries].sort((a, b) => a.index - b.index).slice(0, 4);
+            const items = sorted.map(c => {
+              const lv = this.levels.find(l => l.code === lvCode);
+              const p50 = Math.round(roleObj.baseUsdL3 * c.index * lv.mult);
+              return `<li>${c.flag} <strong>${c.name}</strong>: <strong>${this.formatUSD(p50)}/bln</strong> (${this.formatLocal(Math.round(p50 * c.fx), c.currency)})</li>`;
+            }).join('');
+            return `Untuk <strong>${roleObj.title} (${lvCode})</strong>, 4 negara paling efisien dari 26 negara:<ul class="list-disc pl-4 mt-1 space-y-0.5">${items}</ul><div class="mt-1.5 text-[11px] text-slate-500">Tip: Seimbangkan efisiensi biaya dengan overlap zona waktu tim.</div>`;
+          }
+
+          // Special: Compare 2+ countries
+          if (matchedCountries.length >= 2) {
+            const [c1, c2] = matchedCountries;
+            const lv = this.levels.find(l => l.code === lvCode);
+            const b1 = Math.round(roleObj.baseUsdL3 * c1.index * lv.mult);
+            const b2 = Math.round(roleObj.baseUsdL3 * c2.index * lv.mult);
+            const diffPct = Math.round(((b1 - b2) / Math.max(1, b2)) * 100);
+            return `<strong>Perbandingan ${roleObj.title} (${lvCode})</strong>:<br>
+              • ${c1.flag} <strong>${c1.name}</strong>: <strong>${this.formatUSD(b1)}/bln</strong> (${this.formatLocal(Math.round(b1 * c1.fx), c1.currency)})<br>
+              • ${c2.flag} <strong>${c2.name}</strong>: <strong>${this.formatUSD(b2)}/bln</strong> (${this.formatLocal(Math.round(b2 * c2.fx), c2.currency)})<br>
+              <span class="inline-block mt-1.5 px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold">Selisih: ${c1.name} ${diffPct >= 0 ? '+' + diffPct + '% lebih tinggi' : Math.abs(diffPct) + '% lebih hemat'} dari ${c2.name}</span>`;
+          }
+
+          // Detect offer dollar amount
+          const offerMatch = q.match(/\$\s?([\d,.]+)/) || q.match(/([\d]{3,5})\s?usd/i);
+          if (matchedCountries.length === 1) {
+            const c = matchedCountries[0];
+            const lv = this.levels.find(l => l.code === lvCode);
+            const p50 = Math.round(roleObj.baseUsdL3 * c.index * lv.mult);
+            const p25 = Math.round(p50 * 0.85);
+            const p75 = Math.round(p50 * 1.18);
+
+            if (offerMatch) {
+              const offerVal = Number(offerMatch[1].replace(/,/g, ''));
+              const ratio = Math.round((offerVal / p50) * 100);
+              const verdict = offerVal <= p50 ? '✅ Kompetitif & aman di budget (≤ P50)' : offerVal <= p75 ? '⚡ Di atas median (P50–P75), cocok untuk kandidat senior/niche' : '⚠️ Melebihi P75, sarankan negosiasi';
+              return `<strong>Evaluasi Offer ${this.formatUSD(offerVal)}/bln</strong> — ${c.flag} ${c.name} (${roleObj.title}, ${lvCode}):<br>
+                • P25–P75: <strong>${this.formatUSD(p25)} – ${this.formatUSD(p75)}</strong> (P50: ${this.formatUSD(p50)})<br>
+                • Lokal P50: ${this.formatLocal(Math.round(p50 * c.fx), c.currency)}<br>
+                • Compa-Ratio: <strong>${ratio}%</strong><br>
+                <div class="mt-1 font-semibold text-slate-900">${verdict}</div>`;
+            }
+
+            return `<strong>Benchmark ${c.flag} ${c.name} — ${roleObj.title} (${lvCode})</strong>:<br>
+              • P25 (Entry): <strong>${this.formatUSD(p25)}</strong> (${this.formatLocal(Math.round(p25 * c.fx), c.currency)})<br>
+              • P50 (Median): <strong class="text-emerald-700">${this.formatUSD(p50)}</strong> (${this.formatLocal(Math.round(p50 * c.fx), c.currency)})<br>
+              • P75 (Top): <strong>${this.formatUSD(p75)}</strong> (${this.formatLocal(Math.round(p75 * c.fx), c.currency)})<br>
+              <span class="text-[11px] text-slate-500">Berbasis databank lokal + metodologi riset kompensasi Spanyol & Italia.</span>`;
+          }
+
+          return `Sebutkan nama negara (dari 26 negara, mis. <em>Romania, Indonesia, Malaysia, UAE, Spain, Australia</em>) + posisi/level untuk hasil instan. Contoh: <em>"Bandingkan Senior Consultant di Romania vs Indonesia"</em> atau <em>"Cek offer $2800 untuk Senior Marketing di UAE"</em>.`;
+        }
+      }
+    }
+  </script>
+</body>
+</html>
