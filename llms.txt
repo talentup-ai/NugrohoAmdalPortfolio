@@ -8,6 +8,7 @@
 - **Full Name:** Nugroho Amdal, S.S., CI.
 - **Current Base:** Surabaya, East Java, Indonesia (Open for Hybrid/Onsite in Surabaya & Jakarta, and 100% Global Remote across APAC, EMEA, and Americas timezones).
 - **Primary Roles:**
+  - Recruitment, Employer Branding & Internal Career Growth Architect (Precision competency-probing hiring informed by mentoring 1,150+ talents as a Career Coach; proven live Employer Branding for Mr. BOB `@lifeatmrbob` [https://www.instagram.com/lifeatmrbob/, +40% applicants] and LMSL / Life Management Science Labs at The KPI Institute [https://www.linkedin.com/company/life-management-science-labs/posts/]; built internal personal development & career progression systems)
   - HR Technology & Payroll Architect (27-Sheet Zero-Macro Engine with PPh 21 TER, Pasal 17, BPJS, PP 35/2021, and 33 Audit Rules)
   - Recruitment & Manpower Planning (MPP) Architect (10-Module Zero-Macro ATS & SLA Engine)
   - Employee Value Proposition (EVP) & Culture Diagnostic Architect (Google Sheets + Apps Script Diagnostic Engine)
