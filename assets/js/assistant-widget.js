@@ -18,41 +18,46 @@ const CLOUD_RUN_ENDPOINT = 'https://backend-assistant-one.vercel.app';
   if (window.__amdalAssistantLoaded) return;
   window.__amdalAssistantLoaded = true;
 
-  // Language Detection (id or en)
+  // Language & Page Context Detection
   const isEn = document.documentElement.getAttribute('data-lang') === 'en';
+  const isBioPage = /\/bio(\/|$)/i.test(window.location.pathname);
   const AMEL_AVATAR_URL = '/assets/avatar-amel.webp';
 
-  // Text Dictionaries (Persona: Amel — Asisten Portofolio Mas Amdal)
+  // Text Dictionaries (Persona: Amel — Visitor-Centric Assistant)
   const I18N = {
     id: {
-      callout: 'Halo! Aku Amel, asisten Mas Amdal. Butuh bantuan jelajahi portofolio? Tanya di sini ✨',
+      callout: isBioPage
+        ? 'Halo, aku Amel asistennya Mas Amdal. Butuh respon cepat atau bingung pilih program yang pas sembari Kakak lihat-lihat? Tanya aku di sini ya.'
+        : 'Halo, aku Amel asistennya Mas Amdal. Butuh respon cepat sembari Kakak lihat-lihat, bisa tanya aku di sini ya.',
       btnLabel: 'Tanya Amel • Asisten Mas Amdal',
       onlineStatus: 'Online',
       headerTitle: 'Amel',
-      headerSubtitle: 'Asisten Portofolio Mas Amdal',
-      welcome: 'Halo! Kenalin, aku **Amel**, asisten portofolio Mas Amdal 😊 Lagi cari solusi untuk tim/perusahaan atau mau diskusi seputar pengembangan karier nih? Cerita santai aja, Amel siap bantu arahin!',
+      headerSubtitle: 'Asisten Mas Amdal',
+      welcome: 'Halo! Kenalin, aku **Amel**, asistennya Mas Amdal. Lagi butuh solusi karier untuk diri sendiri atau solusi HR & training untuk tim/perusahaan? Cerita santai aja, Amel siap bantu carikan yang paling pas!',
       quickPromptsLabel: 'Topik cepat yang sering ditanyakan:',
       prompts: [
-        'Lihat demo sistem HRIS & Rekrutmen',
-        'Diskusi persiapan karier & interview',
-        'Info In-House Training & Speaking'
+        'Bingung pilih program karier yang pas buat aku',
+        'Info English Training & Coaching (4.000+ jam)',
+        'Info Corporate Training & Sistem HR untuk kantor'
       ],
       placeholder: 'Tulis pesan ke Amel di sini...',
       sendBtnAria: 'Kirim pesan ke Amel',
       closeBtnAria: 'Tutup jendela asisten'
     },
     en: {
-      callout: "Hi! I'm Amel, Mas Amdal's assistant. Need help exploring? Ask me here ✨",
+      callout: isBioPage
+        ? "Hi, I'm Amel, Mas Amdal's assistant. Need a quick answer or help choosing the right program while browsing? Ask me here."
+        : "Hi, I'm Amel, Mas Amdal's assistant. Need a quick response while you browse? Feel free to ask me here.",
       btnLabel: "Ask Amel • Mas Amdal's Assistant",
       onlineStatus: 'Online',
       headerTitle: 'Amel',
-      headerSubtitle: "Mas Amdal's Portfolio Assistant",
-      welcome: "Hi there! I'm **Amel**, Mas Amdal's portfolio assistant 😊 Are you exploring HR/training solutions for your team or looking for career guidance? Feel free to share what's on your mind—happy to help!",
+      headerSubtitle: "Mas Amdal's Assistant",
+      welcome: "Hi there! I'm **Amel**, Mas Amdal's assistant. Are you looking for career guidance for yourself or HR/training solutions for your company? Share what's on your mind—I'd love to point you to the best fit!",
       quickPromptsLabel: 'Frequently explored topics:',
       prompts: [
-        'Explore live HRIS & Recruitment demos',
-        'Career mentorship & interview prep',
-        'In-House Training & Speaking details'
+        'Help me pick the right career program',
+        'English Training & Coaching (4,000+ hrs)',
+        'Corporate Training & HR Systems for teams'
       ],
       placeholder: 'Type your message here...',
       sendBtnAria: 'Send message to assistant',
