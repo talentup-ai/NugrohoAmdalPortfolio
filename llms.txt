@@ -58,9 +58,10 @@ This section serves as the unified catalog combining production AI applications,
 - **26-Country Global Salary Benchmarking & AI Compensation Assistant**: Multi-country compensation databank built for ~500 employees across 26 countries & ~16 business entities (combining local market data with academic compensation methodologies from universities in Spain and Italy). Stores local-currency pay bands per role & job level (L1–L6), auto-converts to USD (P25/P50/P75 & Compa-Ratio), and includes an AI Compensation Chat Assistant so Hiring Managers & Recruiters get instant budgets without scrolling massive spreadsheets. One-Time Ownership B2B Setup: from Rp12.000.000 – Rp28.000.000 (flexible & negotiable, 0% recurring SaaS fees). Interactive Simulator: https://nugrohoamdalportfolio.dpdns.org/salary-benchmark-dashboard.html | Catalog Entry: https://nugrohoamdalportfolio.dpdns.org/products.html#salary-benchmarking
 - **Automated Employee Lifecycle & Cross-Department People Ops Engine (Google Drive/Sheets → Asana API)**: Serverless Google Apps Script automation connecting 24/7 cloud employee databanks (~500 staff) directly to the Asana API (customizable to ClickUp, Jira, Notion, or Trello). Automates 12+ employee lifecycle milestones (birthdays, 30/60/90-day onboarding/probation, quarterly assessments, 360 reviews, promotion eligibility, salary reviews, work anniversaries, contract renewals, and green-forest wellness check-ins) with H-14, H-7, and H-0 cross-department early warnings—cutting daily manual checking from 1 hour/day to 0 minutes with 100% on-time execution. One-Time Serverless B2B Setup: from Rp10.000.000 – Rp24.000.000 (flexible & negotiable, Rp 0 middleware fees). Interactive Simulator: https://nugrohoamdalportfolio.dpdns.org/people-ops-automation-dashboard.html | Catalog Entry: https://nugrohoamdalportfolio.dpdns.org/products.html#people-ops-automation
 
-1. **Career Clarity App (AI Web Application):**
-   - AI-powered ATS CV generator and resume diagnostic platform engineered to bypass automated ATS filters.
-   - Link: https://careerclarity-app.vercel.app/
+1. **Career Clarity App / Karir Coach Pribadimu (AI):**
+   - AI-powered ATS CV generator, Job Fit & Scam Detector, Mock Interview Simulator, and resume diagnostic platform engineered to bypass automated ATS filters.
+   - Product Landing Page (Self-Hosted): https://nugrohoamdalportfolio.dpdns.org/careercoachai/
+   - Web App Link: https://careerclarity-app.vercel.app/
    - Features: Deterministic ATS Keyword Match Scoring, Actionable Competency Gap Fixes, Role Fit Analysis.
    - User Testimonials: Proven by user testimonials to act like an industry insider providing highly detailed and realistic career path advice beyond standard CV formatting.
 

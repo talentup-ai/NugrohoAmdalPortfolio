@@ -534,6 +534,49 @@
       color: #6EE7B7;
     }
 
+    /* Best Seller / Paling Laris Highlight Card */
+    @keyframes bestsellerGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 1px rgba(214, 178, 110, 0.45), 0 8px 26px rgba(214, 178, 110, 0.18);
+      }
+      50% {
+        box-shadow: 0 0 0 1px rgba(233, 207, 160, 0.85), 0 10px 32px rgba(214, 178, 110, 0.34);
+      }
+    }
+    @keyframes bestsellerSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      35%, 100% { transform: translateX(260%) skewX(-20deg); }
+    }
+    @keyframes hotPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .bio-link.bestseller {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(214, 178, 110, 0.16) 0%, rgba(13, 19, 31, 0.96) 55%, rgba(214, 178, 110, 0.1) 100%);
+      border-color: rgba(214, 178, 110, 0.72);
+      animation: bestsellerGlow 2.8s ease-in-out infinite;
+    }
+    .bio-link.bestseller::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(233, 207, 160, 0.18), transparent);
+      pointer-events: none;
+      animation: bestsellerSweep 3.8s ease-in-out infinite;
+    }
+    .link-pill.hot {
+      background: linear-gradient(135deg, #D6B26E 0%, #F59E0B 100%);
+      border-color: rgba(254, 243, 199, 0.7);
+      color: #070B12;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 12px rgba(245, 158, 11, 0.4);
+      animation: hotPulse 2s ease-in-out infinite;
+    }
+
     .link-arrow {
       color: #64748B;
       font-size: 12px;
@@ -763,25 +806,27 @@
         <i class="fa-solid fa-arrow-up-right-from-square link-arrow" aria-hidden="true"></i>
       </a>
 
-      <a class="bio-link" href="../careerdevelopment/" target="_blank" rel="noopener noreferrer" data-track-event="bio_link_click" data-track-target="talentup_bootcamp">
+      <a class="bio-link bestseller" href="../careerdevelopment/" target="_blank" rel="noopener noreferrer" data-track-event="bio_link_click" data-track-target="talentup_bootcamp">
         <div class="link-thumb logo-pad">
           <img src="../assets/logo-talentup.webp" alt="Talent Up" width="44" height="44">
         </div>
         <div class="link-body">
-          <div class="link-title">Dibimbing Sampai Dapat Kerja oleh HR Global</div>
-          <div class="link-sub">Talent Up Career Development • Lifetime Mentorship</div>
+          <div class="link-title">Bimbingan Full Sekali Bayar Sampai Dapat Kerja</div>
+          <div class="link-sub">Talent Up Career Development • Akses Seumur Hidup + 1.000+ Alumni</div>
         </div>
+        <span class="link-pill hot"><i class="fa-solid fa-fire" aria-hidden="true" style="margin-right:4px;"></i>Paling Laris</span>
         <i class="fa-solid fa-arrow-up-right-from-square link-arrow" aria-hidden="true"></i>
       </a>
 
-      <a class="bio-link" href="https://careerclarity-app.vercel.app/" target="_blank" rel="noopener noreferrer" data-track-event="bio_link_click" data-track-target="career_clarity_ai">
+      <a class="bio-link" href="../careercoachai/" target="_blank" rel="noopener noreferrer" data-track-event="bio_link_click" data-track-target="career_clarity_ai">
         <div class="link-thumb blue">
           <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
         </div>
         <div class="link-body">
           <div class="link-title">Career Coaching Pribadi (AI)</div>
-          <div class="link-sub">Audit CV ATS otomatis &amp; analisis arah karier (Career Clarity App)</div>
+          <div class="link-sub">5 AI Engine sekali bayar seumur hidup • Audit CV ATS &amp; Mock Interview</div>
         </div>
+        <span class="link-pill">AI Tool</span>
         <i class="fa-solid fa-arrow-up-right-from-square link-arrow" aria-hidden="true"></i>
       </a>
 
