@@ -267,3 +267,11 @@ URL: https://nugrohoamdalportfolio.dpdns.org/stories.html
 - Workforce Analytics & Performance KPI Design
 - Aviation English & Cabin Crew Career Coach
 - Executive Career Coach Surabaya & Jakarta
+
+---
+
+<!-- ARTICLES_LLMS_START -->
+## Latest Published Articles & Video Playbooks (Source of Truth)
+- **Articles Index:** https://nugrohoamdalportfolio.dpdns.org/articles/
+- **[Teori 20/80 Blue Ocean Job Market: Cara Dapat Kerja Lebih Cepat Bareng HR Global](https://nugrohoamdalportfolio.dpdns.org/articles/teori-20-80-blue-ocean-cara-dapat-kerja-bareng-hr-global/)** (2026-12-08 | Career, Talent Up, Remote Work, HR Global): Mayoritas pelamar kerja gagal bukan karena kurang pintar, tetapi karena menumpuk di 20% lowongan publik (Red Ocean). Pelajari strategi 80% Blue Ocean Job Market, pendekatan Neurolinguistics & Psikoanalisis karier, serta cara membangun eksposur langsung ke HR/Recruiter untuk semua level—dari fresh graduate hingga eksekutif.
+<!-- ARTICLES_LLMS_END -->
