@@ -709,6 +709,80 @@ const CLOUD_RUN_ENDPOINT = 'https://backend-assistant-one.vercel.app';
           padding: 8px 12px 12px 12px;
         }
       }
+
+      /* 1-on-1 Coaching Summary Handoff Card */
+      .amdal-summary-card {
+        margin-top: 10px;
+        padding: 12px 13px;
+        border-radius: 14px;
+        background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(15, 23, 42, 0.95));
+        border: 1px solid rgba(52, 211, 153, 0.45);
+      }
+      .amdal-summary-header {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #6EE7B7;
+        margin-bottom: 8px;
+      }
+      .amdal-summary-body {
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: #E2E8F0;
+        white-space: pre-wrap;
+        background: rgba(6, 11, 20, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+        padding: 10px 11px;
+        margin-bottom: 10px;
+      }
+      .amdal-summary-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .amdal-summary-wa-btn {
+        flex: 1 1 160px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #10B981, #059669);
+        color: #FFFFFF !important;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none !important;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.15s ease, filter 0.15s ease;
+      }
+      .amdal-summary-wa-btn:hover {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+      }
+      .amdal-summary-copy-btn {
+        flex: 0 1 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #E2E8F0;
+        font-size: 12px;
+        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+      .amdal-summary-copy-btn:hover {
+        background: rgba(255, 255, 255, 0.14);
+        border-color: rgba(110, 231, 183, 0.5);
+      }
     `;
     document.head.appendChild(styleEl);
   }
@@ -1110,7 +1184,83 @@ const CLOUD_RUN_ENDPOINT = 'https://backend-assistant-one.vercel.app';
 
     const bubbleEl = document.createElement('div');
     bubbleEl.className = 'amdal-bubble';
-    bubbleEl.innerHTML = renderMarkdown(text);
+
+    const summaryMatch = role === 'assistant'
+      ? String(text || '').match(/\[COACHING_SUMMARY\]([\s\S]*?)\[\/COACHING_SUMMARY\]/i)
+      : null;
+
+    if (summaryMatch) {
+      const beforeText = String(text).slice(0, summaryMatch.index).trim();
+      const rawSummary = summaryMatch[1].trim();
+      const afterText = String(text).slice(summaryMatch.index + summaryMatch[0].length).trim();
+
+      if (beforeText) {
+        const beforeDiv = document.createElement('div');
+        beforeDiv.innerHTML = renderMarkdown(beforeText);
+        bubbleEl.appendChild(beforeDiv);
+      }
+
+      const waPrefill = `Halo Mas Amdal, saya baru konsultasi dengan Amel untuk Career Coach 1-on-1. Berikut ringkasan kebutuhan saya:\n\n${rawSummary}\n\nMohon info jadwal yang available ya Mas.`;
+      const waUrl = `https://wa.me/6285395940406?text=${encodeURIComponent(waPrefill)}`;
+
+      const card = document.createElement('div');
+      card.className = 'amdal-summary-card';
+
+      const header = document.createElement('div');
+      header.className = 'amdal-summary-header';
+      header.textContent = 'Ringkasan Coaching 1-on-1 (Siap Kirim ke Mas Amdal)';
+
+      const body = document.createElement('div');
+      body.className = 'amdal-summary-body';
+      body.textContent = rawSummary;
+
+      const actions = document.createElement('div');
+      actions.className = 'amdal-summary-actions';
+
+      const waLink = document.createElement('a');
+      waLink.className = 'amdal-summary-wa-btn';
+      waLink.href = waUrl;
+      waLink.target = '_blank';
+      waLink.rel = 'noopener noreferrer';
+      waLink.textContent = 'Kirim ke WA Mas Amdal →';
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'amdal-summary-copy-btn';
+      copyBtn.textContent = 'Salin Ringkasan';
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(waPrefill);
+          copyBtn.textContent = 'Tersalin ✓';
+          setTimeout(() => { copyBtn.textContent = 'Salin Ringkasan'; }, 2200);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = waPrefill;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          copyBtn.textContent = 'Tersalin ✓';
+          setTimeout(() => { copyBtn.textContent = 'Salin Ringkasan'; }, 2200);
+        }
+      });
+
+      actions.appendChild(waLink);
+      actions.appendChild(copyBtn);
+      card.appendChild(header);
+      card.appendChild(body);
+      card.appendChild(actions);
+      bubbleEl.appendChild(card);
+
+      if (afterText) {
+        const afterDiv = document.createElement('div');
+        afterDiv.style.marginTop = '10px';
+        afterDiv.innerHTML = renderMarkdown(afterText);
+        bubbleEl.appendChild(afterDiv);
+      }
+    } else {
+      bubbleEl.innerHTML = renderMarkdown(text);
+    }
 
     msgEl.appendChild(bubbleEl);
     container.appendChild(msgEl);
@@ -1218,6 +1368,31 @@ const CLOUD_RUN_ENDPOINT = 'https://backend-assistant-one.vercel.app';
       setTimeout(() => {
         handleUserSend(initialPrompt);
       }, 400);
+    }
+  };
+
+  // Dedicated 1-on-1 Career Coaching Discovery Trigger (from Link-in-Bio / CTA)
+  let coachingIntroSent = false;
+  window.openAmdalCoachingChat = function () {
+    ensureWidgetBooted();
+    const calloutEl = document.getElementById('amdal-callout-bubble');
+    if (calloutEl) dismissCallout(calloutEl);
+    toggleChat(true);
+    collapseHeader();
+
+    if (!coachingIntroSent) {
+      coachingIntroSent = true;
+      const coachingOpener = isEn
+        ? 'Hi! Glad you are exploring **1-on-1 Career Coaching** with Mas Amdal. Every session focuses on **1 core career bottleneck**—no generic theory, you get custom materials and hands-on real-world practice (from startup entry-level up to BUMN Division Heads).\n\nSo I can map this cleanly before connecting you to Mas Amdal on WhatsApp: **what career goal or challenge are you hoping to solve right now?** (Totally fine if you are still unsure—just share what is happening!)'
+        : 'Halo Kak! Makasih sudah mampir buat **Career Coach 1-on-1** bareng Mas Amdal. Di sini fokusnya ke **1 bottleneck utama karier Kakak dulu**—bukan teori panjang, tapi dibuatkan materi custom lalu langsung praktik kayak di lapangan (dari entry level startup sampai Head Division BUMN sudah pernah di-coaching Mas Amdal).\n\nBiar aku bantu petakan dan nanti hasilnya tinggal Kakak kirim 1 klik ke WA Mas Amdal: **lagi kepikiran mau coaching buat tujuan apa nih Kak?** (Kalau masih bingung merumuskannya, cerita aja kendala yang lagi dihadapi sekarang!)';
+
+      setTimeout(() => {
+        appendMessage('assistant', coachingOpener);
+      }, 220);
+    }
+
+    if (window.trackPortfolioEvent) {
+      window.trackPortfolioEvent('assistant_coaching_1on1_open', {});
     }
   };
 

@@ -577,6 +577,76 @@
       animation: hotPulse 2s ease-in-out infinite;
     }
 
+    /* Terlaris #2 — Career Coach 1-on-1 (Executive Emerald Glow) */
+    @keyframes rank2Glow {
+      0%, 100% {
+        box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.4), 0 8px 24px rgba(16, 185, 129, 0.14);
+      }
+      50% {
+        box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.78), 0 10px 28px rgba(16, 185, 129, 0.28);
+      }
+    }
+    .bio-link.bestseller-2 {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(13, 19, 31, 0.96) 55%, rgba(20, 184, 166, 0.09) 100%);
+      border-color: rgba(52, 211, 153, 0.62);
+      animation: rank2Glow 3.1s ease-in-out infinite;
+    }
+    .bio-link.bestseller-2::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 42%;
+      background: linear-gradient(90deg, transparent, rgba(110, 231, 183, 0.15), transparent);
+      pointer-events: none;
+      animation: bestsellerSweep 4.4s ease-in-out 1.1s infinite;
+    }
+    .link-pill.rank-2 {
+      background: linear-gradient(135deg, #34D399 0%, #10B981 100%);
+      border-color: rgba(167, 243, 208, 0.75);
+      color: #052E1C;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
+      animation: hotPulse 2.4s ease-in-out 0.4s infinite;
+    }
+
+    /* Terlaris #3 — Career Coach AI (Sapphire-Cyan Tech Glow) */
+    @keyframes rank3Glow {
+      0%, 100% {
+        box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.36), 0 8px 22px rgba(56, 189, 248, 0.12);
+      }
+      50% {
+        box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.72), 0 10px 26px rgba(56, 189, 248, 0.24);
+      }
+    }
+    .bio-link.bestseller-3 {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14) 0%, rgba(13, 19, 31, 0.96) 55%, rgba(99, 102, 241, 0.1) 100%);
+      border-color: rgba(96, 165, 250, 0.58);
+      animation: rank3Glow 3.4s ease-in-out infinite;
+    }
+    .bio-link.bestseller-3::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 40%;
+      background: linear-gradient(90deg, transparent, rgba(186, 230, 253, 0.14), transparent);
+      pointer-events: none;
+      animation: bestsellerSweep 4.8s ease-in-out 2.2s infinite;
+    }
+    .link-pill.rank-3 {
+      background: linear-gradient(135deg, #7DD3FC 0%, #38BDF8 100%);
+      border-color: rgba(224, 242, 254, 0.75);
+      color: #082F49;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.32);
+      animation: hotPulse 2.7s ease-in-out 0.8s infinite;
+    }
+
     .link-arrow {
       color: #64748B;
       font-size: 12px;
@@ -818,7 +888,19 @@
         <i class="fa-solid fa-arrow-up-right-from-square link-arrow" aria-hidden="true"></i>
       </a>
 
-      <a class="bio-link" href="../careercoachai/" target="_blank" rel="noopener noreferrer" data-track-event="bio_link_click" data-track-target="career_clarity_ai">
+      <button type="button" class="bio-link bestseller-2" id="bio-coaching-1on1-btn" onclick="window.openAmdalCoachingChat && window.openAmdalCoachingChat()" data-track-event="bio_link_click" data-track-target="career_coach_1on1_amel">
+        <div class="link-thumb emerald">
+          <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
+        </div>
+        <div class="link-body">
+          <div class="link-title">Career Coach 1-on-1 Bareng Mas Amdal</div>
+          <div class="link-sub">Fokus 1 bottleneck utama • Materi custom &amp; langsung praktik ala Executive Coaching (Entry s/d Head/C-Level)</div>
+        </div>
+        <span class="link-pill rank-2"><i class="fa-solid fa-award" aria-hidden="true" style="margin-right:4px;"></i>Terlaris #2</span>
+        <i class="fa-solid fa-comments link-arrow" aria-hidden="true"></i>
+      </button>
+
+      <a class="bio-link bestseller-3" href="../careercoachai/" target="_blank" rel="noopener noreferrer" data-track-event="bio_link_click" data-track-target="career_clarity_ai">
         <div class="link-thumb blue">
           <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
         </div>
@@ -826,7 +908,7 @@
           <div class="link-title">Career Coaching Pribadi (AI)</div>
           <div class="link-sub">5 AI Engine sekali bayar seumur hidup • Audit CV ATS, LinkedIn &amp; Portfolio, Analisa Karir, Rekomendasi Kerja, Mock Interview &amp; Komunitas Karir</div>
         </div>
-        <span class="link-pill">AI Tool</span>
+        <span class="link-pill rank-3"><i class="fa-solid fa-bolt" aria-hidden="true" style="margin-right:4px;"></i>Terlaris #3 • AI</span>
         <i class="fa-solid fa-arrow-up-right-from-square link-arrow" aria-hidden="true"></i>
       </a>
 
@@ -864,6 +946,6 @@
 
   <script src="../assets/js/analytics-hook.js" defer></script>
   <script src="../assets/js/syllabus-modal.js" defer></script>
-  <script src="../assets/js/assistant-widget.js?v=2.3" defer></script>
+  <script src="../assets/js/assistant-widget.js?v=2.4" defer></script>
 </body>
 </html>
