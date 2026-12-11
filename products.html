@@ -618,6 +618,95 @@
           </p>
         </div>
 
+        <!-- Mini Self-Diagnosis (Visitor-First Routing — Eliminates Paradox of Choice) -->
+        <div class="mt-10 max-w-4xl mx-auto text-left">
+          <div class="text-center mb-4">
+            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold font-display">
+              <span class="lang lang-id">Mulai dari Situasi Anda Saat Ini</span>
+              <span class="lang lang-en">Start From Your Current Situation</span>
+            </span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <!-- Path 1: Job Seeker / Switch Career / Remote -->
+            <div class="glass-card rounded-2xl p-5 border border-amber-400/25 hover:border-amber-400/55 transition-all flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300 font-display mb-1.5">
+                  <span class="lang lang-id">01 • Karier &amp; Remote Job</span>
+                  <span class="lang lang-en">01 • Career &amp; Remote Work</span>
+                </div>
+                <h2 class="font-serif text-base font-bold text-white leading-snug mb-2">
+                  <span class="lang lang-id">Capek sebar CV tanpa panggilan, atau mau switch ke kerja remote</span>
+                  <span class="lang lang-en">Tired of silent applications, or pivoting into remote work</span>
+                </h2>
+                <p class="text-xs text-slate-300 leading-relaxed font-sans mb-4">
+                  <span class="lang lang-id">Cocok untuk Anda yang ingin strategi jelas, audit CV/LinkedIn oleh HR Global, dan pendampingan sampai lolos probation.</span>
+                  <span class="lang lang-en">Built for professionals who want a clear job-search system, Global HR audits, and support through probation.</span>
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <a href="/careerdevelopment/" class="px-3 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-display font-bold text-[11px] transition-colors">
+                  <span class="lang lang-id">Bimbingan Full (499rb) &rarr;</span>
+                  <span class="lang lang-en">Full Mentorship (499k) &rarr;</span>
+                </a>
+                <a href="/careercoachai/" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 font-display font-semibold text-[11px] transition-colors">
+                  <span class="lang lang-id">Coba AI (149rb)</span>
+                  <span class="lang lang-en">Try AI (149k)</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Path 2: 1-on-1 Coaching / Promotion / Specific Bottleneck -->
+            <div class="glass-card rounded-2xl p-5 border border-emerald-400/25 hover:border-emerald-400/55 transition-all flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 font-display mb-1.5">
+                  <span class="lang lang-id">02 • 1-on-1 &amp; Level Naik</span>
+                  <span class="lang lang-en">02 • 1-on-1 &amp; Career Leap</span>
+                </div>
+                <h2 class="font-serif text-base font-bold text-white leading-snug mb-2">
+                  <span class="lang lang-id">Sudah bekerja, tapi mentok di 1 tantangan spesifik</span>
+                  <span class="lang lang-en">Already employed, facing one high-stakes bottleneck</span>
+                </h2>
+                <p class="text-xs text-slate-300 leading-relaxed font-sans mb-4">
+                  <span class="lang lang-id">Persiapan promosi, interview posisi kunci, presentasi ke direksi, atau komunikasi Inggris kerja dengan materi custom &amp; praktik langsung.</span>
+                  <span class="lang lang-en">Promotion prep, key interviews, boardroom English, or negotiation with custom materials and live drills.</span>
+                </p>
+              </div>
+              <div>
+                <button type="button" onclick="window.openAmdalCoachingChat ? window.openAmdalCoachingChat() : document.getElementById('executive-coaching')?.scrollIntoView({behavior:'smooth'})"
+                        class="w-full py-2 px-3 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/45 font-display font-bold text-[11px] transition-colors cursor-pointer">
+                  <span class="lang lang-id">Petakan Kebutuhan 1-on-1 via Amel &rarr;</span>
+                  <span class="lang lang-en">Map 1-on-1 Needs with Amel &rarr;</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Path 3: Business Owner / HRD / L&D -->
+            <div class="glass-card rounded-2xl p-5 border border-sky-400/25 hover:border-sky-400/55 transition-all flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-sky-300 font-display mb-1.5">
+                  <span class="lang lang-id">03 • Owner, HRD &amp; L&amp;D</span>
+                  <span class="lang lang-en">03 • Owners, HR &amp; L&amp;D</span>
+                </div>
+                <h2 class="font-serif text-base font-bold text-white leading-snug mb-2">
+                  <span class="lang lang-id">Tim habis waktu di admin HR manual, atau butuh training aplikatif</span>
+                  <span class="lang lang-en">HR team bogged down in manual admin, or need practical training</span>
+                </h2>
+                <p class="text-xs text-slate-300 leading-relaxed font-sans mb-4">
+                  <span class="lang lang-id">Otomasi HRIS/Payroll, AI Helpdesk SOP, Salary Benchmarking 26 negara (sekali beli, 0% SaaS), &amp; In-House Training BNSP Lv.4.</span>
+                  <span class="lang lang-en">HRIS/Payroll automation, SOP AI Helpdesk, 26-country pay bands (one-time ownership), &amp; BNSP Lv.4 In-House Training.</span>
+                </p>
+              </div>
+              <div>
+                <button type="button" onclick="document.querySelector('[data-catalog-filter=&quot;business&quot;]')?.click(); document.getElementById('ai-tools-products')?.scrollIntoView({behavior:'smooth'});"
+                        class="w-full py-2 px-3 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/45 font-display font-bold text-[11px] transition-colors cursor-pointer">
+                  <span class="lang lang-id">Lihat 9 Solusi Bisnis &amp; HR &darr;</span>
+                  <span class="lang lang-en">Explore 9 Business &amp; HR Solutions &darr;</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
