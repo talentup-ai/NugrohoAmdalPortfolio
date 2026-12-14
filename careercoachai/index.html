@@ -862,6 +862,122 @@
             margin:0 auto 14px;
         }
 
+        /* AMEL SALES & OBJECTION HANDLER (INLINE TRIGGER + CLEAN MODAL) */
+        .amel-nudge{
+            max-width:540px;margin:18px auto 0;
+            background:var(--glass);
+            backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+            border:1px solid rgba(13,148,136,.24);
+            box-shadow:var(--shadow-sm), var(--glass-highlight);
+            border-radius:var(--r-md);
+            padding:16px 18px;
+            display:flex;align-items:center;justify-content:space-between;gap:14px;
+            text-align:left;
+        }
+        .amel-nudge-faq{max-width:680px;margin:20px auto 0}
+        .amel-nudge-left{display:flex;align-items:center;gap:12px;min-width:0}
+        .amel-av-wrap{position:relative;flex-shrink:0;width:44px;height:44px}
+        .amel-av{
+            width:44px;height:44px;border-radius:9999px;object-fit:cover;
+            border:2px solid var(--teal);background:#e6f7f5;display:block;
+        }
+        .amel-dot{
+            position:absolute;bottom:0;right:0;width:11px;height:11px;border-radius:9999px;
+            background:#16a34a;border:2px solid #fff;
+        }
+        .amel-nudge-title{margin:0 0 2px;font-size:14px;font-weight:800;color:var(--text);line-height:1.3}
+        .amel-nudge-sub{margin:0;font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.4}
+        .amel-open-btn{
+            flex-shrink:0;padding:10px 16px;border-radius:9999px;
+            background:#0F172A;color:#fff;border:none;cursor:pointer;
+            font-family:var(--font);font-size:12.5px;font-weight:800;
+            white-space:nowrap;transition:background .18s ease, transform .18s ease;
+        }
+        .amel-open-btn:hover{background:var(--teal-d);transform:translateY(-1px)}
+
+        .amel-overlay{
+            display:none;position:fixed;inset:0;z-index:9998;
+            background:rgba(15,23,42,.56);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+            align-items:flex-end;justify-content:center;padding:0;
+        }
+        .amel-overlay.active{display:flex}
+        .amel-sheet{
+            width:100%;max-width:460px;height:86vh;max-height:660px;
+            background:#fff;border-radius:22px 22px 0 0;
+            display:flex;flex-direction:column;overflow:hidden;
+            box-shadow:0 -16px 48px rgba(15,23,42,.26);
+            animation:lpFade .22s ease;
+        }
+        @media(min-width:640px){
+            .amel-overlay{align-items:center;padding:18px}
+            .amel-sheet{border-radius:22px;height:620px}
+        }
+        .amel-head{
+            display:flex;align-items:center;justify-content:space-between;gap:10px;
+            padding:14px 16px;background:#0F172A;color:#fff;flex-shrink:0;
+        }
+        .amel-head-info{display:flex;align-items:center;gap:10px;min-width:0}
+        .amel-head-title{margin:0;font-size:14.5px;font-weight:800;line-height:1.2}
+        .amel-head-sub{margin:2px 0 0;font-size:11.5px;color:#5EEAD4;font-weight:600}
+        .amel-close{
+            background:rgba(255,255,255,.12);border:none;color:#fff;
+            width:32px;height:32px;border-radius:9999px;font-size:20px;line-height:1;
+            cursor:pointer;display:flex;align-items:center;justify-content:center;
+        }
+        .amel-close:hover{background:rgba(255,255,255,.22)}
+        .amel-msgs{
+            flex:1;overflow-y:auto;padding:16px;background:#F8FAFC;
+            display:flex;flex-direction:column;gap:12px;
+        }
+        .amel-msg{max-width:86%;display:flex;flex-direction:column;gap:6px}
+        .amel-msg.user{align-self:flex-end;align-items:flex-end}
+        .amel-msg.bot{align-self:flex-start;align-items:flex-start}
+        .amel-bubble{
+            padding:11px 14px;border-radius:16px;font-size:13.5px;line-height:1.55;
+            word-wrap:break-word;
+        }
+        .amel-msg.user .amel-bubble{
+            background:#0D9488;color:#fff;border-bottom-right-radius:4px;font-weight:500;
+        }
+        .amel-msg.bot .amel-bubble{
+            background:#fff;color:var(--text);border:1px solid rgba(15,23,42,.08);
+            border-bottom-left-radius:4px;box-shadow:0 2px 8px rgba(15,23,42,.04);
+        }
+        .amel-bubble a{color:var(--teal-d);font-weight:700;text-decoration:underline}
+        .amel-cta-inline{
+            display:inline-flex;align-items:center;justify-content:center;gap:6px;
+            padding:10px 16px;border-radius:9999px;border:none;cursor:pointer;
+            background:linear-gradient(135deg,#ef4444,var(--red));color:#fff;
+            font-family:var(--font);font-size:12.5px;font-weight:800;
+            box-shadow:0 6px 16px -4px rgba(220,38,38,.4);
+        }
+        .amel-prompts{
+            display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px 4px;background:#F8FAFC;flex-shrink:0;
+        }
+        .amel-prompt-chip{
+            background:#fff;border:1px solid rgba(13,148,136,.32);color:var(--teal-d);
+            border-radius:9999px;padding:6px 12px;font-family:var(--font);
+            font-size:12px;font-weight:700;cursor:pointer;text-align:left;
+            transition:background .15s ease, color .15s ease;
+        }
+        .amel-prompt-chip:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+        .amel-form{
+            display:flex;gap:8px;padding:12px 14px;background:#fff;
+            border-top:1px solid rgba(15,23,42,.08);flex-shrink:0;
+        }
+        .amel-input{
+            flex:1;min-width:0;padding:10px 14px;border-radius:9999px;
+            border:1.5px solid rgba(15,23,42,.14);font-family:var(--font);font-size:13.5px;
+            outline:none;
+        }
+        .amel-input:focus{border-color:var(--teal)}
+        .amel-send{
+            padding:10px 18px;border-radius:9999px;border:none;cursor:pointer;
+            background:var(--teal);color:#fff;font-family:var(--font);
+            font-size:13px;font-weight:800;flex-shrink:0;
+        }
+        .amel-send:disabled{opacity:.55;cursor:not-allowed}
+
         /* MOBILE-FIRST LIGHTER BLUR & RESPONSIVE */
         @media(max-width:768px){
             :root{--blur:blur(9px)}
@@ -900,6 +1016,8 @@
             .mentor-tags{justify-content:center}
             .second-cta h2{font-size:22px}
             .second-cta p{font-size:14px}
+            .amel-nudge{flex-direction:column;align-items:stretch;text-align:left}
+            .amel-open-btn{width:100%;text-align:center}
         }
     </style>
 </head>
@@ -1493,6 +1611,20 @@
             <button type="button" class="btn-cta" id="pricingCtaBtn" onclick="goCheckout()">AKSES KARIR COACH (AI) SEKARANG - RP 149RB</button>
             <p class="pr-meta">Sekali bayar · Akses seumur hidup · Diproses maksimal 1x24 jam kerja</p>
         </div>
+
+        <div class="amel-nudge" role="region" aria-label="Tanya Asisten AI Amel">
+            <div class="amel-nudge-left">
+                <div class="amel-av-wrap">
+                    <img class="amel-av" src="https://nugrohoamdalportfolio.dpdns.org/assets/avatar-amel.webp" alt="Amel — Asisten CareerCoach AI" loading="lazy" width="44" height="44">
+                    <span class="amel-dot" aria-hidden="true"></span>
+                </div>
+                <div>
+                    <p class="amel-nudge-title">Masih ada yang mengganjal sebelum checkout?</p>
+                    <p class="amel-nudge-sub">Tanya Amel (Asisten AI CareerCoach) — dijawab langsung 24 jam sesuai kondisimu.</p>
+                </div>
+            </div>
+            <button type="button" class="amel-open-btn" onclick="openAmelChat('pricing_nudge')">Tanya Amel →</button>
+        </div>
     </div>
 </section>
 
@@ -1545,6 +1677,19 @@
     <div class="wrap">
         <div class="sh"><h2>Pertanyaan yang Sering Ditanyakan</h2></div>
         <div class="faq-list" id="faqList"></div>
+        <div class="amel-nudge amel-nudge-faq" role="region" aria-label="Tanya pertanyaan lain ke Amel">
+            <div class="amel-nudge-left">
+                <div class="amel-av-wrap">
+                    <img class="amel-av" src="https://nugrohoamdalportfolio.dpdns.org/assets/avatar-amel.webp" alt="Amel — Asisten CareerCoach AI" loading="lazy" width="44" height="44">
+                    <span class="amel-dot" aria-hidden="true"></span>
+                </div>
+                <div>
+                    <p class="amel-nudge-title">Pertanyaanmu belum ada di FAQ atas?</p>
+                    <p class="amel-nudge-sub">Tanyakan langsung ke Amel soal jurusan, career gap, cara pakai, atau garansi.</p>
+                </div>
+            </div>
+            <button type="button" class="amel-open-btn" onclick="openAmelChat('faq_nudge')">Chat Amel →</button>
+        </div>
     </div>
 </section>
 
@@ -1582,11 +1727,44 @@
 
 </div>
 
+<!-- AMEL SALES & OBJECTION HANDLER MODAL -->
+<div class="amel-overlay" id="amelModal" role="dialog" aria-modal="true" aria-labelledby="amelHeadTitle" onclick="if(event.target===this)closeAmelChat()">
+    <div class="amel-sheet">
+        <div class="amel-head">
+            <div class="amel-head-info">
+                <div class="amel-av-wrap" style="width:36px;height:36px">
+                    <img class="amel-av" style="width:36px;height:36px" src="https://nugrohoamdalportfolio.dpdns.org/assets/avatar-amel.webp" alt="Amel" loading="lazy" width="36" height="36">
+                    <span class="amel-dot" aria-hidden="true"></span>
+                </div>
+                <div>
+                    <p class="amel-head-title" id="amelHeadTitle">Amel • CareerCoach AI Advisor</p>
+                    <p class="amel-head-sub">Online 24 Jam · Bantu cek kecocokan &amp; akses</p>
+                </div>
+            </div>
+            <button type="button" class="amel-close" onclick="closeAmelChat()" aria-label="Tutup chat Amel">&times;</button>
+        </div>
+        <div class="amel-msgs" id="amelMsgs"></div>
+        <div class="amel-prompts" id="amelPrompts"></div>
+        <form class="amel-form" onsubmit="event.preventDefault(); sendAmelMsg();">
+            <input type="text" class="amel-input" id="amelInput" maxlength="500" placeholder="Tulis pertanyaanmu ke Amel..." autocomplete="off">
+            <button type="submit" class="amel-send" id="amelSendBtn">Kirim</button>
+        </form>
+    </div>
+</div>
+
 <script>
 var CHECKOUT_URL = 'https://careerdevelopmentprogram.myr.id/pl/career-coach-pribadi-mu-career-clarity-ai-by-talent-up';
 var WA_GROUP_URL = 'https://chat.whatsapp.com/BxbScUpbLMxKD1qE1lqYLL';
-// Opsional: tempel URL Google Apps Script Web App untuk laporan tabel otomatis di Google Sheets
-var SEGMENT_WEBHOOK_URL = '';
+var SEGMENT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyviVUZDbngDwYYENrKQc8mThUeNZrfYlgz5KScxlL1d_oM-eLdIhsq1FAZblhMNemL/exec';
+var AMEL_API_URL = 'https://backend-assistant-one.vercel.app/api/chat';
+var SESSION_ID = (function(){
+    try {
+        var k = 'cc_sid';
+        var s = sessionStorage.getItem(k);
+        if(!s){ s = 'cc_' + Math.random().toString(36).slice(2, 10); sessionStorage.setItem(k, s); }
+        return s;
+    } catch(e){ return 'cc_' + Math.random().toString(36).slice(2, 10); }
+})();
 
 var ICONS = {
     x: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
@@ -1948,25 +2126,30 @@ function initGalleryObserver(){
     }
 }
 
-function sendWebhook(eventType, segmentKey, segmentLabel){
+function sendWebhook(eventType, segmentKey, segmentLabel, extra){
     if(!SEGMENT_WEBHOOK_URL) return;
     try {
         var params = new URLSearchParams(window.location.search);
         var payload = JSON.stringify({
             timestamp: new Date().toISOString(),
+            session_id: SESSION_ID,
             event: eventType,
             segment: segmentKey,
             segment_label: segmentLabel,
+            question: (extra && extra.question) || '',
+            answer: (extra && extra.answer) || '',
             utm_source: params.get('utm_source') || '',
             utm_campaign: params.get('utm_campaign') || '',
             utm_content: params.get('utm_content') || '',
             path: window.location.pathname
         });
-        if(navigator.sendBeacon){
-            navigator.sendBeacon(SEGMENT_WEBHOOK_URL, payload);
-        } else {
-            fetch(SEGMENT_WEBHOOK_URL, { method:'POST', mode:'no-cors', body:payload });
-        }
+        fetch(SEGMENT_WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain' },
+            body: payload,
+            keepalive: true
+        }).catch(function(){});
     } catch(e){}
 }
 
@@ -2063,18 +2246,19 @@ function openWhatsApp(){
     window.open('https://wa.me/6281225079802?text=' + msg, '_blank');
 }
 
-function goCheckout(){
+function goCheckout(source){
     var segKey = currentSegment || 'unknown';
     var segLabel = SEGMENTS[segKey] ? SEGMENTS[segKey].label : 'Umum';
+    var src = source || 'lp_cta';
     if(typeof fbq === 'function'){
-        fbq('track','Lead',{content_name:'Karir Coach Pribadimu AI',content_category:segKey,value:149000,currency:'IDR'});
-        fbq('track','InitiateCheckout',{content_name:'Karir Coach Pribadimu AI',content_category:segKey,value:149000,currency:'IDR',num_items:1});
+        fbq('track','Lead',{content_name:'Karir Coach Pribadimu AI',content_category:segKey,source:src,value:149000,currency:'IDR'});
+        fbq('track','InitiateCheckout',{content_name:'Karir Coach Pribadimu AI',content_category:segKey,source:src,value:149000,currency:'IDR',num_items:1});
     }
-    sendWebhook('initiate_checkout', segKey, segLabel);
+    sendWebhook(src === 'amel_chat' ? 'checkout_from_amel' : 'initiate_checkout', segKey, segLabel);
     window.open(CHECKOUT_URL,'_blank');
     setTimeout(function(){
         if(typeof fbq === 'function'){
-            fbq('track','CompleteRegistration',{content_category:segKey,value:149000,currency:'IDR'});
+            fbq('track','CompleteRegistration',{content_category:segKey,source:src,value:149000,currency:'IDR'});
         }
     },500);
 }
@@ -2324,6 +2508,173 @@ function selectAllBonuses(){
         selectSegment(map[segParam.toLowerCase()], true);
     }
 })();
+
+// AMEL SALES & OBJECTION HANDLER WIDGET
+var AMEL_PROMPTS_BY_SEG = {
+    jobless_lama: [
+        'Career gap 1+ tahun tetap bisa dibantu?',
+        'Bedanya apa sama ChatGPT gratis?',
+        'Cara akses setelah bayar Rp 149rb?'
+    ],
+    fresh_graduate: [
+        'Belum pernah kerja full-time, isinya apa?',
+        'Garansi CV baru dalam 1 sesi maksudnya gimana?',
+        'Cara akses setelah bayar Rp 149rb?'
+    ],
+    career_switch: [
+        'Bisa bantu pindah bidang yang beda banget?',
+        'Bedanya apa sama ChatGPT gratis?',
+        'Garansi CV baru dalam 1 sesi maksudnya gimana?'
+    ],
+    layoff: [
+        'Cara jawab alasan layoff saat interview?',
+        'Seberapa cepat CV baru bisa jadi?',
+        'Cara akses setelah bayar Rp 149rb?'
+    ],
+    karir_panjang: [
+        'Cocok untuk target kerja remote / multinasional?',
+        'Beneran sekali bayar untuk seumur hidup?',
+        'Bedanya apa sama ChatGPT gratis?'
+    ]
+};
+var amelHistory = [];
+var amelInitedSeg = null;
+var amelSending = false;
+
+function escapeAmelHtml(str){
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function formatAmelText(raw){
+    var safe = escapeAmelHtml(raw);
+    safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    safe = safe.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    safe = safe.replace(/\n/g, '<br>');
+    return safe;
+}
+
+function appendAmelMsg(role, rawText, showCta){
+    var box = document.getElementById('amelMsgs');
+    if(!box) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'amel-msg ' + (role === 'user' ? 'user' : 'bot');
+    var bubble = document.createElement('div');
+    bubble.className = 'amel-bubble';
+    bubble.innerHTML = role === 'user' ? escapeAmelHtml(rawText) : formatAmelText(rawText);
+    wrap.appendChild(bubble);
+    if(role !== 'user' && showCta){
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'amel-cta-inline';
+        btn.textContent = 'Lanjut Amankan Akses Rp 149rb →';
+        btn.onclick = function(){ goCheckout('amel_chat'); };
+        wrap.appendChild(btn);
+    }
+    box.appendChild(wrap);
+    box.scrollTop = box.scrollHeight;
+}
+
+function renderAmelPrompts(){
+    var pEl = document.getElementById('amelPrompts');
+    if(!pEl) return;
+    var list = AMEL_PROMPTS_BY_SEG[currentSegment] || AMEL_PROMPTS_BY_SEG.jobless_lama;
+    var html = '';
+    for(var i = 0; i < list.length; i++){
+        html += '<button type="button" class="amel-prompt-chip" onclick="sendAmelMsg(this.textContent)">' + escapeAmelHtml(list[i]) + '</button>';
+    }
+    pEl.innerHTML = html;
+}
+
+function openAmelChat(triggerSrc){
+    var modal = document.getElementById('amelModal');
+    if(!modal) return;
+    modal.classList.add('active');
+    if(amelInitedSeg !== currentSegment){
+        amelInitedSeg = currentSegment;
+        amelHistory = [];
+        document.getElementById('amelMsgs').innerHTML = '';
+        var segLabel = SEGMENTS[currentSegment] ? SEGMENTS[currentSegment].label : 'karirmu';
+        appendAmelMsg('bot', 'Halo Kak! Aku **Amel**, asisten CareerCoach AI. Lagi lihat paket untuk kondisi **' + segLabel + '** ya? Tanya santai aja bagian mana yang masih bikin ragu sebelum checkout.', false);
+        renderAmelPrompts();
+    }
+    if(typeof fbq === 'function'){
+        fbq('trackCustom', 'OpenAmelChat', { segment: currentSegment || 'unknown', trigger: triggerSrc || 'button' });
+    }
+    setTimeout(function(){
+        var inp = document.getElementById('amelInput');
+        if(inp) inp.focus();
+    }, 120);
+}
+
+function closeAmelChat(){
+    var modal = document.getElementById('amelModal');
+    if(modal) modal.classList.remove('active');
+}
+
+function sendAmelMsg(presetText){
+    if(amelSending) return;
+    var inp = document.getElementById('amelInput');
+    var sendBtn = document.getElementById('amelSendBtn');
+    var text = (typeof presetText === 'string' ? presetText : (inp ? inp.value : '')).trim();
+    if(!text) return;
+
+    if(inp && typeof presetText !== 'string') inp.value = '';
+    var pEl = document.getElementById('amelPrompts');
+    if(pEl) pEl.innerHTML = '';
+
+    amelSending = true;
+    if(sendBtn) sendBtn.disabled = true;
+    appendAmelMsg('user', text, false);
+
+    var typingId = 'amel-typing';
+    var box = document.getElementById('amelMsgs');
+    var typingEl = document.createElement('div');
+    typingEl.id = typingId;
+    typingEl.className = 'amel-msg bot';
+    typingEl.innerHTML = '<div class="amel-bubble" style="color:var(--muted)">Amel sedang mengetik...</div>';
+    box.appendChild(typingEl);
+    box.scrollTop = box.scrollHeight;
+
+    var segKey = currentSegment || 'unknown';
+    var segLabel = SEGMENTS[segKey] ? SEGMENTS[segKey].label : 'Umum';
+    if(typeof fbq === 'function'){
+        fbq('trackCustom', 'AmelQuestion', { segment: segKey });
+    }
+
+    fetch(AMEL_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            message: text,
+            history: amelHistory.slice(-10),
+            mode: 'careercoach_lp',
+            segment: segKey
+        })
+    })
+    .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, data: d }; }); })
+    .then(function(res){
+        var tNode = document.getElementById(typingId);
+        if(tNode) tNode.remove();
+        var reply = (res.data && (res.data.reply || res.data.error)) || 'Maaf Kak, koneksi lagi padat. Bisa langsung tanya CS Kak Rahel di WhatsApp ya.';
+        var hasCta = reply.indexOf('[CHECKOUT_CTA]') !== -1;
+        var cleanReply = reply.replace(/\[CHECKOUT_CTA\]/g, '').trim();
+        amelHistory.push({ role: 'user', text: text });
+        amelHistory.push({ role: 'assistant', text: cleanReply });
+        appendAmelMsg('bot', cleanReply, hasCta);
+        sendWebhook('amel_chat', segKey, segLabel, { question: text, answer: cleanReply });
+    })
+    .catch(function(){
+        var tNode = document.getElementById(typingId);
+        if(tNode) tNode.remove();
+        var fallback = 'Koneksi ke Amel lagi terganggu nih Kak. Boleh langsung klik tombol di bawah kalau mau lanjut checkout, atau hubungi CS Kak Rahel via WhatsApp.';
+        appendAmelMsg('bot', fallback, true);
+        sendWebhook('amel_chat_error', segKey, segLabel, { question: text, answer: fallback });
+    })
+    .finally(function(){
+        amelSending = false;
+        if(sendBtn) sendBtn.disabled = false;
+    });
+}
 </script>
 </body>
 </html>
