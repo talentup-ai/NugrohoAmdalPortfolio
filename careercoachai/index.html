@@ -1176,12 +1176,17 @@
         <h1 id="heroTitle">Stop Tebak-Tebakan Kenapa Kamu Belum Dapet Dream Job</h1>
         <p class="hero-sub" id="heroSub">AI karir yang membedah CV, kecocokan lowongan, dan jawaban interview secara spesifik untuk kondisimu.</p>
 
-        <div class="hero-cta-wrap">
-            <button type="button" class="btn-cta btn-cta-inline" id="heroCtaBtn" onclick="scrollToHarga()">LIHAT CARA KERJA &amp; HARGA RP 149RB</button>
-            <div class="hero-micro">
-                <span>✓ Sekali bayar, akses seumur hidup</span>
-                <span>✓ Garansi CV baru dalam 1 sesi</span>
-                <span>✓ Tanpa perlu paham prompt AI</span>
+        <!-- ═══════ VIDEO TESTIMONI (YOUTUBE FACADE RINGAN) ═══════ -->
+        <div class="vid-block" style="margin:20px auto 30px">
+            <p class="vid-head" id="testiHead">Lihat langsung bukti dari pengguna Karir Coach Pribadimu (AI)</p>
+            <div class="yt-shell">
+                <button type="button" class="yt-facade" data-yt="o9I9-OQx9QI" data-title="Testimoni Pengguna Karir Coach Pribadimu (AI)" onclick="loadYoutube(this)" aria-label="Putar video testimoni">
+                    <img src="https://i.ytimg.com/vi/o9I9-OQx9QI/hqdefault.jpg" alt="Thumbnail Testimoni Pengguna Karir Coach Pribadimu AI" loading="lazy" width="480" height="360">
+                    <span class="yt-play">
+                        <span class="yt-play-btn"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                        <span class="yt-play-label">Putar Video Testimoni</span>
+                    </span>
+                </button>
             </div>
         </div>
 
@@ -1304,21 +1309,16 @@
             </div>
         </div>
 
-        <p class="pain-closing" id="painClosing"></p>
-
-        <!-- ═══════ VIDEO TESTIMONI (YOUTUBE FACADE RINGAN) ═══════ -->
-        <div class="vid-block">
-            <p class="vid-head" id="testiHead">Lihat langsung bukti dari pengguna Karir Coach Pribadimu (AI)</p>
-            <div class="yt-shell">
-                <button type="button" class="yt-facade" data-yt="o9I9-OQx9QI" data-title="Testimoni Pengguna Karir Coach Pribadimu (AI)" onclick="loadYoutube(this)" aria-label="Putar video testimoni">
-                    <img src="https://i.ytimg.com/vi/o9I9-OQx9QI/hqdefault.jpg" alt="Thumbnail Testimoni Pengguna Karir Coach Pribadimu AI" loading="lazy" width="480" height="360">
-                    <span class="yt-play">
-                        <span class="yt-play-btn"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-                        <span class="yt-play-label">Putar Video Testimoni</span>
-                    </span>
-                </button>
+        <div class="hero-cta-wrap" style="margin:26px auto 20px">
+            <button type="button" class="btn-cta btn-cta-inline" id="heroCtaBtn" onclick="scrollToHarga()">LIHAT CARA KERJA &amp; HARGA RP 149RB</button>
+            <div class="hero-micro">
+                <span>✓ Sekali bayar, akses seumur hidup</span>
+                <span>✓ Garansi CV baru dalam 1 sesi</span>
+                <span>✓ Fitur Lengkap sampai Lolos</span>
             </div>
         </div>
+
+        <p class="pain-closing" id="painClosing"></p>
 
         <!-- ═══════ WARNING BOX ═══════ -->
         <div class="warning-box">
@@ -1357,35 +1357,6 @@
             </button>
         </div>
         <div class="eng-grid" id="engGrid"></div>
-    </div>
-</section>
-
-<!-- ═══════ SECTION MENTOR ═══════ -->
-<section class="sec sec-lazy">
-    <div class="wrap">
-        <div class="sh"><h2>Dirancang Langsung oleh Praktisi HR Global</h2></div>
-        <div class="mentor-card">
-            <img src="https://cdn.scalev.com/uploads/1779524173/q7JlHUA0dA2_GztMc18K1A/1779524173308-amdal.webp" alt="Nugroho Amdal" class="mentor-img" loading="lazy" width="116" height="116">
-            <div class="mentor-info">
-                <h3 class="mentor-name">Nugroho Amdal, SS. CC.</h3>
-                <p class="mentor-role">HR Global &amp; Career Coach · Pendiri Talent Up</p>
-                <div class="mentor-tags">
-                    <span class="mentor-tag">5 Tahun HR &amp; Recruitment</span>
-                    <span class="mentor-tag">Remote Global Experience</span>
-                    <span class="mentor-tag">4x Career Shifting</span>
-                    <span class="mentor-tag">1.000+ Kandidat Dibantu</span>
-                </div>
-                <p class="mentor-desc">Karir Coach Pribadimu (AI) merangkum 5+ tahun pengalaman me-review ribuan CV, mewawancarai ratusan kandidat, dan membantu 1.000+ alumni menembus pekerjaan target — bisa kamu pakai kapan pun tanpa membayar Rp 500rb per sesi konsul.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ═══════ OUTPUT KONKRET ═══════ -->
-<section class="sec sec-lazy" style="padding-top:12px">
-    <div class="wrap">
-        <div class="sh"><h2>Yang Langsung Kamu Bawa Pulang</h2></div>
-        <div class="out-grid" id="outGrid"></div>
     </div>
 </section>
 
@@ -1542,22 +1513,6 @@
     <div class="wrap">
         <div class="sh"><h2>Pertanyaan yang Sering Ditanyakan</h2></div>
         <div class="faq-list" id="faqList"></div>
-    </div>
-</section>
-
-<!-- ═══════ HUMAN NUDGE (DIPISAH DARI PRICING AGAR TIDAK BOCORKAN CHECKOUT) ═══════ -->
-<section class="sec sec-lazy" style="padding-top:10px">
-    <div class="wrap">
-        <div class="human-nudge-card">
-            <span class="human-nudge-ic" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </span>
-            <div>
-                <p class="human-nudge-title">Ingin didampingi langsung oleh Human Coach setelah ini?</p>
-                <p class="human-nudge-text">Output dari AI ini bisa langsung kamu bawa ke sesi live bersama HR Global di <strong>Career Development Premium</strong> supaya audit CV dan simulasi interview-mu makin cepat.</p>
-                <a href="https://talentup.myscalev.com/careerdevelopment" target="_blank" class="human-nudge-link">Lihat Career Development Premium →</a>
-            </div>
-        </div>
     </div>
 </section>
 
@@ -2003,12 +1958,15 @@ function renderSegmentContent(segKey){
     }
     document.getElementById('engGrid').innerHTML = engHtml;
 
-    var outHtml = '';
-    for(var k = 0; k < data.outputs.length; k++){
-        var o = data.outputs[k];
-        outHtml += '<div class="out"><div class="out-ic" aria-hidden="true">' + (ICONS[o.ic] || ICONS.file) + '</div><h3 class="out-t">' + o.t + '</h3><p class="out-s">' + o.s + '</p></div>';
+    var outGridEl = document.getElementById('outGrid');
+    if(outGridEl){
+        var outHtml = '';
+        for(var k = 0; k < data.outputs.length; k++){
+            var o = data.outputs[k];
+            outHtml += '<div class="out"><div class="out-ic" aria-hidden="true">' + (ICONS[o.ic] || ICONS.file) + '</div><h3 class="out-t">' + o.t + '</h3><p class="out-s">' + o.s + '</p></div>';
+        }
+        outGridEl.innerHTML = outHtml;
     }
-    document.getElementById('outGrid').innerHTML = outHtml;
 
     var allFaq = (data.extraFaq || []).concat(BASE_FAQ);
     var faqHtml = '';
