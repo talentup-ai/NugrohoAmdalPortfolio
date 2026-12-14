@@ -379,53 +379,59 @@
         }
         .pain-closing strong{color:var(--teal-d);font-weight:800}
 
-        /* COMPARISON TABLE (DESKTOP 3-COL, MOBILE STACKED) */
-        .cmp-wrap{max-width:860px;margin:34px auto 6px;text-align:left}
+        /* COMPARISON MATRIX (3-COL SIDE-BY-SIDE EVEN ON MOBILE) */
+        .cmp-wrap{max-width:740px;margin:34px auto 6px;text-align:left}
         .cmp-heading{
             text-align:center;font-size:22px;font-weight:800;color:var(--text);
-            margin:0 0 18px;line-height:1.25;
+            margin:0 0 16px;line-height:1.25;
         }
-        .cmp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:stretch}
-        .cmp-col{
-            background:var(--glass);
+        .cmp-card{
+            background:var(--glass-strong);
             backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
             border:1px solid var(--glass-border);
-            box-shadow:var(--shadow-sm), var(--glass-highlight);
-            border-radius:var(--r-md);
-            padding:20px 18px;
-            display:flex;flex-direction:column;
+            box-shadow:var(--shadow-md), var(--glass-highlight);
+            border-radius:var(--r-lg);
+            overflow:hidden;
         }
-        .cmp-col.cmp-ai{
-            background:var(--glass-strong);
-            border:2px solid var(--teal);
-            box-shadow:var(--shadow-teal), var(--glass-highlight);
-            position:relative;
+        .cmp-table{
+            width:100%;border-collapse:collapse;table-layout:fixed;
         }
-        .cmp-badge{
-            display:inline-block;align-self:flex-start;
-            background:var(--teal);color:#fff;
-            font-size:10.5px;font-weight:800;padding:3px 10px;border-radius:9999px;
-            margin-bottom:8px;letter-spacing:.2px;
+        .cmp-table th,.cmp-table td{
+            padding:12px 8px;
+            border-bottom:1px solid rgba(15,23,42,.07);
+            vertical-align:middle;
         }
-        .cmp-name{font-size:16px;font-weight:800;color:var(--text);margin:0 0 3px;line-height:1.3}
-        .cmp-cost{
-            font-size:12.5px;font-weight:700;color:var(--muted);
-            margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid rgba(15,23,42,.08);
+        .cmp-table tr:last-child td{border-bottom:none}
+        .cmp-table th:first-child,.cmp-table td:first-child{
+            width:46%;padding-left:16px;text-align:left;
         }
-        .cmp-col.cmp-ai .cmp-cost{color:var(--teal-d)}
-        .cmp-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
-        .cmp-list li{
-            display:flex;align-items:flex-start;gap:8px;
-            font-size:13px;line-height:1.45;font-weight:600;color:var(--text);
+        .cmp-table th:not(:first-child),.cmp-table td:not(:first-child){
+            width:18%;text-align:center;
         }
-        .cmp-list li.no{color:var(--muted);font-weight:500}
-        .cmp-ic{
-            flex-shrink:0;width:20px;height:20px;border-radius:9999px;
-            display:flex;align-items:center;justify-content:center;
-            font-size:11.5px;font-weight:800;margin-top:1px;
+        .cmp-table thead th{
+            background:rgba(248,250,252,.9);
+            font-size:12px;font-weight:800;color:var(--text);line-height:1.25;
+            padding-top:14px;padding-bottom:12px;
         }
-        .cmp-ic.yes{background:rgba(13,148,136,.14);color:var(--teal-d)}
-        .cmp-ic.no{background:rgba(225,29,72,.1);color:#be123c}
+        .cmp-table thead th.cmp-col-ai{
+            background:rgba(204,251,241,.55);
+            color:var(--teal-d);
+        }
+        .cmp-table tbody td.cmp-col-ai{
+            background:rgba(240,253,250,.65);
+        }
+        .cmp-feat{font-size:13px;font-weight:700;color:var(--text);line-height:1.35}
+        .cmp-sub{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:2px}
+        .cmp-yes{
+            display:inline-flex;align-items:center;justify-content:center;
+            width:22px;height:22px;border-radius:6px;
+            background:#16a34a;color:#fff;
+        }
+        .cmp-no{
+            display:inline-flex;align-items:center;justify-content:center;
+            width:22px;height:22px;
+            color:#dc2626;
+        }
 
         /* YOUTUBE FACADE (0 KB YOUTUBE JS ON INITIAL LOAD!) */
         .vid-block{max-width:680px;margin:38px auto 0;text-align:center}
@@ -880,9 +886,14 @@
             .hero h1{font-size:26px}
             .hero-sub{font-size:14.5px}
             .proof-strip{grid-template-columns:1fr;gap:10px;padding:14px 16px}
-            .pain-grid,.eng-grid,.cmp-grid{grid-template-columns:1fr}
-            .cmp-col.cmp-ai{order:-1}
+            .pain-grid,.eng-grid{grid-template-columns:1fr}
             .cmp-heading{font-size:20px}
+            .cmp-table th,.cmp-table td{padding:10px 5px}
+            .cmp-table th:first-child,.cmp-table td:first-child{width:44%;padding-left:12px}
+            .cmp-table th:not(:first-child),.cmp-table td:not(:first-child){width:18.6%}
+            .cmp-table thead th{font-size:10.5px}
+            .cmp-feat{font-size:12px}
+            .cmp-sub{font-size:9.5px}
             .eng.w{grid-column:span 1}
             .out-grid{grid-template-columns:repeat(2,1fr)}
             .pr-card{padding:24px 18px}
@@ -1199,43 +1210,73 @@
         <!-- ═══════ PERBANDINGAN INVESTASI JANGKA PANJANG ═══════ -->
         <div class="cmp-wrap" aria-label="Perbandingan solusi karir">
             <h3 class="cmp-heading">Kenapa tool ini investasi jangka panjang</h3>
-            <div class="cmp-grid">
-                <div class="cmp-col">
-                    <h4 class="cmp-name">Jasa Tulis CV</h4>
-                    <p class="cmp-cost num">Rp 50rb–100rb / 1 file</p>
-                    <ul class="cmp-list">
-                        <li><span class="cmp-ic yes" aria-hidden="true">✓</span><span>Rapikan 1 file CV (tunggu 1–3 hari)</span></li>
-                        <li class="no"><span class="cmp-ic no" aria-hidden="true">✕</span><span>Terhubung data aplikasi job market</span></li>
-                        <li class="no"><span class="cmp-ic no" aria-hidden="true">✕</span><span>Cek skor kecocokan &amp; deteksi loker bodong</span></li>
-                        <li class="no"><span class="cmp-ic no" aria-hidden="true">✕</span><span>Simulasi &amp; latihan jawaban interview</span></li>
-                        <li class="no"><span class="cmp-ic no" aria-hidden="true">✕</span><span>Dipakai ulang beda posisi (harus bayar lagi)</span></li>
-                    </ul>
-                </div>
-
-                <div class="cmp-col">
-                    <h4 class="cmp-name">Karir Konsultan (1-on-1)</h4>
-                    <p class="cmp-cost num">Rp 500rb+ / sesi</p>
-                    <ul class="cmp-list">
-                        <li><span class="cmp-ic yes" aria-hidden="true">✓</span><span>Diskusi strategi karir &amp; review personal</span></li>
-                        <li><span class="cmp-ic yes" aria-hidden="true">✓</span><span>Latihan interview singkat dalam 1 sesi</span></li>
-                        <li class="no"><span class="cmp-ic no" aria-hidden="true">✕</span><span>Terhubung langsung ke data job market 24 jam</span></li>
-                        <li class="no"><span class="cmp-ic no" aria-hidden="true">✕</span><span>Langsung jadi file CV ATS siap kirim di tempat</span></li>
-                        <li class="no"><span class="cmp-ic no" aria-hidden="true">✕</span><span>Dipakai ulang tiap melamar posisi baru (bayar per sesi)</span></li>
-                    </ul>
-                </div>
-
-                <div class="cmp-col cmp-ai">
-                    <span class="cmp-badge">Paling Hemat Jangka Panjang</span>
-                    <h4 class="cmp-name">Career Coach Pribadi (AI)</h4>
-                    <p class="cmp-cost">Sekali bayar, akses selamanya</p>
-                    <ul class="cmp-list">
-                        <li><span class="cmp-ic yes" aria-hidden="true">✓</span><span><strong>Hasil lebih akurat</strong> karena terhubung dengan aplikasi job market</span></li>
-                        <li><span class="cmp-ic yes" aria-hidden="true">✓</span><span><strong>Langsung jadi CV ATS baru</strong> dalam 1 sesi, siap kirim hari ini</span></li>
-                        <li><span class="cmp-ic yes" aria-hidden="true">✓</span><span><strong>Cek Job Fit Score &amp; deteksi job scam</strong> sebelum apply</span></li>
-                        <li><span class="cmp-ic yes" aria-hidden="true">✓</span><span><strong>Mock Interview Simulator</strong> sesuai perusahaan &amp; skill gap-mu</span></li>
-                        <li><span class="cmp-ic yes" aria-hidden="true">✓</span><span><strong>Pakai ulang tanpa batas 24 jam</strong> untuk setiap lowongan baru</span></li>
-                    </ul>
-                </div>
+            <div class="cmp-card">
+                <table class="cmp-table">
+                    <thead>
+                        <tr>
+                            <th>Fitur &amp; Manfaat</th>
+                            <th class="cmp-col-ai">Career Coach AI<span class="cmp-sub">Sekali bayar</span></th>
+                            <th>Jasa Tulis CV<span class="cmp-sub">Rp 50rb–100rb/file</span></th>
+                            <th>CV Remake Web<span class="cmp-sub">Langganan/per unduh</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="cmp-feat">Format CV standar ATS HR</td>
+                            <td class="cmp-col-ai"><span class="cmp-yes" aria-label="Ada"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td>
+                            <td><span class="cmp-yes" aria-label="Ada"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td>
+                            <td><span class="cmp-yes" aria-label="Ada"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td>
+                        </tr>
+                        <tr>
+                            <td class="cmp-feat">Langsung jadi dalam 1 sesi</td>
+                            <td class="cmp-col-ai"><span class="cmp-yes" aria-label="Ada"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td>
+                            <td><span class="cmp-no" aria-label="Tidak ada"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></td>
+                            <td><span class="cmp-yes" aria-label="Ada"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td>
+                        </tr>
+                        <tr>
+                            <td class="cmp-feat">Terhubung data job market (lebih akurat)</td>
+                            <td class="cmp-col-ai"><span class="cmp-yes" aria-label="Ada"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td>
+                            <td><span class="cmp-no" aria-label="Tidak ada"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></td>
+                            <td><span class="cmp-no" aria-label="Tidak ada"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></td>
+                        </tr>
+                        <tr>
+                            <td class="cmp-feat">Skor kecocokan loker (Job Fit)</td>
+                            <td class="cmp-col-ai"><span class="cmp-yes" aria-label="Ada"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td>
+                            <td><span class="cmp-no" aria-label="Tidak ada"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></td>
+                            <td><span class="cmp-no" aria-label="Tidak ada"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></td>
+                        </tr>
+                        <tr>
+                            <td class="cmp-feat">Pendeteksi loker bodong (Anti-Scam)</td>
+                            <td class="cmp-col-ai"><span class="cmp-yes" aria-label="Ada"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td>
+                            <td><span class="cmp-no" aria-label="Tidak ada"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></td>
+                            <td><span class="cmp-no" aria-label="Tidak ada"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></td>
+                        </tr>
+                        <tr>
+                            <td class="cmp-feat">Strategi portofolio sesuai posisi</td>
+                            <td class="cmp-col-ai"><span class="cmp-yes" aria-label="Ada"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td>
+                            <td><span class="cmp-no" aria-label="Tidak ada"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></td>
+                            <td><span class="cmp-no" aria-label="Tidak ada"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></td>
+                        </tr>
+                        <tr>
+                            <td class="cmp-feat">Simulasi &amp; latihan interview HR/User</td>
+                            <td class="cmp-col-ai"><span class="cmp-yes" aria-label="Ada"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td>
+                            <td><span class="cmp-no" aria-label="Tidak ada"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></td>
+                            <td><span class="cmp-no" aria-label="Tidak ada"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></td>
+                        </tr>
+                        <tr>
+                            <td class="cmp-feat">Evaluasi pola lamaran ditolak</td>
+                            <td class="cmp-col-ai"><span class="cmp-yes" aria-label="Ada"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td>
+                            <td><span class="cmp-no" aria-label="Tidak ada"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></td>
+                            <td><span class="cmp-no" aria-label="Tidak ada"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></td>
+                        </tr>
+                        <tr>
+                            <td class="cmp-feat">Sekali bayar, pakai ulang selamanya</td>
+                            <td class="cmp-col-ai"><span class="cmp-yes" aria-label="Ada"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></td>
+                            <td><span class="cmp-no" aria-label="Tidak ada"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></td>
+                            <td><span class="cmp-no" aria-label="Tidak ada"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
 
