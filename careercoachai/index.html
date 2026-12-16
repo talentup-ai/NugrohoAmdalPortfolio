@@ -994,6 +994,59 @@
         }
         .amel-send:disabled{opacity:.55;cursor:not-allowed}
 
+        /* TESTIMONIAL CHAT PROOF CAROUSEL + LIGHTBOX */
+        .tchat-head{text-align:center;max-width:620px;margin:0 auto 20px}
+        .tchat-head h2{font-size:25px;font-weight:800;color:var(--text);margin:0 0 8px;line-height:1.24}
+        .tchat-head p{font-size:14px;color:var(--muted);margin:0;line-height:1.55;font-weight:500}
+        .tchat-track{
+            display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+            padding:4px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;
+        }
+        .tchat-card{
+            flex:0 0 286px;scroll-snap-align:start;
+            background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+            border:1px solid var(--glass-border);box-shadow:var(--shadow-sm), var(--glass-highlight);
+            border-radius:var(--r-md);padding:14px;display:flex;flex-direction:column;gap:10px;
+        }
+        .tchat-badge{
+            display:inline-flex;align-self:flex-start;padding:3px 9px;border-radius:9999px;
+            font-size:10.5px;font-weight:800;letter-spacing:.2px;
+        }
+        .tchat-badge.ai{background:var(--teal-tint);color:var(--teal-d);border:1px solid rgba(13,148,136,.26)}
+        .tchat-badge.founder{background:var(--amber-tint);color:#92400E;border:1px solid rgba(217,119,6,.26)}
+        .tchat-badge.alumni{background:#EFF6FF;color:#1D4ED8;border:1px solid rgba(37,99,235,.22)}
+        .tchat-ctx{margin:0;font-size:13px;font-weight:700;color:var(--text);line-height:1.45}
+        .tchat-sub{margin:0;font-size:12px;color:var(--muted);line-height:1.45;font-weight:500}
+        .tchat-img-btn{
+            position:relative;display:block;width:100%;padding:0;border:1px solid rgba(15,23,42,.08);
+            border-radius:10px;overflow:hidden;background:#f1f5f9;cursor:zoom-in;margin-top:auto;
+        }
+        .tchat-img-btn img{
+            display:block;width:100%;height:220px;object-fit:cover;object-position:top center;
+            transition:transform .2s ease;
+        }
+        .tchat-img-btn:hover img{transform:scale(1.02)}
+        .tchat-zoom-hint{
+            position:absolute;right:8px;bottom:8px;padding:3px 8px;border-radius:9999px;
+            background:rgba(15,23,42,.74);color:#fff;font-size:10.5px;font-weight:700;
+        }
+        .tchat-lb{
+            display:none;position:fixed;inset:0;z-index:10000;
+            background:rgba(15,23,42,.82);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+            align-items:center;justify-content:center;padding:16px;
+        }
+        .tchat-lb.active{display:flex}
+        .tchat-lb-box{
+            position:relative;max-width:520px;width:100%;max-height:90vh;
+            background:#fff;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;
+        }
+        .tchat-lb-box img{width:100%;max-height:74vh;object-fit:contain;border-radius:8px;background:#f8fafc}
+        .tchat-lb-cap{margin:0;font-size:12.5px;color:var(--text);font-weight:600;line-height:1.45;text-align:center}
+        .tchat-lb-close{
+            position:absolute;top:-12px;right:-12px;width:32px;height:32px;border-radius:9999px;
+            border:none;background:#0F172A;color:#fff;font-size:20px;line-height:1;cursor:pointer;
+        }
+
         /* MOBILE-FIRST LIGHTER BLUR & RESPONSIVE */
         @media(max-width:768px){
             :root{--blur:blur(9px)}
@@ -1459,6 +1512,25 @@
         <div class="eng-grid" id="engGrid"></div>
     </div>
 </section>
+
+<!-- ═══════ BUKTI CHAT NYATA (DEFERRED + SEGMENT-PRIORITIZED) ═══════ -->
+<section class="sec sec-lazy" id="testiChatSection">
+    <div class="wrap">
+        <div class="tchat-head">
+            <h2>Bukti Chat Nyata dari Pengguna &amp; Alumni</h2>
+            <p>Geser untuk lihat cerita lengkapnya, lalu klik gambar untuk memperbesar teks chat.</p>
+        </div>
+        <div class="tchat-track" id="testiChatTrack"></div>
+    </div>
+</section>
+
+<div class="tchat-lb" id="testiLightbox" role="dialog" aria-modal="true" aria-label="Perbesar bukti chat" onclick="if(event.target===this)closeTestiLightbox()">
+    <div class="tchat-lb-box">
+        <button type="button" class="tchat-lb-close" onclick="closeTestiLightbox()" aria-label="Tutup">&times;</button>
+        <img id="testiLbImg" src="" alt="Bukti chat testimoni">
+        <p class="tchat-lb-cap" id="testiLbCap"></p>
+    </div>
+</div>
 
 <!-- ═══════ PRICING (CLEAN GLASS SURFACE, ATTENTION RATIO 1:1) ═══════ -->
 <section class="sec sec-lazy" id="pricing">
@@ -2102,8 +2174,144 @@ var CMP_ORDER_BY_SEG = {
 var CMP_YES_SVG = '<span class="cmp-yes" aria-label="Ada"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>';
 var CMP_NO_SVG  = '<span class="cmp-no" aria-label="Tidak ada"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>';
 
+var TESTI_CHATS = {
+    t23: {
+        badge: 'Pengguna CareerCoach AI', cls: 'ai',
+        title: '2 tahun gagal ke luar negeri → dapat 3 offering sekaligus dalam 2 bulan',
+        sub: 'Dapat 2 offering agency Amerika + 1 RS di Brunei setelah pakai CareerCoach AI.',
+        img: 'https://nugrohoamdalportfolio.dpdns.org/careercoachai/testi/t23-utami-abroad.webp',
+        alt: 'Bukti chat Utami mendapat 3 offering luar negeri'
+    },
+    t12: {
+        badge: 'Pengguna CareerCoach AI', cls: 'ai',
+        title: 'Pasca layoff → 3 minggu pakai tool langsung first day di FMCG',
+        sub: 'Sempat nganggur beberapa bulan pasca PHK, lalu tembus Logistic Operations di FMCG.',
+        img: 'https://nugrohoamdalportfolio.dpdns.org/careercoachai/testi/t12-hafidz-layoff.webp',
+        alt: 'Bukti chat Hafidz mulai kerja baru di FMCG'
+    },
+    t16: {
+        badge: 'Uji Coba Founder', cls: 'founder',
+        title: 'Apply semalam → besok siang langsung dapat panggilan interview',
+        sub: 'Founder (Nugroho Amdal) ikut menguji standar metode yang ditanamkan di tool ini dan langsung tembus undangan interview.',
+        img: 'https://nugrohoamdalportfolio.dpdns.org/careercoachai/testi/t16-founder-interview.webp',
+        alt: 'Bukti undangan interview besok siang setelah apply semalam'
+    },
+    t25: {
+        badge: 'Alumni Metode Talent Up', cls: 'alumni',
+        title: 'Cuma apply 3 perusahaan → pindah ke kantor yang lebih baik',
+        sub: 'Sebelumnya struggle pakai CV lama; setelah dibedah dengan formula Talent Up langsung tembus.',
+        img: 'https://nugrohoamdalportfolio.dpdns.org/careercoachai/testi/t25-meli-greenflag.webp',
+        alt: 'Bukti chat Meli pindah ke kantor baru yang lebih baik'
+    },
+    t24: {
+        badge: 'Alumni Metode Talent Up', cls: 'alumni',
+        title: 'Resign dari kantor lama → diterima di Cambridge International School',
+        sub: 'Pindah ke lingkungan kerja dengan regulasi jelas menggunakan strategi Talent Up.',
+        img: 'https://nugrohoamdalportfolio.dpdns.org/careercoachai/testi/t24-medina-cambridge.webp',
+        alt: 'Bukti chat Medina diterima di Cambridge School'
+    },
+    t22: {
+        badge: 'Alumni Metode Talent Up', cls: 'alumni',
+        title: 'Gagal berbulan-bulan → tembus offering MT Mie Gacoan',
+        sub: 'Lolos interview user & dapat offering letter pertama sampai undangan lain tidak dilanjutkan.',
+        img: 'https://nugrohoamdalportfolio.dpdns.org/careercoachai/testi/t22-risnawati-mt.webp',
+        alt: 'Bukti chat alumni lolos Management Trainee Mie Gacoan'
+    },
+    t17: {
+        badge: 'Alumni Metode Talent Up', cls: 'alumni',
+        title: 'Sekali apply ke BUMN KAI → one-shoot langsung lolos PKWT',
+        sub: 'Dipuji interviewer padahal baru pertama kali interview berkat struktur jawaban & simulasi Talent Up.',
+        img: 'https://nugrohoamdalportfolio.dpdns.org/careercoachai/testi/t17-kai-oneshoot.webp',
+        alt: 'Bukti chat alumni one-shoot lolos PKWT KAI'
+    },
+    t18: {
+        badge: 'Alumni Metode Talent Up', cls: 'alumni',
+        title: 'Proses cepat setelah interview → langsung diterima & mulai training',
+        sub: 'Tidak butuh waktu lama dari tahap pemberkasan hingga panggilan mulai training.',
+        img: 'https://nugrohoamdalportfolio.dpdns.org/careercoachai/testi/t18-training-diterima.webp',
+        alt: 'Bukti chat alumni diterima dan mulai training'
+    },
+    t20: {
+        badge: 'Alumni Metode Talent Up', cls: 'alumni',
+        title: 'Lolos seleksi berkas Susi Air (Personal Assistant to Owner)',
+        sub: 'Pakai format CV PRAQ Method Talent Up hingga lolos seleksi berkas & lanjut assessment.',
+        img: 'https://nugrohoamdalportfolio.dpdns.org/careercoachai/testi/t20-suci-susiair.webp',
+        alt: 'Bukti email lolos seleksi Susi Air'
+    },
+    t02: {
+        badge: 'Alumni Metode Talent Up', cls: 'alumni',
+        title: 'Switch dari kantoran Jakarta → full-time remote dari kampung',
+        sub: 'Diterima kerja full-time remote di LindungiHutan dan lulus masa probation 3 bulan.',
+        img: 'https://nugrohoamdalportfolio.dpdns.org/careercoachai/testi/t02-dewi-remote.webp',
+        alt: 'Bukti chat Dewi kerja remote di LindungiHutan'
+    }
+};
+var TESTI_ORDER_BY_SEG = {
+    jobless_lama:   ['t23','t12','t22','t17','t16','t25','t20','t02','t24','t18'],
+    fresh_graduate: ['t22','t17','t20','t18','t16','t23','t25','t12','t02','t24'],
+    career_switch:  ['t02','t24','t25','t23','t16','t17','t20','t12','t22','t18'],
+    layoff:         ['t12','t16','t25','t02','t23','t24','t20','t17','t22','t18'],
+    karir_panjang:  ['t23','t25','t24','t16','t02','t20','t12','t17','t22','t18']
+};
+var testiLoaded = false;
+function initTestiObserver(){
+    if(testiLoaded) return;
+    var sec = document.getElementById('testiChatSection');
+    if(!sec) return;
+    var hydrate = function(){
+        if(testiLoaded) return;
+        testiLoaded = true;
+        var imgs = sec.querySelectorAll('img[data-src]');
+        for(var i = 0; i < imgs.length; i++){
+            imgs[i].src = imgs[i].getAttribute('data-src');
+            imgs[i].removeAttribute('data-src');
+        }
+    };
+    if('IntersectionObserver' in window){
+        var obs = new IntersectionObserver(function(entries){
+            if(entries[0] && entries[0].isIntersecting){
+                hydrate();
+                obs.disconnect();
+            }
+        },{ rootMargin: '250px' });
+        obs.observe(sec);
+    } else {
+        hydrate();
+    }
+}
+function openTestiLightbox(id){
+    var item = TESTI_CHATS[id];
+    if(!item) return;
+    document.getElementById('testiLbImg').src = item.img;
+    document.getElementById('testiLbCap').textContent = item.title + ' — ' + item.sub;
+    document.getElementById('testiLightbox').classList.add('active');
+}
+function closeTestiLightbox(){
+    document.getElementById('testiLightbox').classList.remove('active');
+}
+
 function renderSegmentContent(segKey){
     var data = SEGMENTS[segKey] || DEFAULT_CONTENT;
+    var tTrack = document.getElementById('testiChatTrack');
+    if(tTrack){
+        var tOrder = TESTI_ORDER_BY_SEG[segKey] || TESTI_ORDER_BY_SEG.jobless_lama;
+        var tHtml = '';
+        for(var t = 0; t < tOrder.length; t++){
+            var key = tOrder[t];
+            var it = TESTI_CHATS[key];
+            if(!it) continue;
+            var imgAttr = testiLoaded ? 'src="' + it.img + '"' : 'data-src="' + it.img + '"';
+            tHtml += '<article class="tchat-card">'
+                + '<span class="tchat-badge ' + it.cls + '">' + it.badge + '</span>'
+                + '<p class="tchat-ctx">' + it.title + '</p>'
+                + '<p class="tchat-sub">' + it.sub + '</p>'
+                + '<button type="button" class="tchat-img-btn" onclick="openTestiLightbox(\'' + key + '\')" aria-label="Perbesar ' + it.alt + '">'
+                + '<img ' + imgAttr + ' alt="' + it.alt + '" loading="lazy" width="286" height="220">'
+                + '<span class="tchat-zoom-hint">Ketuk perbesar</span>'
+                + '</button></article>';
+        }
+        tTrack.innerHTML = tHtml;
+    }
     var cmpBody = document.getElementById('cmpTableBody');
     if(cmpBody){
         var order = CMP_ORDER_BY_SEG[segKey] || CMP_ORDER_BY_SEG.jobless_lama;
@@ -2178,6 +2386,7 @@ function selectSegment(segKey, isAuto){
     document.getElementById('openingScreen').classList.add('hidden');
     document.getElementById('lpMain').classList.add('active');
     window.scrollTo({ top: 0, behavior: 'instant' });
+    initTestiObserver();
     initGalleryObserver();
 
     if(typeof fbq === 'function'){
