@@ -1014,7 +1014,7 @@
         .tchat-ctx{margin:0;font-size:12.5px;font-weight:700;color:var(--text);line-height:1.45}
         .tchat-img-wrap{
             border:1px solid rgba(15,23,42,.08);border-radius:10px;overflow:hidden;
-            background:#f8fafc;margin-top:auto;
+            background:#f8fafc;
         }
         .tchat-img-wrap img{display:block;width:100%;height:auto}
         .tchat-more{
@@ -1024,36 +1024,10 @@
         @media(max-width:640px){
             .tchat-grid2{grid-template-columns:1fr;gap:10px}
         }
-
-        /* TOOL VISUAL MOCKUP + BEFORE/AFTER */
-        .tool-vis-wrap{max-width:760px;margin:22px auto 0;text-align:left}
-        .ba-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
-        .ba-card{
-            border-radius:var(--r-md);padding:14px 16px;font-size:13px;line-height:1.5;font-weight:600;
-        }
-        .ba-before{background:var(--rose-tint);border:1px solid rgba(220,38,38,.22);color:#7f1d1d}
-        .ba-after{background:var(--teal-tint);border:1px solid rgba(13,148,136,.28);color:#115e59}
-        .ba-lbl{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
-        .ui-mock-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-        .ui-mock-card{
-            background:#fff;border:1px solid rgba(15,23,42,.1);border-radius:var(--r-md);
-            padding:14px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px;
-        }
-        .ui-mock-step{
-            display:inline-flex;align-self:flex-start;padding:2px 8px;border-radius:9999px;
-            background:#EEF2FF;color:#4338CA;font-size:10.5px;font-weight:800;
-        }
-        .ui-mock-title{margin:0;font-size:13.5px;font-weight:800;color:var(--text);line-height:1.3}
-        .ui-mock-rows{display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:#334155;font-weight:600}
-        .ui-mock-pill{
-            padding:5px 8px;border-radius:8px;background:#F8FAFC;border:1px solid rgba(15,23,42,.07);
-            display:flex;justify-content:space-between;align-items:center;gap:6px;
-        }
-        .ui-mock-score{color:var(--teal-d);font-weight:800}
         .pr-daily{margin:4px 0 14px;font-size:13px;font-weight:600;color:var(--teal-d);line-height:1.45}
-        @media(max-width:768px){
-            .ba-grid,.ui-mock-grid{grid-template-columns:1fr}
-        }
+        .tool-slider-wrap{max-width:740px;margin:20px auto 26px}
+        .tool-slider-wrap .sl-img-wrap{min-height:240px;max-height:420px;background:#f8fafc}
+        .tool-slider-wrap .sl-img-wrap img{max-height:420px;width:100%;object-fit:contain}
 
         /* MOBILE-FIRST LIGHTER BLUR & RESPONSIVE */
         @media(max-width:768px){
@@ -1518,53 +1492,11 @@
             </div>
             <p class="vid-cap">Demo langsung oleh Career Coach yang menunjukkan hasil nyata bedah CV, Portfolio, dan LinkedIn dari Karir Coach Pribadimu (AI).</p>
         </div>
-
-        <div class="tool-vis-wrap" aria-label="Gambaran alur analisa dan perbaikan CV">
-            <div class="ba-grid">
-                <div class="ba-card ba-before">
-                    <span class="ba-lbl">Cara Lama</span>
-                    Kirim CV yang sama puluhan kali ke banyak loker → sepi panggilan &amp; bingung salahnya di mana.
-                </div>
-                <div class="ba-card ba-after">
-                    <span class="ba-lbl">Dengan CareerCoach AI</span>
-                    CV dibedah khusus per lowongan hingga Job Fit 85–90% → lebih sering dipanggil interview &amp; punya pilihan offering.
-                </div>
-            </div>
-            <div class="ui-mock-grid">
-                <div class="ui-mock-card">
-                    <span class="ui-mock-step">Langkah 1</span>
-                    <h3 class="ui-mock-title">Analisa Minat, Bakat &amp; Ekspektasi</h3>
-                    <div class="ui-mock-rows">
-                        <div class="ui-mock-pill"><span>Rekomendasi Role #1</span><span class="ui-mock-score">Cocok 92%</span></div>
-                        <div class="ui-mock-pill"><span>Rekomendasi Role #2</span><span class="ui-mock-score">Cocok 88%</span></div>
-                        <div class="ui-mock-pill"><span>Role Dihindari</span><span>Sesuai profil</span></div>
-                    </div>
-                </div>
-                <div class="ui-mock-card">
-                    <span class="ui-mock-step">Langkah 2</span>
-                    <h3 class="ui-mock-title">Skor Job Fit &amp; Cek Scam</h3>
-                    <div class="ui-mock-rows">
-                        <div class="ui-mock-pill"><span>Job Fit Score</span><span class="ui-mock-score">90% Siap Apply</span></div>
-                        <div class="ui-mock-pill"><span>Status Loker</span><span class="ui-mock-score">Legit / Aman</span></div>
-                        <div class="ui-mock-pill"><span>Skill Gap</span><span>3 poin diperkuat</span></div>
-                    </div>
-                </div>
-                <div class="ui-mock-card">
-                    <span class="ui-mock-step">Langkah 3</span>
-                    <h3 class="ui-mock-title">Perbaikan CV Khusus per Job</h3>
-                    <div class="ui-mock-rows">
-                        <div class="ui-mock-pill"><span>Hemat Waktu</span><span class="ui-mock-score">90% Lebih Cepat</span></div>
-                        <div class="ui-mock-pill"><span>Kualitas ATS HR</span><span>Setara jasa Rp 50rb/CV</span></div>
-                        <div class="ui-mock-pill"><span>Voice Interview</span><span class="ui-mock-score">Siap 24 Jam</span></div>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
 </section>
 
-<!-- ═══════ MANFAAT UNTUK USER ═══════ -->
-<section class="sec-teal sec-lazy">
+<!-- ═══════ MANFAAT UNTUK USER + SLIDER TAMPILAN PRODUK ═══════ -->
+<section class="sec-teal sec-lazy" id="manfaatSection">
     <div class="wrap">
         <div class="sh"><h2 id="engTitle">Manfaat yang Langsung Kamu Dapatkan</h2></div>
         <div class="eng-cta-wrap">
@@ -1572,6 +1504,26 @@
                 Lihat Rincian Harga Early Access ↓
             </button>
         </div>
+
+        <div class="slider-wrap tool-slider-wrap" id="toolSliderWrap" aria-label="Tampilan asli di dalam CareerCoach AI">
+            <button type="button" class="sl-arrow" id="toolSlPrev" aria-label="Slide produk sebelumnya">‹</button>
+            <div class="sl-viewport">
+                <div class="sl-track" id="toolSlTrack">
+                    <div class="sl-slide"><div class="sl-img-wrap"><img data-src="https://nugrohoamdalportfolio.dpdns.org/careercoachai/tool/tool-01-input.webp" alt="Halaman Input Data Profil CareerCoach AI"></div><div class="sl-caption">1. Isi profil, target posisi, dan unggah CV atau portofolio — sistem langsung membaca konteks karirmu.</div></div>
+                    <div class="sl-slide"><div class="sl-img-wrap"><img data-src="https://nugrohoamdalportfolio.dpdns.org/careercoachai/tool/tool-03-rekam-jejak.webp" alt="Analisa Rekam Jejak dan Transferable Skills"></div><div class="sl-caption">2. Gali rekam jejak dan pencapaian nyata untuk memetakan transferable skills-mu.</div></div>
+                    <div class="sl-slide"><div class="sl-img-wrap"><img data-src="https://nugrohoamdalportfolio.dpdns.org/careercoachai/tool/tool-05-lingkungan.webp" alt="Preferensi Lingkungan Kerja dan Lokasi"></div><div class="sl-caption">3. Sesuaikan target pasar (Indonesia atau Global) serta model kerja WFO, Hybrid, atau Remote.</div></div>
+                    <div class="sl-slide"><div class="sl-img-wrap"><img data-src="https://nugrohoamdalportfolio.dpdns.org/careercoachai/tool/tool-06-misfit.webp" alt="Misfit Check untuk Saring Pekerjaan"></div><div class="sl-caption">4. Misfit Check — saring lingkungan atau tipe kerja yang paling menguras energimu sebelum melamar.</div></div>
+                    <div class="sl-slide"><div class="sl-img-wrap"><img data-src="https://nugrohoamdalportfolio.dpdns.org/careercoachai/tool/tool-08-diagnosis.webp" alt="Hasil Lengkap Diagnosis Karir dan Top 3 Rekomendasi"></div><div class="sl-caption">5. Dapat Diagnosis Karir lengkap: skor psikometri, Reality Check, Top 3 rekomendasi peran, hingga roadmap 90 hari.</div></div>
+                    <div class="sl-slide"><div class="sl-img-wrap"><img data-src="https://nugrohoamdalportfolio.dpdns.org/careercoachai/tool/tool-09-coaching.webp" alt="Skor Job Match dan Coaching AI Personal"></div><div class="sl-caption">6. Cek skor kecocokan Job Match per posisi target dan strategi penguatan profilmu.</div></div>
+                    <div class="sl-slide"><div class="sl-img-wrap"><img data-src="https://nugrohoamdalportfolio.dpdns.org/careercoachai/tool/tool-11-cv-rewrite.webp" alt="Perbaikan CV Detail Berstandar Global"></div><div class="sl-caption">7. Bedah dan tulis ulang CV khusus per lowongan secara jujur dan berstandar HR global.</div></div>
+                    <div class="sl-slide"><div class="sl-img-wrap"><img data-src="https://nugrohoamdalportfolio.dpdns.org/careercoachai/tool/tool-13-voice.webp" alt="Latihan Interview Real-Time Voice"></div><div class="sl-caption">8. Latihan interview voice real-time 24 jam dengan pertanyaan tajam sesuai standar industri.</div></div>
+                </div>
+            </div>
+            <button type="button" class="sl-arrow" id="toolSlNext" aria-label="Slide produk berikutnya">›</button>
+        </div>
+        <div class="sl-dots" id="toolSlDots"></div>
+        <div class="sl-counter num" style="margin-bottom:22px"><span id="toolSlCurr">1</span> / <span id="toolSlTotal">8</span></div>
+
         <div class="eng-grid" id="engGrid"></div>
     </div>
 </section>
@@ -1665,7 +1617,7 @@
             </div>
 
             <button type="button" class="btn-cta" id="pricingCtaBtn" onclick="goCheckout()">AKSES KARIR COACH (AI) SEKARANG - RP 149RB</button>
-            <p class="pr-meta">Sekali bayar · Akses seumur hidup · Diproses maksimal 1x24 jam kerja</p>
+            <p class="pr-meta">Sekali bayar · Akses seumur hidup · Langsung masuk otomatis ke email saat itu juga</p>
         </div>
     </div>
 </section>
@@ -1831,7 +1783,7 @@ var BASE_FAQ = [
     },
     {
         q: 'Setelah bayar, bagaimana cara mengaksesnya?',
-        a: 'Setelah pembayaran terkonfirmasi, link akses tool dan undangan grup WhatsApp update akan dikirim maksimal dalam 1x24 jam hari kerja. Bisa dibuka langsung dari browser HP tanpa install aplikasi.'
+        a: 'Begitu pembayaran selesai, link akses tool, panduan video, dan undangan grup WhatsApp langsung terkirim otomatis ke email yang kamu daftarkan saat itu juga. Bisa langsung dibuka dari browser HP tanpa install aplikasi.'
     }
 ];
 
@@ -2436,6 +2388,7 @@ function selectSegment(segKey, isAuto){
     document.getElementById('lpMain').classList.add('active');
     window.scrollTo({ top: 0, behavior: 'instant' });
     initTestiObserver();
+    initToolSliderObserver();
     initGalleryObserver();
 
     if(typeof fbq === 'function'){
@@ -2545,6 +2498,68 @@ function checkPricing(){
     }
 }
 window.addEventListener('scroll',checkPricing,{passive:true});
+
+// TOOL UI SLIDER WITH ON-DEMAND IMAGE HYDRATION
+var toolSliderLoaded = false;
+function hydrateToolSlide(index){
+    var allImgs = document.querySelectorAll('#toolSlTrack img');
+    var targets = [index, (index + 1) % allImgs.length];
+    for(var i = 0; i < targets.length; i++){
+        var img = allImgs[targets[i]];
+        if(img && img.getAttribute('data-src')){
+            img.src = img.getAttribute('data-src');
+            img.removeAttribute('data-src');
+        }
+    }
+}
+function initToolSliderObserver(){
+    if(toolSliderLoaded) return;
+    var sec = document.getElementById('manfaatSection');
+    if(!sec) return;
+    if('IntersectionObserver' in window){
+        var obs = new IntersectionObserver(function(entries){
+            if(entries[0] && entries[0].isIntersecting){
+                toolSliderLoaded = true;
+                hydrateToolSlide(0);
+                obs.disconnect();
+            }
+        },{ rootMargin: '250px' });
+        obs.observe(sec);
+    } else {
+        toolSliderLoaded = true;
+        hydrateToolSlide(0);
+    }
+}
+(function(){
+    var t=document.getElementById('toolSlTrack');
+    if(!t) return;
+    var s=t.querySelectorAll('.sl-slide'),n=s.length,c=0,dw=document.getElementById('toolSlDots'),cd=document.getElementById('toolSlCurr'),td=document.getElementById('toolSlTotal');
+    td.textContent=n;
+    for(var i=0;i<n;i++){
+        var d=document.createElement('button');
+        d.type='button';
+        d.className='sl-dot'+(i===0?' active':'');
+        d.setAttribute('data-i',i);
+        d.setAttribute('aria-label','Slide produk '+(i+1));
+        d.addEventListener('click',function(){go(parseInt(this.getAttribute('data-i')))});
+        dw.appendChild(d);
+    }
+    var dots=dw.querySelectorAll('.sl-dot');
+    function go(x){
+        if(x<0)x=n-1;
+        if(x>=n)x=0;
+        c=x;
+        hydrateToolSlide(c);
+        t.style.transform='translateX(-'+(c*100)+'%)';
+        cd.textContent=c+1;
+        for(var j=0;j<dots.length;j++){dots[j].classList.toggle('active',j===c)}
+    }
+    document.getElementById('toolSlPrev').addEventListener('click',function(){go(c-1)});
+    document.getElementById('toolSlNext').addEventListener('click',function(){go(c+1)});
+    var sx=0,vp=t.parentElement;
+    vp.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+    vp.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){dx<0?go(c+1):go(c-1)}},{passive:true});
+})();
 
 // GALLERY SLIDER WITH ON-DEMAND IMAGE HYDRATION
 (function(){
