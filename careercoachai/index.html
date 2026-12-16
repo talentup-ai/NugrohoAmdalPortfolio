@@ -802,6 +802,34 @@
         .amel-fl-txt{display:flex;flex-direction:column;text-align:left;line-height:1.15}
         .amel-fl-title{font-size:13px;font-weight:800;color:var(--text);white-space:nowrap}
         .amel-fl-sub{font-size:10.5px;font-weight:600;color:var(--teal-d);white-space:nowrap}
+        .amel-fl-bubble{
+            display:none;position:fixed;bottom:80px;right:18px;z-index:451;
+            background:#0F172A;color:#fff;font-size:12px;font-weight:700;line-height:1.35;
+            padding:8px 13px;border-radius:12px;max-width:225px;
+            box-shadow:0 10px 24px -4px rgba(15,23,42,.35);
+            opacity:0;transform:translateY(8px);transition:all .28s ease;cursor:pointer;
+        }
+        .amel-fl-bubble::after{
+            content:'';position:absolute;bottom:-6px;right:24px;
+            border-width:6px 6px 0;border-style:solid;border-color:#0F172A transparent transparent;
+        }
+        .amel-fl-bubble.show{display:block;opacity:1;transform:translateY(0)}
+        @media(max-width:768px){.amel-fl-bubble{bottom:130px;right:14px}}
+        .proof-seg-badge{
+            display:inline-block;margin-top:6px;padding:4px 9px;border-radius:8px;
+            background:var(--teal-tint);border:1px solid rgba(13,148,136,.28);
+            color:var(--teal-d);font-size:11.5px;font-weight:800;line-height:1.35;
+            animation:proofPop 2.6s ease-in-out infinite;
+        }
+        @keyframes proofPop{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(13,148,136,.18)}50%{transform:scale(1.02);box-shadow:0 0 0 6px rgba(13,148,136,0)}}
+        .exit-amel-btn{
+            display:inline-flex;align-items:center;justify-content:center;gap:7px;
+            width:100%;margin-top:10px;padding:12px 18px;border-radius:9999px;
+            border:1.5px solid rgba(13,148,136,.35);background:var(--teal-tint);color:var(--teal-d);
+            font-family:var(--font);font-size:13.5px;font-weight:800;cursor:pointer;
+            transition:background .18s ease, transform .18s ease;
+        }
+        .exit-amel-btn:hover{background:#ccfbf1;transform:translateY(-1px)}
         .sticky-mob{
             display:none;position:fixed;bottom:0;left:0;right:0;z-index:440;
             background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
@@ -1315,6 +1343,7 @@
         <span class="amel-fl-sub">Asisten Karirmu</span>
     </span>
 </button>
+<div class="amel-fl-bubble" id="amelBubble" onclick="hideAmelBubble(); openAmelChat('floating_bubble');" role="button" aria-label="Klik disini kalau ada yang ditanyakan">Klik di sini ya kalau ada yang ditanyakan</div>
 
 <div class="sticky-mob" id="stickyMob">
     <button type="button" class="btn-cta" id="stickyCtaBtn" onclick="goCheckout()">BEDAH CV SAYA SEKARANG - RP 149RB</button>
@@ -1339,6 +1368,9 @@
             <button type="button" class="btn-cta" onclick="goCheckout(); closeExitPopupFinal();">
                 AMANKAN AKSES SEUMUR HIDUP - RP 149RB
             </button>
+            <button type="button" class="exit-amel-btn" onclick="closeExitPopupFinal(); openAmelChat('exit_step1');">
+                Masih ragu? Tanya Amel dulu
+            </button>
             <button type="button" class="exit-dismiss-btn" onclick="goToExitStep2()">Nanti dulu, saya belum siap beli</button>
         </div>
 
@@ -1348,9 +1380,12 @@
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.12-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.91 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1.01 2.08 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>
             </div>
             <h3 class="exit-popup-title">Belum Siap Beli Hari Ini?</h3>
-            <p class="exit-popup-text" style="margin-bottom:20px;">Sebagai opsi terakhir sebelum keluar, kamu bisa gabung <strong>Grup Networking &amp; Info Karir Talent Up (Gratis)</strong> — langsung <strong>coba gratis preview tool ini lewat link di bio/deskripsi grup</strong>, plus info loker &amp; tips HR.</p>
+            <p class="exit-popup-text" style="margin-bottom:16px;">Sebagai opsi terakhir sebelum keluar, kamu bisa gabung <strong>Grup Networking &amp; Info Karir Talent Up (Gratis)</strong>. Di bio/deskripsi grupnya ada <strong>link coba gratis preview tool ini</strong>, plus info loker &amp; tips HR.</p>
             <button type="button" class="btn-wa-join" onclick="joinCommunityGroup()">
                 GABUNG GRUP WHATSAPP GRATIS
+            </button>
+            <button type="button" class="exit-amel-btn" onclick="closeExitPopupFinal(); openAmelChat('exit_step2');">
+                Atau tanya Amel dulu sebelum keluar
             </button>
             <button type="button" class="exit-dismiss-btn" onclick="closeExitPopupFinal()">Tidak, terima kasih</button>
         </div>
@@ -1451,14 +1486,15 @@
 
         <div class="eng-grid" id="engGrid" style="margin-bottom:26px"></div>
 
-        <div class="slider-wrap tool-slider-wrap" id="toolSliderWrap" aria-label="Tampilan asli di dalam CareerCoach AI">
+        <h3 class="cmp-heading" style="margin:0 0 12px">Capture sebagian tool yang bakal kamu dapat</h3>
+        <div class="slider-wrap tool-slider-wrap" id="toolSliderWrap" aria-label="Capture sebagian tool yang bakal kamu dapat">
             <button type="button" class="sl-arrow" id="toolSlPrev" aria-label="Slide produk sebelumnya">‹</button>
             <div class="sl-viewport">
                 <div class="sl-track" id="toolSlTrack">
-                    <div class="sl-slide"><div class="sl-img-wrap"><img data-src="https://nugrohoamdalportfolio.dpdns.org/careercoachai/tool/tool-01-input.webp" alt="Halaman Input Data Profil CareerCoach AI"></div><div class="sl-caption">1. Isi profil, target posisi, dan unggah CV atau portofolio — sistem langsung membaca konteks karirmu.</div></div>
+                    <div class="sl-slide"><div class="sl-img-wrap"><img data-src="https://nugrohoamdalportfolio.dpdns.org/careercoachai/tool/tool-01-input.webp" alt="Halaman Input Data Profil CareerCoach AI"></div><div class="sl-caption">1. Isi profil, target posisi, dan unggah CV atau portofolio agar sistem langsung membaca konteks karirmu.</div></div>
                     <div class="sl-slide"><div class="sl-img-wrap"><img data-src="https://nugrohoamdalportfolio.dpdns.org/careercoachai/tool/tool-03-rekam-jejak.webp" alt="Analisa Rekam Jejak dan Transferable Skills"></div><div class="sl-caption">2. Gali rekam jejak dan pencapaian nyata untuk memetakan transferable skills-mu.</div></div>
                     <div class="sl-slide"><div class="sl-img-wrap"><img data-src="https://nugrohoamdalportfolio.dpdns.org/careercoachai/tool/tool-05-lingkungan.webp" alt="Preferensi Lingkungan Kerja dan Lokasi"></div><div class="sl-caption">3. Sesuaikan target pasar (Indonesia atau Global) serta model kerja WFO, Hybrid, atau Remote.</div></div>
-                    <div class="sl-slide"><div class="sl-img-wrap"><img data-src="https://nugrohoamdalportfolio.dpdns.org/careercoachai/tool/tool-06-misfit.webp" alt="Misfit Check untuk Saring Pekerjaan"></div><div class="sl-caption">4. Misfit Check — saring lingkungan atau tipe kerja yang paling menguras energimu sebelum melamar.</div></div>
+                    <div class="sl-slide"><div class="sl-img-wrap"><img data-src="https://nugrohoamdalportfolio.dpdns.org/careercoachai/tool/tool-06-misfit.webp" alt="Misfit Check untuk Saring Pekerjaan"></div><div class="sl-caption">4. Misfit Check: saring lingkungan atau tipe kerja yang paling menguras energimu sebelum melamar.</div></div>
                     <div class="sl-slide"><div class="sl-img-wrap"><img data-src="https://nugrohoamdalportfolio.dpdns.org/careercoachai/tool/tool-08-diagnosis.webp" alt="Hasil Lengkap Diagnosis Karir dan Top 3 Rekomendasi"></div><div class="sl-caption">5. Dapat Diagnosis Karir lengkap: skor psikometri, Reality Check, Top 3 rekomendasi peran, hingga roadmap 90 hari.</div></div>
                     <div class="sl-slide"><div class="sl-img-wrap"><img data-src="https://nugrohoamdalportfolio.dpdns.org/careercoachai/tool/tool-09-coaching.webp" alt="Skor Job Match dan Coaching AI Personal"></div><div class="sl-caption">6. Cek skor kecocokan Job Match per posisi target dan strategi penguatan profilmu.</div></div>
                     <div class="sl-slide"><div class="sl-img-wrap"><img data-src="https://nugrohoamdalportfolio.dpdns.org/careercoachai/tool/tool-11-cv-rewrite.webp" alt="Perbaikan CV Detail Berstandar Global"></div><div class="sl-caption">7. Bedah dan tulis ulang CV khusus per lowongan secara jujur dan berstandar HR global.</div></div>
@@ -1505,8 +1541,9 @@
                 <span>Dibangun dari ribuan CV dan ratusan sesi interview nyata oleh Nugroho Amdal.</span>
             </div>
             <div class="proof-item">
-                <strong>1.000+ Alumni Terbantu</strong>
+                <strong>1.200+ Member Dibantu Dapat Kerja</strong>
                 <span>Dipakai kandidat dari fresh graduate sampai profesional yang punya jeda kerja.</span>
+                <span class="proof-seg-badge" id="proofSegCount">Termasuk 350+ fresh graduate tanpa pengalaman penuh.</span>
             </div>
             <div class="proof-item">
                 <strong>5 AI Engine dalam 1 Tool</strong>
@@ -1772,24 +1809,12 @@ var BASE_FAQ = [
         a: 'ChatGPT adalah AI generalis yang hasilnya sangat bergantung pada kemampuanmu menulis prompt. Kalau prompt-nya meleset, keluarannya kaku dan generik. Karir Coach Pribadimu (AI) sudah dirancang dengan struktur penilaian HR Global: kamu tinggal masukkan CV dan target lowongan, lalu tool membedah kekurangan dan menyusun perbaikannya secara sistematis.'
     },
     {
-        q: 'Cocok tidak untuk fresh graduate yang belum punya pengalaman kerja?',
-        a: 'Cocok selama kamu punya draft CV atau aktivitas yang bisa dibedah seperti organisasi, magang, proyek kuliah, atau volunteer. Kalau benar-benar mulai dari kertas kosong, kami sarankan bangun fondasi dulu lewat Career Development Program.'
-    },
-    {
         q: 'Apakah hasilnya benar-benar menyesuaikan kondisi saya?',
         a: 'Ya. Setiap output dihitung dari profil CV yang kamu masukkan dan deskripsi lowongan spesifik yang sedang kamu lamar.'
     },
     {
-        q: 'Apakah AI-nya bisa salah?',
-        a: 'Seperti AI lainnya, informasi detail internal perusahaan tertentu tetap perlu kamu cek ulang. Gunakan output ini sebagai kerangka kerja terkuat sebelum mengirim lamaran.'
-    },
-    {
         q: 'Berapa kali bisa digunakan?',
         a: 'Tanpa batas. Kamu bisa memakainya ulang untuk setiap lowongan baru karena beda posisi butuh penyesuaian CV dan latihan interview yang berbeda.'
-    },
-    {
-        q: 'Apa bedanya dengan Career Development Premium?',
-        a: 'Karir Coach (AI) membantumu bekerja mandiri kapan saja. Career Development Premium menambahkan pendampingan langsung oleh Human Career Coach tiap minggu, sesi 1-on-1, dan komunitas aktif.'
     },
     {
         q: 'Setelah bayar, bagaimana cara mengaksesnya?',
@@ -1841,10 +1866,11 @@ var DEFAULT_CONTENT = {
 var SEGMENTS = {
     jobless_lama: {
         label: 'Jobless Lama',
-        heroTitle: 'Sudah Lama Belum Dapat Kerja? Berhenti Kirim CV yang Sama ke Ratusan Loker',
-        heroSub: 'Cara CV-mu menampilkan jeda kerja sering bikin HR langsung melewatimu di 6 detik pertama. Bedah ulang CV, saring loker yang realistis, dan latih jawaban interview-mu hari ini.',
+        proofCount: 'Termasuk 300+ kandidat yang sempat lama menganggur dan berhasil tembus kerja lagi.',
+        heroTitle: 'Udah apply puluhan bahkan ratusan job? Berhenti pakai caramu sendiri, waktunya pakai yang sesuai standar job market sekarang',
+        heroSub: 'Cara kamu buat CV bikin HR lebih tertarik kandidat lain. Bedah ulang CV, saring loker yang realistis, dan latih jawaban interview-mu hari ini. Karena sudah banyak yang nganggur lama tapi tetap bisa dapat kerja tanpa orang dalam dan privilege.',
         heroCta: 'MULAI PERBAIKI PERSIAPAN APPLY KERJAKU',
-        painTitle: 'Apakah Kondisi Ini yang Bikin Kamu Makin Berat Melangkah?',
+        painTitle: 'Ini kan yang kamu rasain?',
         painSub: 'Semakin lama menunggu panggilan, semakin sulit menebak bagian mana yang harus dibenahi duluan.',
         pains: [
             'Sudah berbulan-bulan atau lewat setahun belum kerja, tiap buka portal loker rasanya makin ciut duluan.',
@@ -1859,10 +1885,10 @@ var SEGMENTS = {
         testiHead: 'Bukti nyata dari pengguna yang sebelumnya stuck melamar kerja',
         warningText: 'Semakin lama kamu menebak-nebak sendiri, semakin lebar celah di CV-mu sementara loker yang cocok keburu diisi kandidat lain.',
         subCardTitle: 'Career Coach Pribadimu (AI) <strong>membedah ulang CV dan strategimu dari nol tanpa menghakimi</strong>',
-        subCardText: 'Dirancang oleh <strong>Nugroho Amdal (Global HR Experience &amp; Career Coach)</strong> yang sudah membantu 1.000+ kandidat, termasuk mereka yang punya jeda kerja panjang, kembali dipanggil perusahaan target. AI ini memeriksa <strong>CV, LinkedIn, pengalaman lama, aktivitas selama jeda, hingga target lowongan yang realistis buatmu</strong>. Hasilnya langsung berupa CV ATS yang merapikan jeda karir, skor kecocokan plus deteksi loker bodong, dan simulasi interview untuk pertanyaan tersulit.',
+        subCardText: 'Dirancang oleh <strong>Nugroho Amdal (Global HR Experience &amp; Career Coach)</strong> yang sudah membantu 1.200+ kandidat, termasuk mereka yang punya jeda kerja panjang, kembali dipanggil perusahaan target. AI ini memeriksa <strong>CV, LinkedIn, pengalaman lama, aktivitas selama jeda, hingga target lowongan yang realistis buatmu</strong>. Hasilnya langsung berupa CV ATS yang merapikan jeda karir, skor kecocokan plus deteksi loker bodong, dan simulasi interview untuk pertanyaan tersulit.',
         engTitle: 'Manfaat yang Langsung Kamu Dapatkan',
         galleryTitle: 'Kontribusi Founder di Lapangan',
-        gallerySub: 'Tool ini lahir dari keterlibatan langsung founder di berbagai perusahaan tempat bekerja, instansi, kementerian, BUMN, kampus, startup, dan komunitas profesional — termasuk tahu persis alasan HR menolak CV.',
+        gallerySub: 'Tool ini lahir dari keterlibatan langsung founder di berbagai perusahaan tempat bekerja, instansi, kementerian, BUMN, kampus, startup, dan komunitas profesional, termasuk tahu persis alasan HR menolak CV.',
         engines: [
             { ic:'target', tag:'Top 3 Karir + Anti-Salah Pilih', t:'Temukan Arah & Ekspektasi Karir', d:'Petakan posisi paling realistis beserta daftar role yang sebaiknya dihindari.', w:false },
             { ic:'file', tag:'Hemat 90% Waktu', t:'CV ATS Khusus per Lowongan', d:'Sulap aktivitas & pengalaman lama jadi CV standar HR setara jasa Rp 50rb/file.', w:true },
@@ -1880,6 +1906,10 @@ var SEGMENTS = {
             {
                 q: 'Saya sudah menganggur lebih dari 1 tahun dan sempat tidak ada kerjaan formal, apa tool ini masih bisa bantu?',
                 a: 'Bisa. Kunci keluar dari jeda kerja panjang ada di dua hal: menyusun ulang pengalaman lama beserta aktivitas produktif selama jeda agar CV tidak terlihat kosong di mata HR, dan memilih lowongan dengan Job Fit yang realistis. Tool ini membantu membedah CV-mu dan melatih cara menjelaskan career gap secara jujur dan meyakinkan saat interview.'
+            },
+            {
+                q: 'Bagaimana kalau saya sering di-ghosting setelah kirim puluhan lamaran?',
+                a: 'Tool ini mengecek skor Job Fit sebelum kamu apply (target 85–90%) dan mendeteksi loker bodong/scam agar kamu berhenti melamar ke lowongan yang tidak relevan atau fiktif.'
             }
         ],
         secondCtaTitle: 'Putus Siklus Di-Ghosting Mulai Hari Ini',
@@ -1888,6 +1918,7 @@ var SEGMENTS = {
     },
     fresh_graduate: {
         label: 'Fresh Graduate',
+        proofCount: 'Termasuk 350+ fresh graduate tanpa pengalaman penuh yang berhasil dapat kerja.',
         heroTitle: 'Belum ada pengalaman bikin CV selalu kalah seleksi dari awal? Perbaiki Cara Kamu Apply',
         heroSub: 'Semua kegiatanmu selama di kampus dan sekolah punya nilai jual kalau ditulis dengan bahasa yang dicari HR. Susun CV ATS, saring loker entry-level, dan latih interview lalu dapatkan karirmu segera.',
         heroCta: 'MULAI PERBAIKI PERSIAPAN APPLY KERJAKU',
@@ -1903,12 +1934,12 @@ var SEGMENTS = {
             'Mau ikut mentoring karir atau review CV 1-on-1, tapi biaya Rp 500rb+ per sesi masih berat untuk kantong fresh graduate.'
         ],
         painClosing: 'Kamu butuh <strong>cara menerjemahkan kegiatan selama di kampus dan sekolah</strong> menjadi CV berstandar HR serta latihan interview sebelum berhadapan langsung dengan rekruter.',
-        testiHead: 'Testimoni video fresh graduate yang sudah frustrasi lama nganggur karena merasa nggak punya privilege dan networking, tapi bisa dapat kerja dengan tool ini — apalagi kamu yang punya pengalaman',
+        testiHead: 'Testimoni video fresh graduate yang sudah frustrasi lama nganggur karena merasa nggak punya privilege dan networking, tapi bisa dapat kerja dengan tool ini, apalagi kamu yang punya pengalaman',
         warningText: 'Setiap gelombang wisuda, ribuan lulusan baru melamar ke lowongan yang sama. Tanpa CV ATS dan persiapan interview yang tepat, lamaranmu tenggelam di tumpukan pertama.',
         subCardTitle: 'Career Coach Pribadimu (AI) <strong>mengubah kegiatan kampus, sekolah, dan magangmu jadi profil siap kerja</strong>',
-        subCardText: 'Dirancang oleh <strong>Nugroho Amdal (Global HR Experience &amp; Career Coach)</strong> yang sudah membantu 1.000+ kandidat dari level mahasiswa dan fresh graduate menembus perusahaan nasional hingga global. AI ini membedah <strong>minat bakat, ekspektasi karir, CV, aktivitas organisasi, magang, proyek sekolah/kampus, hingga target posisi entry-level atau MT</strong> menjadi CV ATS siap kirim, skor kecocokan lowongan, dan simulasi interview HR sampai user.',
+        subCardText: 'Dirancang oleh <strong>Nugroho Amdal (Global HR Experience &amp; Career Coach)</strong> yang sudah membantu 1.200+ kandidat dari level mahasiswa dan fresh graduate menembus perusahaan nasional hingga global. AI ini membedah <strong>minat bakat, ekspektasi karir, CV, aktivitas organisasi, magang, proyek sekolah/kampus, hingga target posisi entry-level atau MT</strong> menjadi CV ATS siap kirim, skor kecocokan lowongan, dan simulasi interview HR sampai user.',
         engTitle: 'Manfaat yang Langsung Kamu Dapatkan',
-        galleryTitle: 'Kontribusi Founder di Kampus, BUMN &amp; Industri',
+        galleryTitle: 'Kontribusi Founder di Kampus, BUMN & Industri',
         gallerySub: 'Tool ini dibuat dari pengalaman langsung founder di berbagai perusahaan tempat bekerja, kampus, Kemendikbud, BUMN, startup, dan komunitas mahasiswa untuk menjembatani lulusan baru ke dunia kerja.',
         engines: [
             { ic:'target', tag:'Top 3 Karir + Anti-Burnout', t:'Analisa Minat, Bakat & Ekspektasi', d:'Temukan 3 jalur karir paling cocok + daftar role yang harus dihindari.', w:false },
@@ -1925,8 +1956,12 @@ var SEGMENTS = {
         ],
         extraFaq: [
             {
-                q: 'Kalau pengalaman saya baru sebatas magang kampus, organisasi, dan proyek kuliah, apakah tetap bisa diproses?',
-                a: 'Bisa. Masukkan draft CV atau daftar aktivitas magang, organisasi, kepanitiaan, volunteer, dan proyek kuliahmu. ATS CV Maker akan menggali dampak dari aktivitas tersebut dan menyusunnya ulang memakai kata kunci yang dicari HR entry-level.'
+                q: 'Cocok tidak untuk fresh graduate yang belum punya pengalaman kerja?',
+                a: 'Cocok sekali karena tool ini memang dibuat dan sudah banyak dites ke teman-teman fresh graduate. Tool ini akan secara proaktif memberikan pertanyaan detail ke kamu untuk digali dan disusun ulang sesuai standar job yang kamu apply agar kamu lebih cepat dapat kerja.'
+            },
+            {
+                q: 'Kalau pengalaman saya baru sebatas magang kampus, organisasi, dan proyek sekolah, apakah tetap bisa diproses?',
+                a: 'Bisa. Masukkan draft CV atau daftar aktivitas magang, organisasi, kepanitiaan, volunteer, dan proyek sekolah/kuliahmu. Tool akan menggali dampak dari aktivitas tersebut dan menyusunnya ulang memakai kata kunci yang dicari HR entry-level.'
             }
         ],
         secondCtaTitle: 'Siapkan CV Pertamamu dengan Standar HR Hari Ini',
@@ -1935,28 +1970,29 @@ var SEGMENTS = {
     },
     career_switch: {
         label: 'Ingin Career Switch',
+        proofCount: 'Termasuk 200+ kandidat yang sukses pindah jalur dan tembus industri baru.',
         heroTitle: 'Mau Pindah Jalur Karir Tapi Selalu Ditolak Karena Background Dianggap Tidak Relevan?',
         heroSub: 'Pengalaman lamamu tetap bisa dijual ke industri baru kalau transferable skills-nya dipetakan dengan bahasa role target. Susun ulang CV, rencana portofolio, dan narasi interview pindah karirmu di sini.',
         heroCta: 'PETAKAN PERPINDAHAN KARIRKU',
-        painTitle: 'Apakah Hambatan Ini yang Bikin Rencana Pindah Karirmu Terus Tertunda?',
+        painTitle: 'Ini kan yang menghambatmu switch career?',
         painSub: 'Pindah bidang sering mentok di tahap screening karena CV masih bercerita dengan istilah pekerjaan lama.',
         pains: [
             'Merasa salah jurusan atau jenuh di pekerjaan sekarang, tapi bingung mulai pindah ke bidang baru dari mana.',
+            'Khawatir kena lay-off karena dampak AI ke job yang sekarang.',
             'Sudah coba melamar ke posisi baru, tapi langsung ditolak di awal karena pengalaman kerja dianggap tidak linier.',
             'Bingung menerjemahkan pengalaman kerja lama menjadi transferable skills yang relevan dengan industri tujuan.',
             'Sudah ikut bootcamp atau kursus online, tapi CV dan portofolio tetap belum dilirik rekruter.',
             'Bingung menjawab pertanyaan tajam HR: "Kenapa mau pindah bidang? Apa jaminannya kamu bisa kerja di posisi ini?"',
-            'Khawatir gaji turun drastis atau harus mengulang dari posisi paling bawah seperti baru lulus.',
             'Ingin berdiskusi dengan mentor yang pernah sukses pindah karir, tapi sesi konsul 1-on-1 berbiaya Rp 500rb+ per jam.'
         ],
         painClosing: 'Kamu butuh <strong>jembatan yang jelas antara pengalaman lamamu dan kebutuhan role baru</strong> supaya HR melihatmu sebagai kandidat siap pakai.',
         testiHead: 'Bukti nyata dari pengguna yang menata ulang arah karirnya lewat AI ini',
-        warningText: 'Menunggu setahun lagi di jalur karir yang sudah tidak cocok hanya membuat biaya pindah karirmu makin mahal di tahun depan.',
+        warningText: 'Menunggu setahun lagi di jalur karir yang sudah tidak cocok hanya membuat biaya pindah karirmu makin mahal dan saingan sudah makin banyak di tahun depan.',
         subCardTitle: 'Dirancang oleh praktisi HR yang sudah <strong>4x sukses Career Shifting</strong> di industri nyata',
         subCardText: 'Dibangun oleh <strong>Nugroho Amdal (Global HR Experience, 4x Career Shifting)</strong> yang paham betul bagaimana HR menilai kandidat lintas bidang. AI ini membedah <strong>CV lamamu, skill yang bisa ditransfer, celah kompetensi terhadap role target, kebutuhan portofolio, hingga latihan jawaban interview pindah karir</strong> supaya profilmu langsung terbaca relevan oleh hiring manager.',
         engTitle: 'Manfaat yang Langsung Kamu Dapatkan',
-        galleryTitle: 'Pengalaman Nyata 4x Career Shifting &amp; Lintas Industri',
-        gallerySub: 'Tool ini dibangun dari pengalaman langsung founder di berbagai perusahaan tempat bekerja, instansi, BUMN, startup, dan komunitas lintas bidang — bukan teori pindah karir semata.',
+        galleryTitle: 'Pengalaman Nyata 4x Career Shifting & Lintas Industri',
+        gallerySub: 'Tool ini dibangun dari pengalaman langsung founder di berbagai perusahaan tempat bekerja, instansi, BUMN, startup, dan komunitas lintas bidang, bukan teori pindah karir semata.',
         engines: [
             { ic:'target', tag:'Peta Switch Akurat', t:'Analisa Minat & Jalur Baru', d:'Pastikan bidang barumu cocok dengan kekuatan alami & target gajimu.', w:false },
             { ic:'file', tag:'Hemat 90% Waktu', t:'Translasi CV Lintas Bidang', d:'Ubah pengalaman lama jadi bahasa industri baru per loker secara otomatis.', w:true },
@@ -1974,6 +2010,10 @@ var SEGMENTS = {
             {
                 q: 'Apakah tool ini bisa membantu kalau saya mau pindah ke bidang yang benar-benar beda dari jurusan kuliah dan kerja sekarang?',
                 a: 'Bisa. Kamu cukup masukkan CV sekarang dan lowongan di bidang baru yang kamu incar. AI akan memetakan transferable skills yang sudah kamu punya, menunjukkan gap spesifik yang perlu ditutup lewat proyek atau portofolio, dan menyusun ulang CV memakai bahasa industri barumu.'
+            },
+            {
+                q: 'Kalau saya khawatir pekerjaan sekarang terancam AI atau ingin pindah sebelum kena efisiensi, harus mulai dari mana?',
+                a: 'Mulai dari bagian Analisa Minat, Bakat & Ekspektasi Karir. Tool akan merekomendasikan 3 jalur posisi yang paling aman dan cocok dengan transferable skills-mu lengkap dengan strategi transisinya.'
             }
         ],
         secondCtaTitle: 'Susun Ulang Posisi Karirmu Sebelum Terlambat Pindah',
@@ -1982,19 +2022,20 @@ var SEGMENTS = {
     },
     layoff: {
         label: 'Terkena Layoff',
-        heroTitle: 'Baru Terdampak Layoff? Rapikan CV dan Strategi Interview-mu Biar Cepat Kembali Kerja',
-        heroSub: 'Pengalaman kerjamu tetap bernilai tinggi di pasar. Perbarui CV ke standar ATS terbaru, saring lowongan yang paling cepat berpeluang lolos, dan siapkan jawaban soal layoff dengan profesional.',
+        proofCount: 'Termasuk 200+ korban layoff beberapa tahun belakangan ini yang berhasil kerja lagi.',
+        heroTitle: 'Korban Layoff? Susun ulang semua dokumenmu dan strategi interview biar cepat bekerja lagi tanpa khawatir',
+        heroSub: 'Kita susun ulang supaya pengalaman layoff-mu malah jadi nilai tinggi di job market. Perbarui CV ke standar industri terbaru, saring lowongan yang paling cepat berpeluang lolos, dan siapkan jawaban soal layoff dengan profesional agar kamu langsung jadi kandidat unggulan.',
         heroCta: 'PERCEPAT PERSIAPAN KERJAKU',
-        painTitle: 'Apakah Situasi Ini yang Sedang Kamu Rasakan Pasca Layoff?',
-        painSub: 'Ketika sudah bertahun-tahun tidak melamar kerja, masuk kembali ke pasar rekrutmen yang ketat terasa jauh berbeda.',
+        painTitle: 'Ini yang kamu rasain habis layoff kan?',
+        painSub: 'Setelah lama nggak apply kerja, kembali apply kerja rasanya udah ketinggalan dengan update job market sekarang.',
         pains: [
-            'Sudah lama tidak memperbarui CV, bingung merangkum pengalaman kerja bertahun-tahun supaya ringkas dan kuat.',
-            'Sudah apply ke banyak perusahaan selevel kantor lama, tapi responsnya jauh lebih lambat dari perkiraan.',
+            'Sudah lama tidak memperbarui CV, bingung update sesuai job market sekarang gimana.',
+            'Sudah apply ke banyak perusahaan tapi belum ada respons yang bagus dari perusahaan.',
             'Canggung saat harus menjelaskan alasan layoff di interview tanpa terdengar menyalahkan perusahaan lama atau terlihat putus asa.',
             'Dana cadangan terus berjalan, jadi tidak punya kemewahan waktu untuk tebak-tebakan cara melamar yang benar.',
             'Bingung apakah pengalaman dari kantor lama masih sesuai dengan standar kualifikasi rekrutmen tahun ini.',
             'Cemas menghadapi negosiasi gaji atau takut terjebak loker tidak jelas karena ingin segera bekerja lagi.',
-            'Ingin mempercepat proses lewat Career Coach profesional, tapi harus bijak menjaga arus kas saat sedang transisi.'
+            'Ingin mempercepat proses lewat Career Coach profesional, tapi harus hemat untuk sekarang.'
         ],
         painClosing: 'Kamu sudah punya pengalaman kerja nyata. Sekarang kamu butuh <strong>eksekusi cepat untuk mengemas ulang rekam jejakmu</strong> sesuai standar rekrutmen terbaru.',
         testiHead: 'Bukti nyata dari profesional yang terbantu merapikan strategi melamarnya',
@@ -2002,12 +2043,12 @@ var SEGMENTS = {
         subCardTitle: 'Career Coach Pribadimu (AI) <strong>mengemas ulang pengalaman kerjamu ke standar HR terbaru dalam satu sesi</strong>',
         subCardText: 'Dirancang oleh <strong>Nugroho Amdal (Global HR Experience &amp; Career Coach)</strong> yang biasa me-review ribuan CV profesional dan paham cara HR menilai kandidat terdampak efisiensi. AI ini membantu membedah <strong>CV lamamu, angka pencapaian di kantor sebelumnya, kecocokan dengan lowongan target, hingga simulasi interview khusus pertanyaan pasca layoff</strong> agar kamu bisa segera kembali masuk proses offering.',
         engTitle: 'Manfaat yang Langsung Kamu Dapatkan',
-        galleryTitle: 'Dibangun dari Pengalaman Langsung HR &amp; Rekrutmen Perusahaan',
+        galleryTitle: 'Dibangun dari Pengalaman Langsung HR & Rekrutmen Perusahaan',
         gallerySub: 'Materi di dalam tool ini datang dari keterlibatan langsung founder sebagai praktisi HR di korporasi, startup, instansi, BUMN, dan komunitas profesional dalam menyaring kandidat.',
         engines: [
             { ic:'target', tag:'Pivot atau Lanjut', t:'Evaluasi Arah & Ekspektasi Gaji', d:'Validasi posisi tercepat yang paling stabil & sesuai standar kompensasimu.', w:false },
             { ic:'file', tag:'Hemat 90% Waktu', t:'Upgrade CV ke ATS Modern', d:'Kemas dampak & metrik kerja lama per loker tanpa tebak-tebakan.', w:true },
-            { ic:'briefcase', tag:'Job Fit 85–90%', t:'Prioritaskan Loker Tercepat', d:'Fokuskan energi ke lowongan berpeluang tinggi & bebas loker scam.', w:false },
+            { ic:'briefcase', tag:'Job Fit 85-90%', t:'Prioritaskan Loker Tercepat', d:'Fokuskan energi ke lowongan berpeluang tinggi & bebas loker scam.', w:false },
             { ic:'mic', tag:'Mode Suara 24 Jam', t:'Siap Jawab Isu Layoff', d:'Latih penjelasan profesional tentang efisiensi tanpa terdengar defensif.', w:true },
             { ic:'chart', tag:'Kontrol Mingguan', t:'Percepat Funnel Offering', d:'Pantau progres mingguan supaya cepat tahu tahap mana yang perlu dipoles.', w:false }
         ],
@@ -2021,6 +2062,10 @@ var SEGMENTS = {
             {
                 q: 'Bagaimana cara menjelaskan kondisi terkena layoff saat interview agar tidak mengurangi nilai saya di mata HR?',
                 a: 'Di dalam Mock Interview Simulator, kamu bisa langsung melatih skenario pertanyaan alasan keluar atau terdampak efisiensi perusahaan. AI akan membantumu menyusun jawaban yang singkat, objektif, fokus pada pencapaian kerjamu, dan siap berkontribusi di perusahaan baru.'
+            },
+            {
+                q: 'Saya sudah lama tidak update CV sejak kerja di kantor lama, apakah bisa langsung disesuaikan dengan standar tahun ini?',
+                a: 'Bisa. Kamu cukup masukkan CV lama atau daftar pengalaman terakhirmu, lalu tool ini otomatis menerjemahkannya ke format ATS modern sesuai lowongan yang paling cepat berpeluang lolos.'
             }
         ],
         secondCtaTitle: 'Jangan Biarkan Pencarian Kerjamu Berlarut-Larut',
@@ -2029,16 +2074,17 @@ var SEGMENTS = {
     },
     karir_panjang: {
         label: 'Persiapan Karir Jangka Panjang',
+        proofCount: 'Termasuk 200+ profesional yang berhasil naik gaji, pindah ke korporasi, atau kerja remote global.',
         heroTitle: 'Sudah Kerja Tapi Karir dan Gaji Terasa Mentok? Siapkan Profilmu untuk Level Berikutnya',
         heroSub: 'Untuk tembus perusahaan lebih besar, naik gaji signifikan, atau kerja remote global, CV dan LinkedIn-mu harus berbicara dengan standar evaluasi internasional. Siapkan dari sekarang di sela kesibukan kerjamu.',
         heroCta: 'SIAPKAN PROFIL KARIR LEVEL BERIKUTNYA',
-        painTitle: 'Apakah Ini yang Membuat Progres Karirmu Terasa Jalan di Tempat?',
-        painSub: 'Bekerja keras di kantor sekarang belum tentu otomatis membuat profilmu dilirik perusahaan yang lebih baik.',
+        painTitle: 'Ini yang buat progress karirmu kayak jalan di tempat kan?',
+        painSub: 'Kerja keras di kantor sekarang belum tentu kita bakal naik karirnya.',
         pains: [
-            'Merasa gaji dan tanggung jawab di kantor sekarang mulai mentok, tapi bingung menyusun langkah pindah ke level lebih tinggi.',
-            'Ingin menembus perusahaan multinasional atau kerja remote global, tapi belum paham standar CV dan LinkedIn yang mereka pakai.',
+            'Merasa gaji dan tanggung jawab di kantor sekarang mulai mentok, tapi bingung menyusun langkah upgrade karir.',
+            'Ingin tembus perusahaan global, multinasional, kerja remote global atau bahkan berkarir di perusahaan lain, tapi belum paham standar CV dan LinkedIn yang mereka pakai.',
             'Profil LinkedIn jarang di-reach out recruiter meski pengalaman kerjamu sebenarnya sudah cukup kuat.',
-            'Sibuk dengan pekerjaan harian sehingga tidak sempat meriset ulang format CV ATS dan tren pertanyaan interview terbaru.',
+            'Sudah sibuk sama kerjaan, nggak sempat susun dokumen bahkan strategi biar cepat upgrade karir.',
             'Ingin pindah ke tempat yang jauh lebih baik, jadi sangat selektif dan tidak mau asal melamar ke perusahaan yang salah.',
             'Saat dipanggil interview untuk posisi lebih senior, kesulitan menjelaskan dampak strategis pekerjaan secara terstruktur.',
             'Ingin punya partner evaluasi karir yang objektif kapan saja tanpa harus selalu menjadwalkan sesi konsul Rp 500rb+.'
@@ -2049,10 +2095,10 @@ var SEGMENTS = {
         subCardTitle: 'Career Coach Pribadimu (AI) <strong>menyelaraskan CV, LinkedIn, dan strategi interview-mu dengan standar HR Global</strong>',
         subCardText: 'Dirancang oleh <strong>Nugroho Amdal (Global HR Experience &amp; Remote Global Practitioner)</strong> yang memahami langsung standar rekrutmen korporasi besar dan perusahaan luar negeri. AI ini membantu mengaudit <strong>CV, LinkedIn, portofolio strategis, kecocokan posisi incaran, hingga simulasi interview level menengah-senior</strong> kapan pun kamu punya waktu luang.',
         engTitle: 'Manfaat yang Langsung Kamu Dapatkan',
-        galleryTitle: 'Standar Korporasi, Multinasional &amp; Jaringan Global',
+        galleryTitle: 'Standar Korporasi, Multinasional & Jaringan Global',
         gallerySub: 'Dibangun dari keterlibatan langsung founder di perusahaan multinasional, kerja remote lintas negara, AIESEC global, instansi, BUMN, dan komunitas profesional internasional.',
         engines: [
-            { ic:'target', tag:'Global & Visa', t:'Peta Karir & Peluang Luar Negeri', d:'Ukur kesiapan naik gaji, remote lintas negara, hingga saran visa sponsorship.', w:false },
+            { ic:'target', tag:'Global & Visa', t:'Peta Karir Remote Job, Pindah Perusahaan atau Peluang Luar Negeri', d:'Ukur kesiapan naik gaji, remote lintas negara, hingga saran visa sponsorship.', w:false },
             { ic:'file', tag:'Hemat 90% Waktu', t:'CV & LinkedIn Standar Global', d:'Ubah job desc harian jadi bukti dampak bisnis per posisi strategis.', w:true },
             { ic:'briefcase', tag:'Level Senior', t:'Portofolio & Studi Kasus', d:'Susun bukti karya strategis yang membedakanmu dari pelamar biasa.', w:false },
             { ic:'mic', tag:'ID & English', t:'Simulasi User & Hiring Manager', d:'Latih jawaban leadership & behavioral sebelum sesi interview penting.', w:true },
@@ -2068,6 +2114,10 @@ var SEGMENTS = {
             {
                 q: 'Kalau saya belum mau resign dalam waktu dekat dan masih persiapan 3 sampai 6 bulan ke depan, apakah cocok beli sekarang?',
                 a: 'Cocok sekali. Karena aksesnya seumur hidup dan sekali bayar, kamu bisa mulai merapikan CV, menguji Job Fit ke posisi incaran, dan melengkapi skill gap dari sekarang dengan tenang, lalu memakainya kembali kapan pun peluang baru muncul.'
+            },
+            {
+                q: 'Apakah bisa bantu persiapan untuk kerja remote luar negeri atau cari peluang visa sponsorship?',
+                a: 'Bisa. Tool ini memetakan negara dan industri yang membutuhkan skill-mu, menyesuaikan standar CV & LinkedIn internasional berbahasa Inggris, hingga membantu latihan interview bahasa Inggris.'
             }
         ],
         secondCtaTitle: 'Bangun Profil Karir Berstandar Global Mulai Hari Ini',
@@ -2162,9 +2212,9 @@ var CMP_ROWS = {
     scam:       { label: 'Pendeteksi loker bodong (Anti-Scam)', ai: true, jasa: false, web: false },
     portfolio:  { label: 'Audit Portfolio &amp; LinkedIn', ai: true, jasa: false, web: false },
     skill:      { label: 'Tool Analisa Skill &amp; Minat', ai: true, jasa: false, web: false },
-    bestjob:    { label: 'Analisa Job Terbaik Khusus Kita', ai: true, jasa: false, web: false },
+    bestjob:    { label: 'Analisa Job Terbaik Khusus kita supaya cepat dapat kerja lagi', ai: true, jasa: false, web: false },
     workmode:   { label: 'Opsi Fulltime, Freelance &amp; Side Hustle', ai: true, jasa: false, web: false },
-    abroad:     { label: 'Bantu cari pekerjaan luar negeri dan visa', ai: true, jasa: false, web: false },
+    abroad:     { label: 'Bantu rekomendasikan pekerjaan luar negeri dan visa atau remote', ai: true, jasa: false, web: false },
     network:    { label: 'Group Professional Networking', ai: true, jasa: false, web: false },
     interview:  { label: 'Simulasi &amp; latihan interview HR/User', ai: true, jasa: false, web: false },
     tracker:    { label: 'Evaluasi pola lamaran ditolak', ai: true, jasa: false, web: false },
@@ -2174,7 +2224,7 @@ var CMP_ORDER_BY_SEG = {
     jobless_lama:   ['tracker','scam','jobfit','bestjob','interview','ats','skill','market','workmode','network','abroad','portfolio','fast','lifetime'],
     fresh_graduate: ['skill','bestjob','interview','ats','portfolio','jobfit','scam','market','network','fast','workmode','abroad','tracker','lifetime'],
     career_switch:  ['skill','bestjob','jobfit','portfolio','market','interview','ats','workmode','abroad','network','tracker','scam','fast','lifetime'],
-    layoff:         ['fast','jobfit','market','interview','ats','portfolio','workmode','abroad','scam','network','tracker','bestjob','skill','lifetime'],
+    layoff:         ['bestjob','fast','jobfit','market','interview','ats','portfolio','workmode','abroad','scam','network','tracker','skill','lifetime'],
     karir_panjang:  ['abroad','workmode','portfolio','market','jobfit','interview','lifetime','bestjob','skill','network','ats','fast','tracker','scam']
 };
 var CMP_YES_SVG = '<span class="cmp-yes" aria-label="Ada"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>';
@@ -2263,7 +2313,7 @@ var TESTI_CHATS = {
     }
 };
 var TESTI_ORDER_BY_SEG = {
-    jobless_lama:   ['t23','t12','t01','t13','t22','t05','t16','t25','t21','t20','t02','t10','t06','t09','t18','t15'],
+    jobless_lama:   ['t01','t13','t18','t23','t12','t22','t05','t16','t25','t21','t20','t02','t10','t06','t09','t15'],
     fresh_graduate: ['t21','t22','t13','t18','t20','t15','t16','t23','t25','t02','t12','t05','t10','t01','t06','t09'],
     career_switch:  ['t02','t10','t25','t23','t01','t05','t16','t06','t09','t20','t12','t22','t21','t13','t18','t15'],
     layoff:         ['t12','t05','t16','t25','t02','t23','t06','t09','t01','t20','t10','t22','t21','t13','t18','t15'],
@@ -2351,6 +2401,8 @@ function renderSegmentContent(segKey){
     var galSubEl = document.getElementById('gallerySub');
     if(galTitleEl && data.galleryTitle) galTitleEl.textContent = data.galleryTitle;
     if(galSubEl && data.gallerySub) galSubEl.textContent = data.gallerySub;
+    var proofSegEl = document.getElementById('proofSegCount');
+    if(proofSegEl && data.proofCount) proofSegEl.textContent = data.proofCount;
     document.getElementById('secondCtaTitle').textContent = data.secondCtaTitle;
     document.getElementById('secondCtaDesc').textContent = data.secondCtaDesc;
     document.getElementById('secondCtaLink').textContent = data.secondCtaBtn;
@@ -2492,8 +2544,15 @@ function scrollToHarga(){
     },{passive:true});
 })();
 
-// FLOATING AMEL + STICKY CTA (MUNCUL SAAT SCROLL SAMPAI HARGA)
-var amelFloat=document.getElementById('amelFloat'),stickyMob=document.getElementById('stickyMob'),hargaTarget=document.getElementById('hargaTarget'),pricingCtaBtn=document.getElementById('pricingCtaBtn'),shown=false;
+// FLOATING AMEL + BUBBLE + STICKY CTA (MUNCUL SAAT SCROLL SAMPAI HARGA)
+var amelFloat=document.getElementById('amelFloat'),amelBubble=document.getElementById('amelBubble'),stickyMob=document.getElementById('stickyMob'),hargaTarget=document.getElementById('hargaTarget'),pricingCtaBtn=document.getElementById('pricingCtaBtn'),shown=false,bubbleTimer=null;
+function hideAmelBubble(){
+    if(bubbleTimer){ clearTimeout(bubbleTimer); bubbleTimer=null; }
+    if(amelBubble){
+        amelBubble.classList.remove('show');
+        setTimeout(function(){ if(!amelBubble.classList.contains('show')) amelBubble.style.display='none'; }, 300);
+    }
+}
 function checkPricing(){
     var triggerEl=hargaTarget||pricingCtaBtn;
     if(!currentSegment||shown||!triggerEl)return;
@@ -2504,6 +2563,12 @@ function checkPricing(){
             amelFloat.style.display='inline-flex';
             void amelFloat.offsetWidth;
             amelFloat.classList.add('show');
+        }
+        if(amelBubble){
+            amelBubble.style.display='block';
+            void amelBubble.offsetWidth;
+            amelBubble.classList.add('show');
+            bubbleTimer=setTimeout(hideAmelBubble, 7500);
         }
         if(stickyMob) stickyMob.classList.add('show');
     }
