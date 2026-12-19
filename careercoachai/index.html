@@ -2976,7 +2976,16 @@ function sendAmelMsg(presetText){
     .then(function(res){
         var tNode = document.getElementById(typingId);
         if(tNode) tNode.remove();
-        var reply = (res.data && (res.data.reply || res.data.error)) || 'Maaf Kak, koneksi lagi padat. Bisa langsung tanya CS Kak Rahel di WhatsApp ya.';
+        var waText = encodeURIComponent('Halo Kak Rahel, saya lagi lihat CareerCoach AI (kondisi: ' + segLabel + ') dan mau tanya: ' + text);
+        var waLink = 'https://wa.me/6281225079802?text=' + waText.replace(/\(/g, '%28').replace(/\)/g, '%29');
+        if(!res.ok || !(res.data && res.data.reply)){
+            var errMsg = (res.data && res.data.error) || 'Maaf Kak, koneksi asisten lagi padat.';
+            var fallbackReply = errMsg + '\n\nKlik di sini untuk langsung teruskan pertanyaanmu ke CS: [Chat CS Kak Rahel via WhatsApp](' + waLink + ')';
+            appendAmelMsg('bot', fallbackReply, true);
+            sendWebhook('amel_chat_fallback', segKey, segLabel, { question: text, answer: fallbackReply });
+            return;
+        }
+        var reply = res.data.reply;
         var hasCta = reply.indexOf('[CHECKOUT_CTA]') !== -1;
         var cleanReply = reply.replace(/\[CHECKOUT_CTA\]/g, '').trim();
         amelHistory.push({ role: 'user', text: text });
@@ -2987,7 +2996,9 @@ function sendAmelMsg(presetText){
     .catch(function(){
         var tNode = document.getElementById(typingId);
         if(tNode) tNode.remove();
-        var fallback = 'Koneksi ke Amel lagi terganggu nih Kak. Boleh langsung klik tombol di bawah kalau mau lanjut checkout, atau hubungi CS Kak Rahel via WhatsApp.';
+        var waText = encodeURIComponent('Halo Kak Rahel, saya lagi lihat CareerCoach AI (kondisi: ' + segLabel + ') dan mau tanya: ' + text);
+        var waLink = 'https://wa.me/6281225079802?text=' + waText.replace(/\(/g, '%28').replace(/\)/g, '%29');
+        var fallback = 'Koneksi ke Amel lagi terganggu nih Kak. Kamu bisa langsung teruskan pertanyaanmu ke CS: [Chat CS Kak Rahel via WhatsApp](' + waLink + ')';
         appendAmelMsg('bot', fallback, true);
         sendWebhook('amel_chat_error', segKey, segLabel, { question: text, answer: fallback });
     })
