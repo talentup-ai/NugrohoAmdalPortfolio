@@ -648,21 +648,43 @@ footer {
 }
 footer a { color: var(--teal-d); font-weight: 700; }
 
-/* FLOATING WA & STICKY MOBILE CTA */
-.wa-float-btn {
+/* HIDE DEFAULT assistant-widget.js TRIGGER SO AMEL NEVER SHOWS ON OPENING SCREEN */
+#amdal-assistant-root .amdal-widget-trigger,
+#amdal-assistant-root .amdal-callout {
+  display: none !important;
+}
+
+/* FLOATING AMEL (ADOPTED FROM CAREER COACH AI) & STICKY MOBILE CTA */
+.amel-fl {
   display: none; position: fixed; bottom: 24px; right: 18px; z-index: 998;
-  align-items: center; gap: 9px; cursor: pointer; background: none; border: none; padding: 0;
-  font-family: var(--font);
+  align-items: center; gap: 9px; cursor: pointer; font-family: var(--font);
+  background: rgba(255, 255, 255, 0.96); border: 1.5px solid #cbd5e1;
+  border-radius: 9999px; padding: 6px 14px 6px 6px;
+  box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.22);
+  opacity: 0; transform: translateY(12px);
+  transition: opacity 0.28s ease, transform 0.28s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.wa-float-label {
-  background: #fff; padding: 7px 13px; border-radius: 12px; font-size: 12px; font-weight: 700;
-  color: var(--text); box-shadow: var(--shadow-md); border: 1px solid #e2e8f0; white-space: nowrap;
+.amel-fl.show { opacity: 1; transform: translateY(0); }
+.amel-fl:hover { transform: translateY(-2px); border-color: var(--teal); box-shadow: 0 14px 32px -6px rgba(13, 148, 136, 0.32); }
+.amel-fl-av-wrap { position: relative; width: 38px; height: 38px; flex-shrink: 0; }
+.amel-fl-av { width: 38px; height: 38px; border-radius: 9999px; object-fit: cover; border: 2px solid var(--teal); background: #e6f7f5; display: block; }
+.amel-fl-dot { position: absolute; bottom: 0; right: 0; width: 10px; height: 10px; border-radius: 9999px; background: #16a34a; border: 2px solid #fff; }
+.amel-fl-txt { display: flex; flex-direction: column; text-align: left; line-height: 1.15; }
+.amel-fl-title { font-size: 13px; font-weight: 800; color: var(--text); white-space: nowrap; }
+.amel-fl-sub { font-size: 10.5px; font-weight: 600; color: var(--teal-d); white-space: nowrap; }
+.amel-fl-bubble {
+  display: none; position: fixed; bottom: 84px; right: 18px; z-index: 998;
+  background: #0f172a; color: #f8fafc; font-size: 12px; font-weight: 700;
+  padding: 8px 13px; border-radius: 12px; cursor: pointer;
+  box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.35);
+  opacity: 0; transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
-.wa-float-icon {
-  width: 50px; height: 50px; background: #25d366; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45); border: 2px solid #fff; flex-shrink: 0;
+.amel-fl-bubble::after {
+  content: ''; position: absolute; bottom: -5px; right: 26px; width: 10px; height: 10px;
+  background: #0f172a; transform: rotate(45deg);
 }
+.amel-fl-bubble.show { display: block; opacity: 1; transform: translateY(0); }
 .sticky-mobile-cta {
   display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 997;
   background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
@@ -727,8 +749,11 @@ footer a { color: var(--teal-d); font-weight: 700; }
   .bonus-item { flex-direction: column; gap: 4px; }
   .pricing-box { padding: 24px 16px; }
   .pricing-row { font-size: 13px; }
-  .wa-float-btn { bottom: 76px; right: 14px; }
-  .wa-float-label { display: none; }
+  .amel-fl { bottom: 74px; right: 14px; padding: 5px 12px 5px 6px; }
+  .amel-fl-av-wrap, .amel-fl-av { width: 34px; height: 34px; }
+  .amel-fl-title { font-size: 12px; }
+  .amel-fl-sub { font-size: 10px; }
+  .amel-fl-bubble { bottom: 130px; right: 14px; }
   .video-card, .focus-manifesto, .value-card, .mentor-card, .testi-card, .usp-card, .pricing-box {
     backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   }
@@ -1228,13 +1253,18 @@ footer a { color: var(--teal-d); font-weight: 700; }
   </footer>
 </div>
 
-<!-- FLOATING WA BUTTON -->
-<button type="button" class="wa-float-btn" id="waFloatBtn" onclick="handleWAClick()" aria-label="Tanya CS Talent Up">
-  <span class="wa-float-label">Tanya CS</span>
-  <span class="wa-float-icon">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+<!-- FLOATING AMEL (ONLY IN BRANCH VIEW, AFTER SCROLLING TO PRICING) -->
+<button type="button" class="amel-fl" id="amelFloat" onclick="hideAmelBubble(); openAmelChat('floating_amel');" aria-label="Tanya Amel Asisten Karirmu">
+  <span class="amel-fl-av-wrap">
+    <img class="amel-fl-av" src="../assets/avatar-amel.webp" alt="Amel" loading="lazy" width="38" height="38">
+    <span class="amel-fl-dot" aria-hidden="true"></span>
+  </span>
+  <span class="amel-fl-txt">
+    <span class="amel-fl-title">Tanya Amel</span>
+    <span class="amel-fl-sub">Asisten Karirmu</span>
   </span>
 </button>
+<div class="amel-fl-bubble" id="amelBubble" onclick="hideAmelBubble(); openAmelChat('floating_bubble');" role="button" aria-label="Klik di sini ya kalau ada yang ditanyakan">Klik di sini ya kalau ada yang ditanyakan</div>
 
 <!-- STICKY MOBILE CTA -->
 <div class="sticky-mobile-cta" id="stickyMobileCta">
@@ -1500,6 +1530,12 @@ function selectSegment(segKey, isAuto) {
 function showOpening() {
   document.getElementById('branchView').classList.add('hidden');
   document.getElementById('openingScreen').classList.remove('hidden');
+  var amelF = document.getElementById('amelFloat');
+  if (amelF) { amelF.classList.remove('show'); amelF.style.display = 'none'; }
+  hideAmelBubble();
+  var sc = document.getElementById('stickyMobileCta');
+  if (sc) sc.style.display = 'none';
+  if (typeof window.__resetFloatShown === 'function') window.__resetFloatShown();
   window.scrollTo({ top: 0, behavior: 'smooth' });
   try {
     var url = new URL(window.location.href);
@@ -1659,9 +1695,18 @@ buildSlider('gallery', GALLERY_ITEMS, 5000);
   }, { passive: true });
 })();
 
-// Show sticky mobile CTA & floating WA button when approaching pricing
+function hideAmelBubble() {
+  var b = document.getElementById('amelBubble');
+  if (!b) return;
+  b.classList.remove('show');
+  setTimeout(function() { if (!b.classList.contains('show')) b.style.display = 'none'; }, 300);
+}
+
+// Show sticky mobile CTA & floating Amel ONLY inside branchView when scrolling near pricing
 (function() {
   var shown = false;
+  var bubbleTimer;
+  window.__resetFloatShown = function() { shown = false; if (bubbleTimer) clearTimeout(bubbleTimer); };
   window.addEventListener('scroll', function() {
     if (shown) return;
     var view = document.getElementById('branchView');
@@ -1671,8 +1716,19 @@ buildSlider('gallery', GALLERY_ITEMS, 5000);
     var rect = priceEl.getBoundingClientRect();
     if (rect.top < window.innerHeight + 250) {
       shown = true;
-      var wa = document.getElementById('waFloatBtn');
-      if (wa) wa.style.display = 'flex';
+      var amelF = document.getElementById('amelFloat');
+      if (amelF) {
+        amelF.style.display = 'inline-flex';
+        void amelF.offsetWidth;
+        amelF.classList.add('show');
+      }
+      var amelB = document.getElementById('amelBubble');
+      if (amelB) {
+        amelB.style.display = 'block';
+        void amelB.offsetWidth;
+        amelB.classList.add('show');
+        bubbleTimer = setTimeout(hideAmelBubble, 7000);
+      }
       if (window.innerWidth <= 768) {
         var sc = document.getElementById('stickyMobileCta');
         if (sc) sc.style.display = 'block';
