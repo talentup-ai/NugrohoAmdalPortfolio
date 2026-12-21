@@ -180,7 +180,6 @@
             display:flex;align-items:center;justify-content:space-between;gap:10px;
             transition:transform .16s cubic-bezier(.22,1,.36,1), border-color .16s ease, box-shadow .16s ease, background .16s ease;
         }
-        .seg-btn:last-child{grid-column:1 / -1}
         .seg-btn:hover, .seg-btn:focus-visible{
             background:#F0FDFA;border-color:#0D9488;transform:translateY(-1px);
             box-shadow:0 8px 18px -10px rgba(13,148,136,.32);
@@ -1311,6 +1310,16 @@
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </span>
                 </button>
+
+                <button type="button" class="seg-btn" onclick="selectSegment('remote_job')">
+                    <span class="seg-btn-copy">
+                        <span class="seg-btn-title">Ingin Kerja Remote</span>
+                        <span class="seg-btn-desc">Cari kerja WFH lokal, remote luar negeri, atau freelance dengan gaji lebih fleksibel.</span>
+                    </span>
+                    <span class="seg-btn-arrow" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </span>
+                </button>
             </div>
         </section>
 
@@ -2130,6 +2139,62 @@ var SEGMENTS = {
         secondCtaTitle: 'Bangun Profil Karir Berstandar Global Mulai Hari Ini',
         secondCtaDesc: 'Sekali beli untuk dipakai seumur hidup setiap kali kamu siap melangkah ke posisi, perusahaan, atau peluang remote yang lebih baik.',
         secondCtaBtn: 'AKSES KARIR COACH AI - RP 149RB'
+    },
+    remote_job: {
+        label: 'Ingin Kerja Remote',
+        proofCount: 'Termasuk 200+ member yang berhasil tembus kerja remote & perusahaan luar negeri.',
+        heroTitle: 'Pengen Kerja Remote tapi Takut Kena Scam, Kalah Saing, atau Grogi Interview Bahasa Inggris?',
+        heroSub: 'Persaingan kerja remote makin ketat karena pelamarnya dari banyak kota sampai lintas negara. Susun CV & LinkedIn berstandar global, saring loker remote asli, dan latih interview-mu hari ini.',
+        heroCta: 'MULAI SIAPKAN PROFIL KERJA REMOTEKU',
+        painTitle: 'Ini kan yang bikin kamu masih ragu melamar kerja remote?',
+        painSub: 'Banyak orang ingin kerja dari rumah atau dapat klien luar negeri, tapi berhenti di langkah awal karena masalah yang sama.',
+        pains: [
+            'Bingung cari loker remote asli karena portal loker lokal didominasi WFO dan hybrid.',
+            'Takut kena loker remote bodong atau task scam yang menjanjikan gaji besar tapi ujungnya minta biaya admin.',
+            'Minder duluan bersaing dengan pelamar global karena merasa CV dan pengalaman lokal belum cukup kuat.',
+            'Grogi kalau interview bahasa Inggris atau bingung cara komunikasi yang asertif dengan tim luar negeri.',
+            'Belum tahu posisi remote mana yang paling realistis dari skill sekarang (full-time remote, freelance, atau side hustle).',
+            'Ragu apakah skill yang dimiliki butuh portofolio proyek nyata agar dilirik rekruter remote.',
+            'Bingung menyiapkan standar profil dan latihan wawancara sendiri karena biaya konsul Career Coach Rp 500rb+ per sesi cukup berat.'
+        ],
+        painClosing: 'Kamu butuh <strong>arahan yang konkret dan realistis</strong> agar tahu posisi remote mana yang cocok, membedakan loker asli dari penipuan, dan tampil siap saat wawancara.',
+        testiHead: 'Bukti nyata dari pengguna & alumni yang tembus kerja remote dan perusahaan global',
+        warningText: 'Melamar kerja remote secara acak dengan CV biasa hanya menghabiskan waktu dan meningkatkan risiko terjebak loker bodong.',
+        subCardTitle: 'Career Coach Pribadimu (AI) <strong>menyesuaikan profilmu ke standar HR Global & tim remote</strong>',
+        subCardText: 'Dirancang oleh <strong>Nugroho Amdal (Global HR Experience &amp; Career Coach)</strong> yang pernah bekerja remote luar negeri dan sudah membantu 1.200+ kandidat menembus berbagai perusahaan lokal hingga global. AI ini membedah <strong>CV, LinkedIn, portofolio, hingga kecocokan lowongan remote targetmu</strong> agar kamu tahu arah posisi terbaik, terhindar dari loker bodong, dan siap menghadapi interview bahasa Inggris maupun Indonesia.',
+        engTitle: 'Manfaat yang Langsung Kamu Dapatkan',
+        galleryTitle: 'Kontribusi Founder di Lapangan',
+        gallerySub: 'Tool ini lahir dari pengalaman kerja remote luar negeri & keterlibatan langsung founder di berbagai perusahaan, BUMN, kampus, startup, dan komunitas profesional, sehingga tahu persis standar yang dicari tim remote.',
+        engines: [
+            { ic:'target', tag:'Remote, Freelance & Global', t:'Peta Posisi Remote Paling Realistis', d:'Temukan role full-time remote, freelance, atau peluang luar negeri yang cocok dengan skill-mu sekarang.', w:false },
+            { ic:'briefcase', tag:'Anti-Scam & Job Fit', t:'Cek Kecocokan Loker & Deteksi Loker Bodong', d:'Hitung skor kecocokan CV sebelum melamar dan saring tanda loker remote mencurigakan.', w:true },
+            { ic:'file', tag:'Standar HR Global', t:'CV ATS & LinkedIn untuk Pasar Remote', d:'Rapikan pengalaman jadi format ATS berstandar internasional yang menonjolkan hasil nyata.', w:false },
+            { ic:'mic', tag:'Mode Suara 24 Jam', t:'Latihan & Evaluasi Interview Remote / Inggris', d:'Simulasi dan evaluasi jawaban wawancara HR/User (Indonesia atau Inggris) sampai lebih percaya diri.', w:true },
+            { ic:'chart', tag:'Bukti Kerja Nyata', t:'Panduan Portofolio & Evaluasi Lamaran', d:'Cek kebutuhan portofolio untuk posisimu dan lacak alasan lamaran remote belum tembus.', w:false }
+        ],
+        outputs: [
+            { ic:'file', t:'CV ATS Standar Global', s:'Siap kirim ke loker remote' },
+            { ic:'target', t:'Filter Job Fit & Anti-Scam', s:'Fokus ke loker remote asli' },
+            { ic:'mic', t:'Latihan Interview', s:'Simulasi Indonesia & Inggris' },
+            { ic:'chart', t:'Arah Portofolio', s:'Bukti kerja sesuai target role' }
+        ],
+        extraFaq: [
+            {
+                q: 'Bahasa Inggris saya masih pas-pasan, apakah tetap bisa dapat kerja remote?',
+                a: 'Tetap bisa. Kamu bisa mulai dari posisi remote di perusahaan Indonesia, hybrid fleksibel, atau peran yang lebih mengandalkan komunikasi tertulis. Tool ini juga membantu menyiapkan CV bahasa Inggris yang natural dan latihan interview bertahap.'
+            },
+            {
+                q: 'Apakah cocok untuk pemula yang belum pernah kerja remote sebelumnya?',
+                a: 'Cocok. Tool ini membedah pengalaman kerja, proyek, atau kegiatan yang sudah kamu punya lalu menerjemahkannya ke posisi remote paling realistis beserta daftar portofolio dasar yang perlu disiapkan.'
+            },
+            {
+                q: 'Bagaimana supaya tidak ketipu loker remote bodong?',
+                a: 'Kamu bisa menempelkan deskripsi lowongan ke fitur Job Fit & Pendeteksi Loker Bodong sebelum melamar. Sebagai aturan dasar, perusahaan remote yang asli tidak pernah meminta biaya admin, deposit tugas, atau uang pelatihan di awal.'
+            }
+        ],
+        secondCtaTitle: 'Siapkan Profil Kerja Remote Berstandar Global Hari Ini',
+        secondCtaDesc: 'Sekali bayar untuk dipakai ulang setiap kali kamu melamar posisi remote lokal, luar negeri, atau freelance.',
+        secondCtaBtn: 'MULAI PERSIAPAN KERJA REMOTE - RP 149RB'
     }
 };
 
@@ -2232,7 +2297,8 @@ var CMP_ORDER_BY_SEG = {
     fresh_graduate: ['skill','bestjob','interview','ats','portfolio','jobfit','scam','market','network','fast','workmode','abroad','tracker','lifetime'],
     career_switch:  ['skill','bestjob','jobfit','portfolio','market','interview','ats','workmode','abroad','network','tracker','scam','fast','lifetime'],
     layoff:         ['bestjob','fast','jobfit','market','interview','ats','portfolio','workmode','abroad','scam','network','tracker','skill','lifetime'],
-    karir_panjang:  ['abroad','workmode','portfolio','market','jobfit','interview','lifetime','bestjob','skill','network','ats','fast','tracker','scam']
+    karir_panjang:  ['abroad','workmode','portfolio','market','jobfit','interview','lifetime','bestjob','skill','network','ats','fast','tracker','scam'],
+    remote_job:     ['abroad','workmode','scam','jobfit','portfolio','interview','ats','market','bestjob','skill','network','tracker','fast','lifetime']
 };
 var CMP_YES_SVG = '<span class="cmp-yes" aria-label="Ada"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>';
 var CMP_NO_SVG  = '<span class="cmp-no" aria-label="Tidak ada"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>';
@@ -2317,14 +2383,20 @@ var TESTI_CHATS = {
         ctx: 'Meli sebelumnya struggle pakai CV lama, setelah dibedah tool ini cukup apply 3 perusahaan langsung pindah ke kantor lebih baik.',
         img: 'https://nugrohoamdalportfolio.dpdns.org/careercoachai/testi/t25-meli-greenflag.webp',
         alt: 'Testimoni Meli pindah ke kantor baru lebih baik'
+    },
+    t28: {
+        ctx: 'Member baru 2 minggu join pakai format CV Talent Up & info loker dari komunitas, langsung dapat panggilan HR interview di Algonova (Algorithmics).',
+        img: 'https://nugrohoamdalportfolio.dpdns.org/careercoachai/testi/t28-suci-remote.webp',
+        alt: 'Testimoni member baru dapat panggilan interview kerja remote Algonova'
     }
 };
 var TESTI_ORDER_BY_SEG = {
-    jobless_lama:   ['t01','t13','t18','t23','t12','t22','t05','t16','t25','t21','t20','t02','t10','t06','t09','t15'],
-    fresh_graduate: ['t21','t22','t13','t18','t20','t15','t16','t23','t25','t02','t12','t05','t10','t01','t06','t09'],
-    career_switch:  ['t02','t10','t25','t23','t01','t05','t16','t06','t09','t20','t12','t22','t21','t13','t18','t15'],
-    layoff:         ['t12','t05','t16','t25','t02','t23','t06','t09','t01','t20','t10','t22','t21','t13','t18','t15'],
-    karir_panjang:  ['t23','t01','t06','t09','t25','t02','t05','t16','t20','t10','t12','t22','t21','t13','t18','t15']
+    jobless_lama:   ['t01','t13','t18','t23','t12','t22','t05','t16','t25','t21','t20','t02','t10','t06','t09','t15','t28'],
+    fresh_graduate: ['t21','t22','t13','t18','t20','t15','t16','t23','t25','t02','t12','t05','t10','t01','t06','t09','t28'],
+    career_switch:  ['t02','t10','t25','t23','t01','t05','t16','t06','t09','t20','t12','t22','t21','t13','t18','t15','t28'],
+    layoff:         ['t12','t05','t16','t25','t02','t23','t06','t09','t01','t20','t10','t22','t21','t13','t18','t15','t28'],
+    karir_panjang:  ['t23','t01','t06','t09','t25','t02','t05','t16','t20','t10','t12','t22','t21','t13','t18','t15','t28'],
+    remote_job:     ['t28','t02','t23','t01','t06','t09','t25','t05','t16','t20','t10','t12','t22','t21','t13','t18','t15']
 };
 var testiLoaded = false;
 function initTestiObserver(){
@@ -2833,7 +2905,9 @@ function selectAllBonuses(){
         'career_switch': 'career_switch',
         'layoff': 'layoff',
         'karir-panjang': 'karir_panjang',
-        'karir_panjang': 'karir_panjang'
+        'karir_panjang': 'karir_panjang',
+        'remote-job': 'remote_job',
+        'remote_job': 'remote_job'
     };
     var segParam = new URLSearchParams(window.location.search).get('seg');
     if(segParam && map[segParam.toLowerCase()]){
@@ -2867,6 +2941,11 @@ var AMEL_PROMPTS_BY_SEG = {
         'Cocok untuk target kerja remote / multinasional?',
         'Beneran sekali bayar untuk seumur hidup?',
         'Bedanya apa sama ChatGPT gratis?'
+    ],
+    remote_job: [
+        'Bahasa Inggris pas-pasan tetap bisa kerja remote?',
+        'Gimana cara cek loker remote bodong?',
+        'Cara akses setelah bayar Rp 149rb?'
     ]
 };
 var amelHistory = [];
