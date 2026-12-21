@@ -2490,23 +2490,17 @@ function goCheckout(source){
     var segLabel = SEGMENTS[segKey] ? SEGMENTS[segKey].label : 'Umum';
     var src = source || 'lp_cta';
     if(typeof fbq === 'function'){
-        fbq('track','Lead',{content_name:'Karir Coach Pribadimu AI',content_category:segKey,source:src,value:149000,currency:'IDR'});
         fbq('track','InitiateCheckout',{content_name:'Karir Coach Pribadimu AI',content_category:segKey,source:src,value:149000,currency:'IDR',num_items:1});
     }
     sendWebhook(src === 'amel_chat' ? 'checkout_from_amel' : 'initiate_checkout', segKey, segLabel);
     window.open(CHECKOUT_URL,'_blank');
-    setTimeout(function(){
-        if(typeof fbq === 'function'){
-            fbq('track','CompleteRegistration',{content_category:segKey,source:src,value:149000,currency:'IDR'});
-        }
-    },500);
 }
 
 function trackSecondCta(){
     var segKey = currentSegment || 'unknown';
     var segLabel = SEGMENTS[segKey] ? SEGMENTS[segKey].label : 'Umum';
     if(typeof fbq === 'function'){
-        fbq('track','InitiateCheckout',{content_name:'Karir Coach Pribadimu AI',content_category:segKey,value:149000,currency:'IDR'});
+        fbq('track','InitiateCheckout',{content_name:'Karir Coach Pribadimu AI',content_category:segKey,source:'second_cta',value:149000,currency:'IDR',num_items:1});
     }
     sendWebhook('initiate_checkout', segKey, segLabel);
 }
