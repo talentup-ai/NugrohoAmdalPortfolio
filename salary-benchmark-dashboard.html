@@ -553,7 +553,7 @@
         init() {
           this.messages.push({
             sender: 'ai',
-            html: 'Halo Hiring Manager & Recruiter! 👋 Saya <strong>AI Compensation Assistant</strong> (terhubung ke databank 26 negara). Tanyakan perbandingan negara, budget posisi, atau cek ekspektasi gaji kandidat dalam USD/mata uang lokal.'
+            html: 'Halo Hiring Manager & Recruiter! Saya <strong>AI Compensation Assistant</strong> (terhubung ke databank 26 negara). Tanyakan perbandingan negara, budget posisi, atau cek ekspektasi gaji kandidat dalam USD/mata uang lokal.'
           });
         },
 
@@ -773,7 +773,7 @@
             if (offerMatch) {
               const offerVal = Number(offerMatch[1].replace(/,/g, ''));
               const ratio = Math.round((offerVal / p50) * 100);
-              const verdict = offerVal <= p50 ? '✅ Kompetitif & aman di budget (≤ P50)' : offerVal <= p75 ? '⚡ Di atas median (P50–P75), cocok untuk kandidat senior/niche' : '⚠️ Melebihi P75, sarankan negosiasi';
+              const verdict = offerVal <= p50 ? '<span class="inline-flex items-center gap-1 font-semibold text-emerald-700"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.16" stroke="none"/><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.8-5.1"/></svg>Kompetitif & aman di budget (≤ P50)</span>' : offerVal <= p75 ? '<span class="inline-flex items-center gap-1 font-semibold text-amber-700"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 3.5L5.5 13h5.7l-0.7 7.5 8-9.5h-5.8l0.5-7.5z" fill="currentColor" fill-opacity="0.16" stroke="none"/><path d="M13.2 3.5L5.5 13h5.7l-0.7 7.5 8-9.5h-5.8l0.5-7.5z"/></svg>Di atas median (P50–P75), cocok untuk kandidat senior/niche</span>' : '<span class="inline-flex items-center gap-1 font-semibold text-rose-700"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4 4.3a1.85 1.85 0 0 1 3.2 0l6.6 11.8a1.85 1.85 0 0 1-1.6 2.8H5.4a1.85 1.85 0 0 1-1.6-2.8L10.4 4.3z" fill="currentColor" fill-opacity="0.16" stroke="none"/><path d="M10.4 4.3a1.85 1.85 0 0 1 3.2 0l6.6 11.8a1.85 1.85 0 0 1-1.6 2.8H5.4a1.85 1.85 0 0 1-1.6-2.8L10.4 4.3z"/><line x1="12" y1="9.2" x2="12" y2="13.4"/><circle cx="12" cy="16.3" r="0.9" fill="currentColor"/></svg>Melebihi P75, sarankan negosiasi</span>';
               return `<strong>Evaluasi Offer ${this.formatUSD(offerVal)}/bln</strong> — ${c.flag} ${c.name} (${roleObj.title}, ${lvCode}):<br>
                 • P25–P75: <strong>${this.formatUSD(p25)} – ${this.formatUSD(p75)}</strong> (P50: ${this.formatUSD(p50)})<br>
                 • Lokal P50: ${this.formatLocal(Math.round(p50 * c.fx), c.currency)}<br>

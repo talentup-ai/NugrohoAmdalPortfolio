@@ -1,0 +1,216 @@
+{
+  "name": "talentup-icons",
+  "style": "talentup-duotone-outline",
+  "framework": "svg",
+  "grid": 24,
+  "icons": [
+    {
+      "name": "trophy-award",
+      "label": "Award / Top Achievement",
+      "group": "recognition",
+      "tags": [
+        "trophy",
+        "award",
+        "bestseller",
+        "winner",
+        "achievement"
+      ],
+      "component": "TrophyAwardIcon"
+    },
+    {
+      "name": "check-verified",
+      "label": "Verified Check",
+      "group": "status",
+      "tags": [
+        "check",
+        "done",
+        "verified",
+        "success",
+        "ok"
+      ],
+      "component": "CheckVerifiedIcon"
+    },
+    {
+      "name": "alert-risk",
+      "label": "Warning / Risk Alert",
+      "group": "status",
+      "tags": [
+        "warning",
+        "alert",
+        "risk",
+        "caution",
+        "error"
+      ],
+      "component": "AlertRiskIcon"
+    },
+    {
+      "name": "pillar-coaching",
+      "label": "1-on-1 Career Coaching",
+      "group": "pillars",
+      "tags": [
+        "coaching",
+        "mentor",
+        "1-on-1",
+        "career",
+        "growth"
+      ],
+      "component": "PillarCoachingIcon"
+    },
+    {
+      "name": "pillar-training",
+      "label": "Corporate Training",
+      "group": "pillars",
+      "tags": [
+        "training",
+        "workshop",
+        "in-house",
+        "trainer",
+        "corporate"
+      ],
+      "component": "PillarTrainingIcon"
+    },
+    {
+      "name": "bnsp-badge",
+      "label": "BNSP Certified Badge",
+      "group": "recognition",
+      "tags": [
+        "bnsp",
+        "certified",
+        "instructor",
+        "credential",
+        "license"
+      ],
+      "component": "BnspBadgeIcon"
+    },
+    {
+      "name": "hr-systems",
+      "label": "HR Systems & Dashboards",
+      "group": "systems",
+      "tags": [
+        "hr",
+        "dashboard",
+        "systems",
+        "automation",
+        "analytics"
+      ],
+      "component": "HrSystemsIcon"
+    },
+    {
+      "name": "nda-shield",
+      "label": "NDA & Confidentiality",
+      "group": "trust",
+      "tags": [
+        "nda",
+        "shield",
+        "security",
+        "confidential",
+        "trust"
+      ],
+      "component": "NdaShieldIcon"
+    },
+    {
+      "name": "speed-bolt",
+      "label": "Fast / High Impact",
+      "group": "status",
+      "tags": [
+        "fast",
+        "bolt",
+        "lightning",
+        "instant",
+        "automation"
+      ],
+      "component": "SpeedBoltIcon"
+    },
+    {
+      "name": "calendar-slot",
+      "label": "Schedule / Calendar",
+      "group": "scheduling",
+      "tags": [
+        "calendar",
+        "date",
+        "slot",
+        "booking",
+        "interview"
+      ],
+      "component": "CalendarSlotIcon"
+    },
+    {
+      "name": "clock-schedule",
+      "label": "Duration / SLA Time",
+      "group": "scheduling",
+      "tags": [
+        "clock",
+        "time",
+        "sla",
+        "duration",
+        "schedule"
+      ],
+      "component": "ClockScheduleIcon"
+    },
+    {
+      "name": "candidate-profile",
+      "label": "Candidate / User Profile",
+      "group": "people",
+      "tags": [
+        "user",
+        "candidate",
+        "profile",
+        "person",
+        "talent"
+      ],
+      "component": "CandidateProfileIcon"
+    },
+    {
+      "name": "link-meeting",
+      "label": "Link / Meeting URL",
+      "group": "actions",
+      "tags": [
+        "link",
+        "url",
+        "meeting",
+        "connect",
+        "share"
+      ],
+      "component": "LinkMeetingIcon"
+    },
+    {
+      "name": "role-briefcase",
+      "label": "Role / Position",
+      "group": "people",
+      "tags": [
+        "briefcase",
+        "role",
+        "job",
+        "career",
+        "work"
+      ],
+      "component": "RoleBriefcaseIcon"
+    },
+    {
+      "name": "globe-entity",
+      "label": "Global / Multi-Entity",
+      "group": "systems",
+      "tags": [
+        "globe",
+        "global",
+        "remote",
+        "entity",
+        "international"
+      ],
+      "component": "GlobeEntityIcon"
+    },
+    {
+      "name": "arrow-forward-ui",
+      "label": "Open / Forward",
+      "group": "actions",
+      "tags": [
+        "arrow",
+        "forward",
+        "open",
+        "next",
+        "go"
+      ],
+      "component": "ArrowForwardUiIcon"
+    }
+  ]
+}

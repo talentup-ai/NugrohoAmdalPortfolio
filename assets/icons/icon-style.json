@@ -1,0 +1,108 @@
+{
+  "name": "talentup-duotone-outline",
+  "grid": 24,
+  "live": 20,
+  "paint": "stroke",
+  "prefix": "tu-ic",
+  "stroke": {
+    "width": 1.75,
+    "linecap": "round",
+    "linejoin": "round"
+  },
+  "radius": {
+    "outer": 2.5,
+    "inner": 1.25
+  },
+  "tones": {
+    "line": {
+      "fallbackOpacity": 1
+    },
+    "tint": {
+      "fallbackOpacity": 0.16
+    }
+  },
+  "palette": {
+    "dark": {
+      "default": {
+        "line": "#CBD5E1",
+        "tint": "#D6B26E"
+      },
+      "hover": {
+        "line": "#F8FAFC",
+        "tint": "#D6B26E"
+      },
+      "active": {
+        "line": { "hex": "#D6B26E", "token": "--gold" },
+        "tint": { "hex": "#D6B26E", "token": "--gold" }
+      },
+      "disabled": {
+        "line": "#475569",
+        "tint": "#334155"
+      }
+    },
+    "light": {
+      "default": {
+        "line": "#475569",
+        "tint": "#0D9488"
+      },
+      "hover": {
+        "line": "#0F172A",
+        "tint": "#0D9488"
+      },
+      "active": {
+        "line": { "hex": "#0D9488", "token": "--teal" },
+        "tint": { "hex": "#0D9488", "token": "--teal" }
+      },
+      "disabled": {
+        "line": "#94A3B8",
+        "tint": "#CBD5E1"
+      }
+    }
+  },
+  "sizes": [16, 20, 24, 32, 48],
+  "darkMode": "class",
+  "darkSelector": [".dark", "[data-theme=\"dark\"]"],
+  "rendering": "geometricPrecision",
+  "primaryCheck": true,
+  "context": {
+    "font": "'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif",
+    "radius": 12,
+    "brand": "#0D9488",
+    "onBrand": "#FFFFFF",
+    "surface": "#F8FAFC",
+    "sidebar": "#FFFFFF",
+    "text": "#0F172A",
+    "border": "#E2E8F0",
+    "surfaceDark": "#070B12",
+    "sidebarDark": "#0D1424",
+    "textDark": "#F8FAFC",
+    "borderDark": "#1E293B"
+  },
+  "rationale": [
+    {
+      "decision": "duotone-outline (stroke 1.75 + soft tint fill)",
+      "because": "Editorial executive contrast that feels bespoke vs generic FontAwesome solid icons while staying crisp at 16-24 px on dark obsidian surfaces",
+      "source": "index.html:305-315; scan_design_system.py"
+    },
+    {
+      "decision": "grid 24, live 20, round caps/joins",
+      "because": "Matches 37 of 56 existing inline SVGs in the repository (viewBox 0 0 24 24) and aligns with rounded UI pills/cards",
+      "source": "scan_design_system.py"
+    },
+    {
+      "decision": "outer radius 2.5, inner radius 1.25",
+      "because": "UI containers use 12-16 px radius (--r-sm: 12px, --r-md: 16px); ~0.2x on a 24 grid gives 2.5",
+      "source": "careercoachai/index.html:48-50"
+    },
+    {
+      "decision": "dual-theme palette: Dark Champagne Gold & Light Teal",
+      "because": "Main site/bio uses Obsidian Slate (#070B12) + Champagne Gold (#D6B26E); B2C landing pages (/careercoachai/, /careerdevelopment/) use Light Glassmorphism (#F8FAFC) + Teal (#0D9488)",
+      "source": "index.html:306-312; careercoachai/index.html:26-29; PROJECT_GUIDE.md"
+    },
+    {
+      "decision": "keep third-party & official brand marks untouched",
+      "because": "Official CareerCoach AI SVG logo kit (assets/careercoachai/) and WhatsApp/YouTube/Instagram/LinkedIn marks stay official",
+      "source": "PROJECT_GUIDE.md; third-party-marks.md"
+    }
+  ]
+}

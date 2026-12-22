@@ -1,0 +1,207 @@
+{
+  "package": {
+    "name": "talentup-icons",
+    "version": "1.0.0"
+  },
+  "framework": "svg",
+  "style": "./icon-style.json",
+  "icons": [
+    {
+      "name": "trophy-award",
+      "label": "Award / Top Achievement",
+      "group": "recognition",
+      "tags": ["trophy", "award", "bestseller", "winner", "achievement"],
+      "shapes": [
+        { "tone": "tint", "paint": "fill", "type": "path", "d": "M7 4h10v5.5a5 5 0 0 1-10 0V4z" },
+        { "tone": "line", "type": "path", "d": "M7 4h10v5.5a5 5 0 0 1-10 0V4z" },
+        { "tone": "line", "type": "path", "d": "M7 6H4.5a1.5 1.5 0 0 0-1.5 1.5v1A3 3 0 0 0 6 11.5h1" },
+        { "tone": "line", "type": "path", "d": "M17 6h2.5A1.5 1.5 0 0 1 21 7.5v1a3 3 0 0 1-3 3h-1" },
+        { "tone": "line", "type": "line", "x1": 12, "y1": 14.5, "x2": 12, "y2": 18.5 },
+        { "tone": "line", "type": "line", "x1": 8, "y1": 20.5, "x2": 16, "y2": 20.5 }
+      ]
+    },
+    {
+      "name": "check-verified",
+      "label": "Verified Check",
+      "group": "status",
+      "tags": ["check", "done", "verified", "success", "ok"],
+      "shapes": [
+        { "tone": "tint", "paint": "fill", "type": "circle", "cx": 12, "cy": 12, "r": 8.5 },
+        { "tone": "line", "type": "circle", "cx": 12, "cy": 12, "r": 8.5 },
+        { "tone": "line", "type": "path", "d": "M8.5 12.2l2.4 2.4 4.8-5.1" }
+      ]
+    },
+    {
+      "name": "alert-risk",
+      "label": "Warning / Risk Alert",
+      "group": "status",
+      "tags": ["warning", "alert", "risk", "caution", "error"],
+      "shapes": [
+        { "tone": "tint", "paint": "fill", "type": "path", "d": "M10.4 4.3a1.85 1.85 0 0 1 3.2 0l6.6 11.8a1.85 1.85 0 0 1-1.6 2.8H5.4a1.85 1.85 0 0 1-1.6-2.8L10.4 4.3z" },
+        { "tone": "line", "type": "path", "d": "M10.4 4.3a1.85 1.85 0 0 1 3.2 0l6.6 11.8a1.85 1.85 0 0 1-1.6 2.8H5.4a1.85 1.85 0 0 1-1.6-2.8L10.4 4.3z" },
+        { "tone": "line", "type": "line", "x1": 12, "y1": 9.2, "x2": 12, "y2": 13.4 },
+        { "tone": "line", "paint": "fill", "type": "circle", "cx": 12, "cy": 16.3, "r": 0.9 }
+      ]
+    },
+    {
+      "name": "pillar-coaching",
+      "label": "1-on-1 Career Coaching",
+      "group": "pillars",
+      "tags": ["coaching", "mentor", "1-on-1", "career", "growth"],
+      "shapes": [
+        { "tone": "tint", "paint": "fill", "type": "path", "d": "M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 17 16h-6.2L6.2 19.6a.6.6 0 0 1-1-.47V16H7A2.5 2.5 0 0 1 4.5 13.5v-7z" },
+        { "tone": "line", "type": "path", "d": "M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 17 16h-6.2L6.2 19.6a.6.6 0 0 1-1-.47V16H7A2.5 2.5 0 0 1 4.5 13.5v-7z" },
+        { "tone": "line", "type": "path", "d": "M8.5 12l2.8-2.8 1.9 1.9 3-3.1" },
+        { "tone": "line", "type": "path", "d": "M13.6 8h2.6v2.6" }
+      ]
+    },
+    {
+      "name": "pillar-training",
+      "label": "Corporate Training",
+      "group": "pillars",
+      "tags": ["training", "workshop", "in-house", "trainer", "corporate"],
+      "shapes": [
+        { "tone": "tint", "paint": "fill", "type": "rect", "x": 3.5, "y": 4.5, "width": 17, "height": 11, "rx": 2 },
+        { "tone": "line", "type": "rect", "x": 3.5, "y": 4.5, "width": 17, "height": 11, "rx": 2 },
+        { "tone": "line", "type": "line", "x1": 12, "y1": 15.5, "x2": 12, "y2": 20.5 },
+        { "tone": "line", "type": "path", "d": "M7.5 20.5l3-5M16.5 20.5l-3-5" },
+        { "tone": "line", "type": "line", "x1": 8, "y1": 12, "x2": 8, "y2": 10 },
+        { "tone": "line", "type": "line", "x1": 12, "y1": 12, "x2": 12, "y2": 8 },
+        { "tone": "line", "type": "line", "x1": 16, "y1": 12, "x2": 16, "y2": 9.2 }
+      ]
+    },
+    {
+      "name": "bnsp-badge",
+      "label": "BNSP Certified Badge",
+      "group": "recognition",
+      "tags": ["bnsp", "certified", "instructor", "credential", "license"],
+      "shapes": [
+        { "tone": "tint", "paint": "fill", "type": "circle", "cx": 12, "cy": 9.5, "r": 5.8 },
+        { "tone": "line", "type": "circle", "cx": 12, "cy": 9.5, "r": 5.8 },
+        { "tone": "line", "type": "path", "d": "M8.8 14.4L7.5 20.5l4.5-2.1 4.5 2.1-1.3-6.1" },
+        { "tone": "line", "type": "path", "d": "M9.6 9.6l1.7 1.7 3.3-3.4" }
+      ]
+    },
+    {
+      "name": "hr-systems",
+      "label": "HR Systems & Dashboards",
+      "group": "systems",
+      "tags": ["hr", "dashboard", "systems", "automation", "analytics"],
+      "shapes": [
+        { "tone": "tint", "paint": "fill", "type": "rect", "x": 3.5, "y": 4, "width": 7.5, "height": 7.5, "rx": 1.8 },
+        { "tone": "line", "type": "rect", "x": 3.5, "y": 4, "width": 7.5, "height": 7.5, "rx": 1.8 },
+        { "tone": "line", "type": "rect", "x": 13.5, "y": 4, "width": 7, "height": 4.5, "rx": 1.5 },
+        { "tone": "line", "type": "rect", "x": 3.5, "y": 14, "width": 7.5, "height": 6, "rx": 1.8 },
+        { "tone": "tint", "paint": "fill", "type": "rect", "x": 13.5, "y": 11, "width": 7, "height": 9, "rx": 1.8 },
+        { "tone": "line", "type": "rect", "x": 13.5, "y": 11, "width": 7, "height": 9, "rx": 1.8 }
+      ]
+    },
+    {
+      "name": "nda-shield",
+      "label": "NDA & Confidentiality",
+      "group": "trust",
+      "tags": ["nda", "shield", "security", "confidential", "trust"],
+      "shapes": [
+        { "tone": "tint", "paint": "fill", "type": "path", "d": "M12 3.4l7.2 2.9v5.4c0 4.6-3.1 7.7-7.2 9.1-4.1-1.4-7.2-4.5-7.2-9.1V6.3L12 3.4z" },
+        { "tone": "line", "type": "path", "d": "M12 3.4l7.2 2.9v5.4c0 4.6-3.1 7.7-7.2 9.1-4.1-1.4-7.2-4.5-7.2-9.1V6.3L12 3.4z" },
+        { "tone": "line", "paint": "fill", "type": "circle", "cx": 12, "cy": 10.6, "r": 1.4 },
+        { "tone": "line", "type": "line", "x1": 12, "y1": 12, "x2": 12, "y2": 14.8 }
+      ]
+    },
+    {
+      "name": "speed-bolt",
+      "label": "Fast / High Impact",
+      "group": "status",
+      "tags": ["fast", "bolt", "lightning", "instant", "automation"],
+      "shapes": [
+        { "tone": "tint", "paint": "fill", "type": "path", "d": "M13.2 3.5L5.5 13h5.7l-0.7 7.5 8-9.5h-5.8l0.5-7.5z" },
+        { "tone": "line", "type": "path", "d": "M13.2 3.5L5.5 13h5.7l-0.7 7.5 8-9.5h-5.8l0.5-7.5z" }
+      ]
+    },
+    {
+      "name": "calendar-slot",
+      "label": "Schedule / Calendar",
+      "group": "scheduling",
+      "tags": ["calendar", "date", "slot", "booking", "interview"],
+      "shapes": [
+        { "tone": "tint", "paint": "fill", "type": "rect", "x": 4, "y": 5.5, "width": 16, "height": 4, "rx": 1.5 },
+        { "tone": "line", "type": "rect", "x": 4, "y": 5.5, "width": 16, "height": 14.5, "rx": 2.5 },
+        { "tone": "line", "type": "line", "x1": 4, "y1": 9.8, "x2": 20, "y2": 9.8 },
+        { "tone": "line", "type": "line", "x1": 8.5, "y1": 3.5, "x2": 8.5, "y2": 6.5 },
+        { "tone": "line", "type": "line", "x1": 15.5, "y1": 3.5, "x2": 15.5, "y2": 6.5 },
+        { "tone": "line", "paint": "fill", "type": "circle", "cx": 9.5, "cy": 14.8, "r": 1 },
+        { "tone": "line", "paint": "fill", "type": "circle", "cx": 14.5, "cy": 14.8, "r": 1 }
+      ]
+    },
+    {
+      "name": "clock-schedule",
+      "label": "Duration / SLA Time",
+      "group": "scheduling",
+      "tags": ["clock", "time", "sla", "duration", "schedule"],
+      "shapes": [
+        { "tone": "tint", "paint": "fill", "type": "circle", "cx": 12, "cy": 12, "r": 8.5 },
+        { "tone": "line", "type": "circle", "cx": 12, "cy": 12, "r": 8.5 },
+        { "tone": "line", "type": "path", "d": "M12 7.5V12l3.2 2" }
+      ]
+    },
+    {
+      "name": "candidate-profile",
+      "label": "Candidate / User Profile",
+      "group": "people",
+      "tags": ["user", "candidate", "profile", "person", "talent"],
+      "shapes": [
+        { "tone": "tint", "paint": "fill", "type": "circle", "cx": 12, "cy": 8.2, "r": 3.5 },
+        { "tone": "line", "type": "circle", "cx": 12, "cy": 8.2, "r": 3.5 },
+        { "tone": "tint", "paint": "fill", "type": "path", "d": "M5.5 19.5a6.5 6.5 0 0 1 13 0z" },
+        { "tone": "line", "type": "path", "d": "M5.5 19.5a6.5 6.5 0 0 1 13 0" }
+      ]
+    },
+    {
+      "name": "link-meeting",
+      "label": "Link / Meeting URL",
+      "group": "actions",
+      "tags": ["link", "url", "meeting", "connect", "share"],
+      "shapes": [
+        { "tone": "tint", "paint": "fill", "type": "rect", "x": 3.5, "y": 8.5, "width": 9, "height": 7, "rx": 3.5 },
+        { "tone": "line", "type": "path", "d": "M10.5 15.5H7a3.5 3.5 0 0 1 0-7h3.5" },
+        { "tone": "line", "type": "path", "d": "M13.5 8.5H17a3.5 3.5 0 0 1 0 7h-3.5" },
+        { "tone": "line", "type": "line", "x1": 9.5, "y1": 12, "x2": 14.5, "y2": 12 }
+      ]
+    },
+    {
+      "name": "role-briefcase",
+      "label": "Role / Position",
+      "group": "people",
+      "tags": ["briefcase", "role", "job", "career", "work"],
+      "shapes": [
+        { "tone": "tint", "paint": "fill", "type": "rect", "x": 3.5, "y": 7.5, "width": 17, "height": 12, "rx": 2.2 },
+        { "tone": "line", "type": "rect", "x": 3.5, "y": 7.5, "width": 17, "height": 12, "rx": 2.2 },
+        { "tone": "line", "type": "path", "d": "M9 7.5V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2" },
+        { "tone": "line", "type": "line", "x1": 3.5, "y1": 12.8, "x2": 20.5, "y2": 12.8 }
+      ]
+    },
+    {
+      "name": "globe-entity",
+      "label": "Global / Multi-Entity",
+      "group": "systems",
+      "tags": ["globe", "global", "remote", "entity", "international"],
+      "shapes": [
+        { "tone": "tint", "paint": "fill", "type": "circle", "cx": 12, "cy": 12, "r": 8.5 },
+        { "tone": "line", "type": "circle", "cx": 12, "cy": 12, "r": 8.5 },
+        { "tone": "line", "type": "ellipse", "cx": 12, "cy": 12, "rx": 3.8, "ry": 8.5 },
+        { "tone": "line", "type": "line", "x1": 3.8, "y1": 12, "x2": 20.2, "y2": 12 }
+      ]
+    },
+    {
+      "name": "arrow-forward-ui",
+      "label": "Open / Forward",
+      "group": "actions",
+      "tags": ["arrow", "forward", "open", "next", "go"],
+      "shapes": [
+        { "tone": "tint", "paint": "fill", "type": "circle", "cx": 12, "cy": 12, "r": 8.5 },
+        { "tone": "line", "type": "line", "x1": 6.5, "y1": 12, "x2": 17.5, "y2": 12 },
+        { "tone": "line", "type": "path", "d": "M13 7.5L17.5 12 13 16.5" }
+      ]
+    }
+  ]
+}
