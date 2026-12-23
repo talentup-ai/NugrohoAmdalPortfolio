@@ -20,6 +20,13 @@ jev-seo-reports/
 audit-reports/
 .agents/
 
+# Environment & Secrets
+.env
+.env.*
+
+# Local Icon Working Files
+.icon-work/
+
 # Assistant Backend (Cloud Run Serverless)
 backend-assistant/
 
