@@ -883,7 +883,7 @@ const CLOUD_RUN_ENDPOINT = 'https://backend-assistant-one.vercel.app';
     // 4. Career Mentorship / Bootcamp / Coaching
     if (/kerja|bootcamp|bimbing|dapat kerja|mentor|coaching|cv|resume|interview|loker|lamar/i.test(text)) {
       if (/biaya|harga|jadwal|daftar|ikut/i.test(text)) {
-        return "Mas Amdal menyediakan program [Talent Up Career Development Bootcamp](https://talentup.myscalev.com/careerdevelopment) serta sesi privat [1-on-1 Career Coaching](https://nugrohoamdalportfolio.dpdns.org/products.html) (mulai Rp150.000 untuk fresh graduate). Kalau ingin bahas kecocokan jadwal dan kebutuhan Kakak, langsung hubungi [WhatsApp Mas Amdal](https://wa.me/6285395940406?text=Halo%20Mas%20Amdal%2C%20saya%20tertarik%20konsultasi%20bimbingan%20karier) ya!";
+        return "Mas Amdal menyediakan program [Talent Up Career Development Bootcamp](https://nugrohoamdalportfolio.dpdns.org/careerdevelopment/) serta sesi privat [1-on-1 Career Coaching](https://nugrohoamdalportfolio.dpdns.org/products.html) (mulai Rp150.000 untuk fresh graduate). Kalau ingin bahas kecocokan jadwal dan kebutuhan Kakak, langsung hubungi [WhatsApp Mas Amdal](https://wa.me/6285395940406?text=Halo%20Mas%20Amdal%2C%20saya%20tertarik%20konsultasi%20bimbingan%20karier) ya!";
       } else {
         return "Untuk bimbingan karier, Mas Amdal tidak menjual janji kosong penyaluran kerja instan, melainkan membekali kandidat dengan taktik nyata—mulai dari bedah CV ATS, strategi rekrutmen remote internasional, hingga simulasi interview. Anda juga bisa mencoba tes kata kunci gratis di [Career Clarity App](https://careerclarity-app.vercel.app/). Boleh tahu bidang pekerjaan atau industri apa yang sedang ingin Anda tuju?";
       }
