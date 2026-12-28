@@ -2535,14 +2535,13 @@ function selectSegment(segKey, isAuto){
     initGalleryObserver();
 
     if(typeof fbq === 'function'){
-        fbq('trackCustom', 'SelectSegment', {
-            segment: segKey,
-            segment_label: data.label,
-            source: isAuto ? 'url_param' : 'opening_click'
+        fbq('trackCustom', 'Select Segment', {
+            segment: data.label,
+            source: isAuto ? 'Link Cabang' : 'Klik Opening'
         });
         fbq('track', 'ViewContent', {
-            content_name: 'Karir Coach Pribadimu AI',
-            content_category: segKey,
+            content_name: 'Karir Coach Pribadimu AI - ' + data.label,
+            content_category: data.label,
             content_ids: ['karir-coach-ai'],
             content_type: 'product',
             value: 149000,
@@ -2550,8 +2549,8 @@ function selectSegment(segKey, isAuto){
         });
     }
     if(typeof clarity === 'function'){
-        clarity('set', 'segment', segKey);
-        clarity('set', 'segment_source', isAuto ? 'url_param' : 'opening_click');
+        clarity('set', 'segment', data.label);
+        clarity('set', 'segment_source', isAuto ? 'Link Cabang' : 'Klik Opening');
     }
     sendWebhook('select_segment', segKey, data.label);
     checkPricing();
@@ -2573,8 +2572,9 @@ function goCheckout(source){
     var segKey = currentSegment || 'unknown';
     var segLabel = SEGMENTS[segKey] ? SEGMENTS[segKey].label : 'Umum';
     var src = source || 'lp_cta';
+    var srcLabel = src === 'amel_chat' ? 'Chat Amel' : 'Tombol LP';
     if(typeof fbq === 'function'){
-        fbq('track','InitiateCheckout',{content_name:'Karir Coach Pribadimu AI',content_category:segKey,source:src,value:149000,currency:'IDR',num_items:1});
+        fbq('track','InitiateCheckout',{content_name:'Karir Coach Pribadimu AI - ' + segLabel,content_category:segLabel,source:srcLabel,value:149000,currency:'IDR',num_items:1});
     }
     if(typeof clarity === 'function'){
         clarity('event', 'initiate_checkout');
@@ -2587,7 +2587,7 @@ function trackSecondCta(){
     var segKey = currentSegment || 'unknown';
     var segLabel = SEGMENTS[segKey] ? SEGMENTS[segKey].label : 'Umum';
     if(typeof fbq === 'function'){
-        fbq('track','InitiateCheckout',{content_name:'Karir Coach Pribadimu AI',content_category:segKey,source:'second_cta',value:149000,currency:'IDR',num_items:1});
+        fbq('track','InitiateCheckout',{content_name:'Karir Coach Pribadimu AI - ' + segLabel,content_category:segLabel,source:'Tombol Bawah',value:149000,currency:'IDR',num_items:1});
     }
     if(typeof clarity === 'function'){
         clarity('event', 'initiate_checkout');
@@ -2616,7 +2616,8 @@ function scrollToHarga(){
             if(pct >= m && !scrollFired[m]){
                 scrollFired[m] = true;
                 if(typeof fbq === 'function'){
-                    fbq('trackCustom','ScrollDepth',{depth: m, segment: currentSegment, content_name: 'Karir Coach Pribadimu AI'});
+                    var segLabel = SEGMENTS[currentSegment] ? SEGMENTS[currentSegment].label : 'Umum';
+                    fbq('trackCustom','Scroll Depth',{depth: m, segment: segLabel, content_name: 'Karir Coach Pribadimu AI - ' + segLabel});
                 }
             }
         }
@@ -2823,9 +2824,8 @@ function initToolSliderObserver(){
         var segKey = currentSegment || 'unknown';
         var segLabel = SEGMENTS[segKey] ? SEGMENTS[segKey].label : 'Umum';
         if(typeof fbq === 'function'){
-            fbq('trackCustom', 'JoinCommunityGroup', {
-                segment: segKey,
-                segment_label: segLabel,
+            fbq('trackCustom', 'Join Community Group', {
+                segment: segLabel,
                 content_name: 'Group Networking para Professional Talent Up'
             });
         }
@@ -3010,7 +3010,8 @@ function openAmelChat(triggerSrc){
         renderAmelPrompts();
     }
     if(typeof fbq === 'function'){
-        fbq('trackCustom', 'OpenAmelChat', { segment: currentSegment || 'unknown', trigger: triggerSrc || 'button' });
+        var amelSegLabel = (currentSegment && SEGMENTS[currentSegment]) ? SEGMENTS[currentSegment].label : 'Umum';
+        fbq('trackCustom', 'Open Amel Chat', { segment: amelSegLabel, trigger: triggerSrc || 'button' });
     }
     setTimeout(function(){
         var inp = document.getElementById('amelInput');
@@ -3050,7 +3051,7 @@ function sendAmelMsg(presetText){
     var segKey = currentSegment || 'unknown';
     var segLabel = SEGMENTS[segKey] ? SEGMENTS[segKey].label : 'Umum';
     if(typeof fbq === 'function'){
-        fbq('trackCustom', 'AmelQuestion', { segment: segKey });
+        fbq('trackCustom', 'Amel Question', { segment: segLabel });
     }
 
     fetch(AMEL_API_URL, {
