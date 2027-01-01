@@ -524,6 +524,26 @@
       animation: panelReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
+    /* Apple-Grade Navbar & Dropdown Glassmorphism (Independent Backdrop Layer) */
+    #navbar::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: rgba(7, 11, 18, 0.78);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .nav-glass-popover {
+      background: linear-gradient(160deg, rgba(19, 28, 48, 0.90) 0%, rgba(9, 14, 26, 0.94) 100%);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 24px 56px -12px rgba(0, 0, 0, 0.88);
+    }
+
     /* Low-Key Studio Chiaroscuro Lighting Backdrop (Matches Folioblox Studio Depth in Obsidian & Champagne Gold) */
     #studioLightingBackdrop {
       position: fixed;
@@ -689,7 +709,7 @@
   </a>
 
   <!-- ==================== SECTION 1: NAVIGATION BAR ==================== -->
-  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-obsidian/85 backdrop-blur-xl border-b border-white/10">
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
     <div class="w-full max-w-[1440px] mx-auto px-4 xl:px-6 h-20 flex items-center justify-between gap-3">
       
       <!-- Brand Wordmark -->
@@ -712,7 +732,7 @@
             <span class="lang lang-id">Tentang</span><span class="lang lang-en">About</span>
             <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-200" data-nav-chevron aria-hidden="true"></i>
           </button>
-          <div id="menuAbout" class="hidden absolute left-0 top-full mt-2 w-60 rounded-2xl bg-[#0D1424]/98 backdrop-blur-2xl border border-white/15 shadow-2xl p-2 z-50">
+          <div id="menuAbout" class="hidden absolute left-0 top-full mt-2 w-60 nav-glass-popover rounded-2xl p-2 z-50">
             <a href="#about" onclick="handleNavClick(event, '#about')" class="block px-3.5 py-2.5 rounded-xl text-[13px] text-slate-200 hover:text-goldLight hover:bg-white/[0.06] transition-colors">
               <span class="lang lang-id">Profil &amp; Keunggulan</span><span class="lang lang-en">Profile &amp; Strengths</span>
             </a>
@@ -732,7 +752,7 @@
             <span class="lang lang-id">Training &amp; Program</span><span class="lang lang-en">Training &amp; Programs</span>
             <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-200" data-nav-chevron aria-hidden="true"></i>
           </button>
-          <div id="menuTraining" class="hidden absolute left-0 top-full mt-2 w-64 rounded-2xl bg-[#0D1424]/98 backdrop-blur-2xl border border-white/15 shadow-2xl p-2 z-50">
+          <div id="menuTraining" class="hidden absolute left-0 top-full mt-2 w-64 nav-glass-popover rounded-2xl p-2 z-50">
             <a href="#corporate-solutions" onclick="handleNavClick(event, '#corporate-solutions')" class="block px-3.5 py-2.5 rounded-xl text-[13px] text-slate-200 hover:text-goldLight hover:bg-white/[0.06] transition-colors">
               <span class="lang lang-id">Corporate Training (Full-Cycle)</span><span class="lang lang-en">Corporate Training (Full-Cycle)</span>
             </a>
@@ -755,7 +775,7 @@
             <span class="lang lang-id">Sistem &amp; Bukti</span><span class="lang lang-en">Systems &amp; Proof</span>
             <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-200" data-nav-chevron aria-hidden="true"></i>
           </button>
-          <div id="menuSystems" class="hidden absolute left-0 top-full mt-2 w-60 rounded-2xl bg-[#0D1424]/98 backdrop-blur-2xl border border-white/15 shadow-2xl p-2 z-50">
+          <div id="menuSystems" class="hidden absolute left-0 top-full mt-2 w-60 nav-glass-popover rounded-2xl p-2 z-50">
             <a href="#hr-tech-lab" onclick="handleNavClick(event, '#hr-tech-lab')" class="block px-3.5 py-2.5 rounded-xl text-[13px] text-slate-200 hover:text-goldLight hover:bg-white/[0.06] transition-colors">
               <span class="lang lang-id">HR Tech &amp; AI Simulators</span><span class="lang lang-en">HR Tech &amp; AI Simulators</span>
             </a>
@@ -813,7 +833,7 @@
     </div>
 
     <!-- Mobile Dropdown Navigation (Categorized 3 Groups — >=44px Tap Targets, No Nested Accordions) -->
-    <div id="mobileMenu" class="hidden lg:hidden bg-cardDark/98 backdrop-blur-2xl border-b border-white/10 px-5 py-4 space-y-4 max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain shadow-2xl transition-all duration-300 pointer-events-auto relative z-50">
+    <div id="mobileMenu" class="hidden lg:hidden nav-glass-popover rounded-none border-x-0 border-t-0 px-5 py-4 space-y-4 max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain transition-all duration-300 pointer-events-auto relative z-50">
       <div>
         <div class="px-3 pb-1 text-[10px] font-display font-bold uppercase tracking-[0.14em] text-gold">
           <span class="lang lang-id">Tentang</span><span class="lang lang-en">About</span>
