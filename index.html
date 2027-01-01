@@ -452,23 +452,76 @@
       }
     }
 
-    /* Refined Executive Glassmorphism (Semi-Transparent for Background Orbit Depth) */
+    /* Apple-Grade Frosted Glassmorphism (Layered Liquid Glass + Top Specular Catch) */
     .glass-card {
-      background: rgba(13, 20, 36, 0.70);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.085) 0%, rgba(15, 23, 42, 0.56) 55%, rgba(9, 14, 26, 0.72) 100%);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.17), inset 0 0 0 0.5px rgba(255, 255, 255, 0.06), 0 20px 44px -18px rgba(0, 0, 0, 0.68);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
       transform: translateZ(0);
       -webkit-transform: translateZ(0);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
     .glass-card:hover {
-      border-color: rgba(214, 178, 110, 0.42);
-      transform: translateY(-3px) translateZ(0);
-      -webkit-transform: translateY(-3px) translateZ(0);
-      box-shadow: 0 22px 40px -12px rgba(0, 0, 0, 0.65), 0 0 22px rgba(214, 178, 110, 0.12);
+      border-color: rgba(214, 178, 110, 0.44);
+      transform: translateY(-2px) translateZ(0);
+      -webkit-transform: translateY(-2px) translateZ(0);
+      box-shadow: inset 0 1px 0 rgba(243, 223, 182, 0.30), inset 0 0 0 0.5px rgba(214, 178, 110, 0.14), 0 24px 48px -16px rgba(0, 0, 0, 0.76);
+    }
+
+    /* Interactive AI & Systems Selector Badges: Apple Glass + Purposeful Click-Prompt Motion */
+    @keyframes appleGlassShimmer {
+      0%, 72%, 100% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+      78% { opacity: 0.65; }
+      92% { transform: translateX(260%) skewX(-18deg); opacity: 0; }
+    }
+    @keyframes clickChevronNudge {
+      0%, 60%, 100% { transform: translateY(0); }
+      72% { transform: translateY(3px); }
+      82% { transform: translateY(-0.5px); }
+    }
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hr-lab-badge {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.09) 0%, rgba(15, 23, 42, 0.58) 55%, rgba(9, 14, 26, 0.74) 100%);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 14px 30px -16px rgba(0, 0, 0, 0.65);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .hr-lab-badge::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(243, 223, 182, 0.13), transparent);
+      animation: appleGlassShimmer 6.5s ease-in-out infinite;
+      animation-delay: calc(var(--badge-idx, 0) * 0.55s);
+    }
+    .hr-lab-badge[aria-expanded="true"]::after {
+      animation: none;
+      opacity: 0;
+    }
+    .hr-lab-badge:hover {
+      transform: translateY(-2px);
+      border-color: rgba(214, 178, 110, 0.55);
+      box-shadow: inset 0 1px 0 rgba(243, 223, 182, 0.34), 0 18px 36px -14px rgba(0, 0, 0, 0.78);
+    }
+    .hr-lab-badge[aria-expanded="false"] .badge-chevron-nudge {
+      animation: clickChevronNudge 3.2s ease-in-out infinite;
+      animation-delay: calc(var(--badge-idx, 0) * 0.35s);
+    }
+    .hr-lab-panel-open {
+      animation: panelReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* Low-Key Studio Chiaroscuro Lighting Backdrop (Matches Folioblox Studio Depth in Obsidian & Champagne Gold) */
@@ -898,23 +951,23 @@
               <span class="lang lang-en">Global HR (26 Countries) • Certified Instructor (CI) BNSP Level 4 • HR Technology Workflow Architect</span>
             </div>
 
-            <!-- Main Headline: Explicitly locks both GEO pillars (Career Coach + Corporate Trainer BNSP Lv.4) -->
+            <!-- Main Headline: Explicitly locks both GEO pillars (Career Coach + Corporate Trainer BNSP Lv.4) + Business AI Implementation -->
             <h1 class="font-display text-[clamp(2.05rem,3.45vw,3.15rem)] font-extrabold leading-[1.09] tracking-[-0.03em] text-white">
               <span class="lang lang-id">
-                Global HR, Rekrutmen &amp; Otomasi AI, dipadukan dengan <span class="font-serif italic font-semibold text-goldLight tracking-[-0.01em]">Career Coach &amp; Corporate Training</span>.
+                Global HR, Rekrutmen &amp; Implementasi AI Bisnis, dipadukan dengan <span class="font-serif italic font-semibold text-goldLight tracking-[-0.01em]">Career Coach &amp; Corporate Training</span>.
               </span>
               <span class="lang lang-en">
-                Global HR, Talent Acquisition &amp; AI Automation, united with <span class="font-serif italic font-semibold text-goldLight tracking-[-0.01em]">Career Coach &amp; Corporate Training</span>.
+                Global HR, Talent Acquisition &amp; Business AI Implementation, united with <span class="font-serif italic font-semibold text-goldLight tracking-[-0.01em]">Career Coach &amp; Corporate Training</span>.
               </span>
             </h1>
 
             <!-- Subtitle Description -->
             <p class="text-[15px] sm:text-base text-slate-300 leading-[1.65] max-w-prose font-sans">
               <span class="lang lang-id">
-                Praktisi People &amp; Culture dan L&amp;D dengan pengalaman mengelola <strong>500+ staf di 26 negara</strong>, membangun arsitektur otomasi HR Technology deterministik (efisiensi <strong>30%–95%</strong>), memimpin <strong>rekrutmen presisi berbasis probing kompetensi</strong> (berbekal jam terbang sebagai Career Coach bagi <strong>1.150+ talenta</strong>) &amp; <strong>Employer Branding</strong> terbukti, serta memegang lisensi <strong>Certified Instructor (CI) BNSP Level 4</strong>.
+                Praktisi People &amp; Culture dan L&amp;D dengan pengalaman mengelola <strong>500+ staf di 26 negara</strong>, membangun <strong>implementasi AI nyata ke bisnis &amp; sistem HR</strong> (aplikasi SaaS, AI Helpdesk, video &amp; content engine, serta efisiensi kerja <strong>30%–95%</strong>), memimpin <strong>rekrutmen presisi &amp; Employer Branding</strong> terbukti, serta memegang lisensi <strong>Certified Instructor (CI) BNSP Level 4</strong>.
               </span>
               <span class="lang lang-en">
-                People &amp; Culture and L&amp;D practitioner experienced in managing <strong>500+ staff across 26 countries</strong>, architecting deterministic HR Technology automations (<strong>30%–95%</strong> efficiency gains), leading <strong>precision competency-probing recruitment</strong> (backed by mentoring <strong>1,150+ talents</strong> as a Career Coach) &amp; proven <strong>Employer Branding</strong>, and holding official <strong>BNSP Level 4 Certified Instructor (CI)</strong> credentials.
+                People &amp; Culture and L&amp;D practitioner experienced in managing <strong>500+ staff across 26 countries</strong>, shipping <strong>real business AI implementations &amp; HR systems</strong> (live SaaS apps, AI Helpdesk, video/content pipelines, cutting admin load by <strong>30%–95%</strong>), leading <strong>precision hiring &amp; Employer Branding</strong>, and holding official <strong>BNSP Level 4 Certified Instructor (CI)</strong> credentials.
               </span>
             </p>
 
@@ -1668,33 +1721,33 @@
       <div class="max-w-[1180px] mx-auto px-5 sm:px-6 lg:px-8">
 
         <!-- Section Header -->
-        <div class="max-w-3xl mb-16" data-aos="fade-up">
-          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-blue-600/20 border border-blue-500/30 text-xs font-bold uppercase tracking-wider text-blue-400 font-display mb-3">
+        <div class="max-w-3xl mb-12" data-aos="fade-up">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-gold/15 border border-gold/30 text-xs font-bold uppercase tracking-wider text-goldLight font-display mb-3">
             <i class="fa-solid fa-microchip"></i>
-            <span class="lang lang-id">HR Technology Lab • Simulasi &amp; Arsitektur Teknis</span>
-            <span class="lang lang-en">HR Technology Lab • Architecture &amp; Live Simulators</span>
+            <span class="lang lang-id">AI Implementation Lab • Produk, Sistem HR &amp; Mesin Konten</span>
+            <span class="lang lang-en">AI Implementation Lab • Live Products, HR Systems &amp; Pipelines</span>
           </div>
           <h2 class="font-serif text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold text-white leading-[1.2] mb-4">
-            <span class="lang lang-id">Solusi Digital, Otomasi Alur Kerja & AI Enablement Nyata.</span>
-            <span class="lang lang-en">Digital Solutions, Workflow Automation & Proven AI Enablement.</span>
+            <span class="lang lang-id">Implementasi AI Nyata ke Bisnis, Produk &amp; Sistem HR.</span>
+            <span class="lang lang-en">Real-World AI Implementation for Business, Products &amp; HR Systems.</span>
           </h2>
           <p class="text-[15px] sm:text-base text-slate-300 leading-[1.65] max-w-prose font-sans">
             <span class="lang lang-id">
-              Dibangun oleh Mas Amdal di ekosistem Google Workspace &amp; Apps Script tanpa biaya langganan SaaS bulanan—mencakup HRIS &amp; Payroll 27-Sheet (PPh 21 TER PP 58/2023 &amp; 33 audit rules), Recruitment Hub 10-Modul, EVP Diagnostic, Salary Benchmark 26 Negara, People Ops Asana Automation, dan HR Chat Assistant AI.
+              Bukan sekadar prompt dasar—Nugroho Amdal (Mas Amdal) merancang dan menjalankan implementasi AI siap produksi untuk bisnis: mulai dari aplikasi SaaS karier &amp; wawancara suara real-time (CareerCoach AI), riset perusahaan &amp; generator dokumen otomatis, mesin produksi video/klip &amp; visual brand konsisten, hingga sistem HRIS 27-Sheet dan People Ops lintas 26 negara.
             </span>
             <span class="lang lang-en">
-              Engineered by Nugroho Amdal on Google Workspace &amp; Apps Script with zero recurring SaaS fees—spanning a 27-Sheet HRIS &amp; Payroll Engine (PPh 21 TER PP 58/2023 &amp; 33 audit rules), 10-Module Recruitment Hub, EVP Diagnostic, 26-Country Salary Benchmark, People Ops Asana Automation, and AI HR Chat Assistant.
+              Beyond basic prompts—Nugroho Amdal designs and ships production AI implementations for business: spanning a live Career SaaS with real-time voice interview coaching (CareerCoach AI), automated company research &amp; document engines, programmatic AI video/clip &amp; identity-locked visual pipelines, plus a 27-Sheet HRIS and 26-country People Ops stack.
             </span>
           </p>
         </div>
 
-        <!-- 6-System Interactive Expandable Badges Hub (All 6 Systems Visible at a Glance) -->
+        <!-- 9-System Interactive Expandable Apple-Glass Cards -->
         <div class="mb-8" data-aos="fade-up">
-          <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
-            <span class="text-xs font-display font-bold uppercase tracking-wider text-gold">
-              <i class="fa-solid fa-layer-group mr-1.5"></i>
-              <span class="lang lang-id">6 Flagship HR Tech &amp; Automation Systems — Klik Badge untuk Melihat Detail</span>
-              <span class="lang lang-en">6 Flagship HR Tech &amp; Automation Systems — Click Any Badge to Expand Details</span>
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+            <span class="text-xs font-display font-bold uppercase tracking-wider text-goldLight inline-flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-goldLight" aria-hidden="true"></span>
+              <span class="lang lang-id">9 Implementasi AI &amp; Sistem Bisnis — Klik Kartu untuk Melihat Detail &amp; Hasilnya</span>
+              <span class="lang lang-en">9 Business AI &amp; System Implementations — Click Any Card to View Details &amp; Proof</span>
             </span>
             <span class="text-[11px] text-slate-400 font-sans">
               <span class="lang lang-id">Tersedia untuk Implementasi &amp; Kustomisasi Klien B2B</span>
@@ -1702,83 +1755,143 @@
             </span>
           </div>
 
-          <div id="hr-lab-badges" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" role="tablist">
-            <button type="button" data-hr-lab-badge="lab-hris" aria-expanded="false"
-              class="hr-lab-badge group text-left px-4 py-3.5 rounded-2xl bg-slate-900/80 border border-white/10 hover:border-gold/60 transition-all flex items-center justify-between gap-3 cursor-pointer">
+          <div id="hr-lab-badges" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5" role="tablist">
+            <button type="button" data-hr-lab-badge="lab-hris" aria-expanded="false" style="--badge-idx:0"
+              class="hr-lab-badge group text-left px-4 py-4 rounded-2xl flex items-center justify-between gap-3 cursor-pointer">
               <div class="flex items-center gap-3 min-w-0">
-                <span class="w-8 h-8 rounded-xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center text-xs font-bold shrink-0">01</span>
+                <span class="w-8 h-8 rounded-xl bg-gold/15 border border-gold/30 text-goldLight flex items-center justify-center text-xs font-bold shrink-0">01</span>
                 <div class="min-w-0">
                   <div class="text-xs sm:text-[13px] font-display font-bold text-white truncate">HRIS &amp; Payroll 27-Sheet</div>
-                  <div class="text-[11px] text-slate-400 truncate">PPh 21 TER • BPJS • 33 Audit Rules</div>
+                  <div class="text-[11px] text-slate-300 truncate">PPh 21 TER • BPJS • 33 Audit Rules</div>
                 </div>
               </div>
-              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-hover:text-gold transition-transform shrink-0"></i>
+              <span class="shrink-0 inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-display font-semibold text-goldLight group-hover:bg-gold/20 group-hover:border-gold/40 transition-colors">
+                <span data-badge-cta-id class="lang lang-id">Detail</span><span data-badge-cta-en class="lang lang-en">Open</span>
+                <i class="fa-solid fa-chevron-down text-[9px] badge-chevron-nudge transition-transform duration-200" aria-hidden="true"></i>
+              </span>
             </button>
 
-            <button type="button" data-hr-lab-badge="lab-recruitment" aria-expanded="false"
-              class="hr-lab-badge group text-left px-4 py-3.5 rounded-2xl bg-slate-900/80 border border-white/10 hover:border-gold/60 transition-all flex items-center justify-between gap-3 cursor-pointer">
+            <button type="button" data-hr-lab-badge="lab-recruitment" aria-expanded="false" style="--badge-idx:1"
+              class="hr-lab-badge group text-left px-4 py-4 rounded-2xl flex items-center justify-between gap-3 cursor-pointer">
               <div class="flex items-center gap-3 min-w-0">
-                <span class="w-8 h-8 rounded-xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center text-xs font-bold shrink-0">02</span>
+                <span class="w-8 h-8 rounded-xl bg-gold/15 border border-gold/30 text-goldLight flex items-center justify-center text-xs font-bold shrink-0">02</span>
                 <div class="min-w-0">
                   <div class="text-xs sm:text-[13px] font-display font-bold text-white truncate">Recruitment &amp; MPP Hub</div>
-                  <div class="text-[11px] text-slate-400 truncate">10-Module ATS • Working-Day SLA</div>
+                  <div class="text-[11px] text-slate-300 truncate">10-Module ATS • Working-Day SLA</div>
                 </div>
               </div>
-              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-hover:text-gold transition-transform shrink-0"></i>
+              <span class="shrink-0 inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-display font-semibold text-goldLight group-hover:bg-gold/20 group-hover:border-gold/40 transition-colors">
+                <span data-badge-cta-id class="lang lang-id">Detail</span><span data-badge-cta-en class="lang lang-en">Open</span>
+                <i class="fa-solid fa-chevron-down text-[9px] badge-chevron-nudge transition-transform duration-200" aria-hidden="true"></i>
+              </span>
             </button>
 
-            <button type="button" data-hr-lab-badge="lab-evp" aria-expanded="false"
-              class="hr-lab-badge group text-left px-4 py-3.5 rounded-2xl bg-slate-900/80 border border-white/10 hover:border-gold/60 transition-all flex items-center justify-between gap-3 cursor-pointer">
+            <button type="button" data-hr-lab-badge="lab-evp" aria-expanded="false" style="--badge-idx:2"
+              class="hr-lab-badge group text-left px-4 py-4 rounded-2xl flex items-center justify-between gap-3 cursor-pointer">
               <div class="flex items-center gap-3 min-w-0">
-                <span class="w-8 h-8 rounded-xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center text-xs font-bold shrink-0">03</span>
+                <span class="w-8 h-8 rounded-xl bg-gold/15 border border-gold/30 text-goldLight flex items-center justify-center text-xs font-bold shrink-0">03</span>
                 <div class="min-w-0">
                   <div class="text-xs sm:text-[13px] font-display font-bold text-white truncate">EVP &amp; Culture Diagnostic</div>
-                  <div class="text-[11px] text-slate-400 truncate">Credibility Gap • 90-Day Impact</div>
+                  <div class="text-[11px] text-slate-300 truncate">Credibility Gap • 90-Day Impact</div>
                 </div>
               </div>
-              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-hover:text-gold transition-transform shrink-0"></i>
+              <span class="shrink-0 inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-display font-semibold text-goldLight group-hover:bg-gold/20 group-hover:border-gold/40 transition-colors">
+                <span data-badge-cta-id class="lang lang-id">Detail</span><span data-badge-cta-en class="lang lang-en">Open</span>
+                <i class="fa-solid fa-chevron-down text-[9px] badge-chevron-nudge transition-transform duration-200" aria-hidden="true"></i>
+              </span>
             </button>
 
-            <button type="button" data-hr-lab-badge="lab-chat" aria-expanded="false"
-              class="hr-lab-badge group text-left px-4 py-3.5 rounded-2xl bg-slate-900/80 border border-white/10 hover:border-gold/60 transition-all flex items-center justify-between gap-3 cursor-pointer">
+            <button type="button" data-hr-lab-badge="lab-chat" aria-expanded="false" style="--badge-idx:3"
+              class="hr-lab-badge group text-left px-4 py-4 rounded-2xl flex items-center justify-between gap-3 cursor-pointer">
               <div class="flex items-center gap-3 min-w-0">
-                <span class="w-8 h-8 rounded-xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center text-xs font-bold shrink-0">04</span>
+                <span class="w-8 h-8 rounded-xl bg-gold/15 border border-gold/30 text-goldLight flex items-center justify-center text-xs font-bold shrink-0">04</span>
                 <div class="min-w-0">
                   <div class="text-xs sm:text-[13px] font-display font-bold text-white truncate">HR Chat Assistant &amp; SOP</div>
-                  <div class="text-[11px] text-slate-400 truncate">Anti-Burnout Owner &amp; Onboarding AI</div>
+                  <div class="text-[11px] text-slate-300 truncate">3-Tier RBAC • 24/7 Onboarding AI</div>
                 </div>
               </div>
-              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-hover:text-gold transition-transform shrink-0"></i>
+              <span class="shrink-0 inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-display font-semibold text-goldLight group-hover:bg-gold/20 group-hover:border-gold/40 transition-colors">
+                <span data-badge-cta-id class="lang lang-id">Detail</span><span data-badge-cta-en class="lang lang-en">Open</span>
+                <i class="fa-solid fa-chevron-down text-[9px] badge-chevron-nudge transition-transform duration-200" aria-hidden="true"></i>
+              </span>
             </button>
 
-            <button type="button" data-hr-lab-badge="lab-salary-benchmark" aria-expanded="false"
-              class="hr-lab-badge group text-left px-4 py-3.5 rounded-2xl bg-slate-900/80 border border-gold/40 hover:border-gold transition-all flex items-center justify-between gap-3 cursor-pointer">
+            <button type="button" data-hr-lab-badge="lab-salary-benchmark" aria-expanded="false" style="--badge-idx:4"
+              class="hr-lab-badge group text-left px-4 py-4 rounded-2xl flex items-center justify-between gap-3 cursor-pointer">
               <div class="flex items-center gap-3 min-w-0">
-                <span class="w-8 h-8 rounded-xl bg-gold/20 border border-gold/40 text-gold flex items-center justify-center text-xs font-bold shrink-0">05</span>
+                <span class="w-8 h-8 rounded-xl bg-gold/15 border border-gold/30 text-goldLight flex items-center justify-center text-xs font-bold shrink-0">05</span>
                 <div class="min-w-0">
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-xs sm:text-[13px] font-display font-bold text-white truncate">26-Country Salary + AI</span>
-                    <span class="px-1.5 py-0.5 rounded bg-gold/20 text-gold text-[9px] font-bold uppercase shrink-0">NEW</span>
-                  </div>
-                  <div class="text-[11px] text-slate-400 truncate">Local Currency → USD • AI Chat</div>
+                  <div class="text-xs sm:text-[13px] font-display font-bold text-white truncate">26-Country Salary + AI</div>
+                  <div class="text-[11px] text-slate-300 truncate">Local Currency → USD • AI Chat</div>
                 </div>
               </div>
-              <i class="fa-solid fa-chevron-down text-xs text-gold transition-transform shrink-0"></i>
+              <span class="shrink-0 inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-display font-semibold text-goldLight group-hover:bg-gold/20 group-hover:border-gold/40 transition-colors">
+                <span data-badge-cta-id class="lang lang-id">Detail</span><span data-badge-cta-en class="lang lang-en">Open</span>
+                <i class="fa-solid fa-chevron-down text-[9px] badge-chevron-nudge transition-transform duration-200" aria-hidden="true"></i>
+              </span>
             </button>
 
-            <button type="button" data-hr-lab-badge="lab-people-ops" aria-expanded="false"
-              class="hr-lab-badge group text-left px-4 py-3.5 rounded-2xl bg-slate-900/80 border border-gold/40 hover:border-gold transition-all flex items-center justify-between gap-3 cursor-pointer">
+            <button type="button" data-hr-lab-badge="lab-people-ops" aria-expanded="false" style="--badge-idx:5"
+              class="hr-lab-badge group text-left px-4 py-4 rounded-2xl flex items-center justify-between gap-3 cursor-pointer">
               <div class="flex items-center gap-3 min-w-0">
-                <span class="w-8 h-8 rounded-xl bg-gold/20 border border-gold/40 text-gold flex items-center justify-center text-xs font-bold shrink-0">06</span>
+                <span class="w-8 h-8 rounded-xl bg-gold/15 border border-gold/30 text-goldLight flex items-center justify-center text-xs font-bold shrink-0">06</span>
                 <div class="min-w-0">
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-xs sm:text-[13px] font-display font-bold text-white truncate">People Ops → Asana API</span>
-                    <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold uppercase shrink-0">NEW</span>
-                  </div>
-                  <div class="text-[11px] text-slate-400 truncate">12 Triggers • 0 Min Manual Check</div>
+                  <div class="text-xs sm:text-[13px] font-display font-bold text-white truncate">People Ops → Asana API</div>
+                  <div class="text-[11px] text-slate-300 truncate">12 Triggers • 0 Min Manual Check</div>
                 </div>
               </div>
-              <i class="fa-solid fa-chevron-down text-xs text-gold transition-transform shrink-0"></i>
+              <span class="shrink-0 inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-display font-semibold text-goldLight group-hover:bg-gold/20 group-hover:border-gold/40 transition-colors">
+                <span data-badge-cta-id class="lang lang-id">Detail</span><span data-badge-cta-en class="lang lang-en">Open</span>
+                <i class="fa-solid fa-chevron-down text-[9px] badge-chevron-nudge transition-transform duration-200" aria-hidden="true"></i>
+              </span>
+            </button>
+
+            <button type="button" data-hr-lab-badge="lab-careercoach-ai" aria-expanded="false" style="--badge-idx:6"
+              class="hr-lab-badge group text-left px-4 py-4 rounded-2xl border-gold/35 flex items-center justify-between gap-3 cursor-pointer">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-8 h-8 rounded-xl bg-gold/20 border border-gold/40 text-goldLight flex items-center justify-center text-xs font-bold shrink-0">07</span>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs sm:text-[13px] font-display font-bold text-white truncate">CareerCoach AI SaaS</span>
+                    <span class="px-1.5 py-0.5 rounded bg-gold/20 text-goldLight text-[9px] font-bold uppercase shrink-0">LIVE</span>
+                  </div>
+                  <div class="text-[11px] text-slate-300 truncate">React + Gemini • Voice Interview UI</div>
+                </div>
+              </div>
+              <span class="shrink-0 inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-gold/15 border border-gold/35 text-[10px] font-display font-semibold text-goldLight group-hover:bg-gold/25 transition-colors">
+                <span data-badge-cta-id class="lang lang-id">Detail</span><span data-badge-cta-en class="lang lang-en">Open</span>
+                <i class="fa-solid fa-chevron-down text-[9px] badge-chevron-nudge transition-transform duration-200" aria-hidden="true"></i>
+              </span>
+            </button>
+
+            <button type="button" data-hr-lab-badge="lab-ai-job-publish" aria-expanded="false" style="--badge-idx:7"
+              class="hr-lab-badge group text-left px-4 py-4 rounded-2xl border-gold/35 flex items-center justify-between gap-3 cursor-pointer">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-8 h-8 rounded-xl bg-gold/20 border border-gold/40 text-goldLight flex items-center justify-center text-xs font-bold shrink-0">08</span>
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-[13px] font-display font-bold text-white truncate">AI Research &amp; Auto-Publish</div>
+                  <div class="text-[11px] text-slate-300 truncate">Next.js 15 • GEO IndexNow • Amel</div>
+                </div>
+              </div>
+              <span class="shrink-0 inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-gold/15 border border-gold/35 text-[10px] font-display font-semibold text-goldLight group-hover:bg-gold/25 transition-colors">
+                <span data-badge-cta-id class="lang lang-id">Detail</span><span data-badge-cta-en class="lang lang-en">Open</span>
+                <i class="fa-solid fa-chevron-down text-[9px] badge-chevron-nudge transition-transform duration-200" aria-hidden="true"></i>
+              </span>
+            </button>
+
+            <button type="button" data-hr-lab-badge="lab-ai-media-studio" aria-expanded="false" style="--badge-idx:8"
+              class="hr-lab-badge group text-left px-4 py-4 rounded-2xl border-gold/35 flex items-center justify-between gap-3 cursor-pointer">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-8 h-8 rounded-xl bg-gold/20 border border-gold/40 text-goldLight flex items-center justify-center text-xs font-bold shrink-0">09</span>
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-[13px] font-display font-bold text-white truncate">AI Video &amp; Brand Visual Lab</div>
+                  <div class="text-[11px] text-slate-300 truncate">Supoclip • Remotion • Identity-Pack</div>
+                </div>
+              </div>
+              <span class="shrink-0 inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-gold/15 border border-gold/35 text-[10px] font-display font-semibold text-goldLight group-hover:bg-gold/25 transition-colors">
+                <span data-badge-cta-id class="lang lang-id">Detail</span><span data-badge-cta-en class="lang lang-en">Open</span>
+                <i class="fa-solid fa-chevron-down text-[9px] badge-chevron-nudge transition-transform duration-200" aria-hidden="true"></i>
+              </span>
             </button>
           </div>
         </div>
@@ -2457,6 +2570,96 @@
             </div>
           </div>
 
+          <!-- Panel 07: CareerCoach AI SaaS + Real-Time Voice Interview -->
+          <div id="lab-careercoach-ai" data-hr-lab-panel class="hidden col-span-1 md:col-span-2 glass-card p-7 sm:p-9 rounded-3xl border border-gold/40 relative overflow-hidden flex-col justify-between scroll-mt-24">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-gold/15 border border-gold/35 text-goldLight font-display uppercase tracking-wider">07 • Live AI Career SaaS</span>
+              <span class="text-xs text-slate-300 font-sans">React 19 • Vite • Gemini API • PDF.js • Google Auth</span>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mb-2">
+              <span class="lang lang-id">CareerCoach AI SaaS &amp; Simulasi Interview Suara Real-Time</span>
+              <span class="lang lang-en">CareerCoach AI SaaS &amp; Real-Time Voice Interview Simulator</span>
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-5 max-w-3xl">
+              <span class="lang lang-id">Aplikasi web produksi (<code class="text-goldLight">talentup-app</code>) yang menerjemahkan metode rekrutmen HR Global Mas Amdal menjadi alur AI terstruktur: analisis kepribadian &amp; gaya kerja, deteksi lowongan bodong (*scam*), perbaikan CV ATS, hingga latihan wawancara suara real-time sesuai industri target.</span>
+              <span class="lang lang-en">Production web app (<code class="text-goldLight">talentup-app</code>) turning Nugroho Amdal’s Global HR methodology into deterministic AI workflows: work-style profiling, job-fit &amp; scam detection, ATS CV optimization, and real-time industry voice interview practice.</span>
+            </p>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+              <button type="button" onclick="openLightbox('assets/ai-showcase/cc-01-analysis.webp', 'Job Style &amp; Career Analysis', 'Analisis gaya kerja &amp; arah karier terstruktur')" class="group text-left rounded-2xl overflow-hidden border border-white/10 hover:border-gold/50 transition-all bg-slate-950/60 cursor-pointer">
+                <img src="assets/ai-showcase/cc-01-analysis.webp" alt="CareerCoach AI Job Style Analysis" loading="lazy" class="w-full h-28 object-cover object-top group-hover:scale-[1.03] transition-transform">
+                <div class="p-2.5 text-[11px] font-medium text-slate-200 truncate">1. Career &amp; Style Fit</div>
+              </button>
+              <button type="button" onclick="openLightbox('assets/ai-showcase/cc-02-jobfit-scam.webp', 'Job Fit &amp; Scam Detector', 'Deteksi kecocokan loker &amp; penyaring loker bodong')" class="group text-left rounded-2xl overflow-hidden border border-white/10 hover:border-gold/50 transition-all bg-slate-950/60 cursor-pointer">
+                <img src="assets/ai-showcase/cc-02-jobfit-scam.webp" alt="CareerCoach AI Job Fit and Scam Detector" loading="lazy" class="w-full h-28 object-cover object-top group-hover:scale-[1.03] transition-transform">
+                <div class="p-2.5 text-[11px] font-medium text-slate-200 truncate">2. Job Fit &amp; Scam Check</div>
+              </button>
+              <button type="button" onclick="openLightbox('assets/ai-showcase/cc-03-cv-audit.webp', 'ATS CV Repair &amp; Skill Match', 'Bedah CV ATS detail sesuai skill terbaru')" class="group text-left rounded-2xl overflow-hidden border border-white/10 hover:border-gold/50 transition-all bg-slate-950/60 cursor-pointer">
+                <img src="assets/ai-showcase/cc-03-cv-audit.webp" alt="CareerCoach AI ATS CV Audit" loading="lazy" class="w-full h-28 object-cover object-top group-hover:scale-[1.03] transition-transform">
+                <div class="p-2.5 text-[11px] font-medium text-slate-200 truncate">3. ATS CV Audit</div>
+              </button>
+              <button type="button" onclick="openLightbox('assets/ai-showcase/cc-04-voice-interview.webp', 'Real-Time Voice Interview', 'Simulasi interview suara real-time berbasis industri target')" class="group text-left rounded-2xl overflow-hidden border border-white/10 hover:border-gold/50 transition-all bg-slate-950/60 cursor-pointer">
+                <img src="assets/ai-showcase/cc-04-voice-interview.webp" alt="CareerCoach AI Real-Time Voice Interview" loading="lazy" class="w-full h-28 object-cover object-top group-hover:scale-[1.03] transition-transform">
+                <div class="p-2.5 text-[11px] font-medium text-slate-200 truncate">4. Live Voice Interview</div>
+              </button>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex flex-wrap gap-3">
+              <a href="/careercoachai/" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D6B26E] to-[#E5C583] text-[#070B12] font-display font-bold text-xs sm:text-sm">
+                <span class="lang lang-id">Lihat Halaman CareerCoach AI ➔</span><span class="lang lang-en">View CareerCoach AI Page ➔</span>
+              </a>
+              <a href="https://careerclarity-app.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-100 font-display font-semibold text-xs sm:text-sm">
+                <span class="lang lang-id">Buka Web App Live ↗</span><span class="lang lang-en">Open Live Web App ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Panel 08: AI Research, Document Engine & GEO Auto-Publisher -->
+          <div id="lab-ai-job-publish" data-hr-lab-panel class="hidden col-span-1 md:col-span-2 glass-card p-7 sm:p-9 rounded-3xl border border-gold/40 relative overflow-hidden flex-col justify-between scroll-mt-24">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-gold/15 border border-gold/35 text-goldLight font-display uppercase tracking-wider">08 • AI Workflow &amp; Publishing Engine</span>
+              <span class="text-xs text-slate-300 font-sans">Next.js 15 • Node.js • Git Tree API • IndexNow • Vercel</span>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mb-2">
+              <span class="lang lang-id">Mesin Riset Bisnis, Generator Dokumen &amp; Auto-Publisher GEO</span>
+              <span class="lang lang-en">AI Research, Document Engine &amp; Automated GEO Publishing Pipeline</span>
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-5 max-w-3xl">
+              <span class="lang lang-id">Gabungan tiga sistem produksi: <strong class="text-white">Job &amp; Company Research Engine</strong> (<code class="text-goldLight">talentapply-app</code> Next.js 15 + generator dokumen <code class="text-goldLight">.docx</code> otomatis), <strong class="text-white">Asisten AI Konsultatif Amel</strong> (Vercel Serverless + routing WhatsApp 2-jalur), serta <strong class="text-white">Auto-Publisher GEO</strong> yang menerbitkan artikel + JSON-LD + <code class="text-goldLight">llms.txt</code> dalam 1 commit atomik dan langsung ping <strong class="text-white">IndexNow</strong> agar cepat terbaca AI Search.</span>
+              <span class="lang lang-en">Combining three production systems: a <strong class="text-white">Company Research &amp; Document Engine</strong> (<code class="text-goldLight">talentapply-app</code> Next.js 15 + automated <code class="text-goldLight">.docx</code> generation), <strong class="text-white">Amel Conversational Agent</strong> (Vercel Serverless + 2-number WA routing), and an <strong class="text-white">Atomic GEO Auto-Publisher</strong> that ships articles, JSON-LD, and <code class="text-goldLight">llms.txt</code> in one commit with automatic <strong class="text-white">IndexNow</strong> indexing.</span>
+            </p>
+            <div class="pt-4 border-t border-white/10 flex flex-wrap gap-3">
+              <a href="/articles/" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D6B26E] to-[#E5C583] text-[#070B12] font-display font-bold text-xs sm:text-sm">
+                <span class="lang lang-id">Lihat Artikel Hasil Auto-Publisher ➔</span><span class="lang lang-en">View Auto-Published Articles ➔</span>
+              </a>
+              <button type="button" onclick="window.openAmdalAssistant ? window.openAmdalAssistant('Halo Amel, saya tertarik mendiskusikan implementasi AI Workflow & Auto-Publisher untuk bisnis kami.') : null" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-100 font-display font-semibold text-xs sm:text-sm cursor-pointer">
+                <span class="lang lang-id">Uji Langsung Asisten AI Amel</span><span class="lang lang-en">Test Amel AI Assistant Live</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel 09: AI Video Clipper, Beat Director & Identity-Locked Visual Studio -->
+          <div id="lab-ai-media-studio" data-hr-lab-panel class="hidden col-span-1 md:col-span-2 glass-card p-7 sm:p-9 rounded-3xl border border-gold/40 relative overflow-hidden flex-col justify-between scroll-mt-24">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-gold/15 border border-gold/35 text-goldLight font-display uppercase tracking-wider">09 • Programmatic AI Media &amp; Brand Pipeline</span>
+              <span class="text-xs text-slate-300 font-sans">FastAPI • Redis/Arq • Remotion 4 • HyperFrames • Python/Pillow • FFmpeg</span>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mb-2">
+              <span class="lang lang-id">Pipeline Produksi Video Iklan AI, Clipper &amp; Brand Visual Konsisten</span>
+              <span class="lang lang-en">Programmatic AI Video Clipper, Beat Director &amp; Identity-Locked Visual Studio</span>
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-5 max-w-3xl">
+              <span class="lang lang-id">Implementasi AI di sisi produksi konten &amp; pemasaran bisnis: <strong class="text-white">Supoclip</strong> (FastAPI, Next.js, Redis/Arq, Postgres, MCP &amp; FFmpeg untuk memotong webinar/podcast menjadi klip vertikal bercaption otomatis), <strong class="text-white">Remotion AI Beat Director &amp; HyperFrames</strong> (mengubah naskah menjadi iklan 9:16 berirama 2–3.5 detik/beat secara terprogram), serta <strong class="text-white">Identity-Pack</strong> (Python/Pillow + Nano Banana dengan aturan ketat pengunci konsistensi wajah/produk tanpa efek generik AI).</span>
+              <span class="lang lang-en">Production AI for content &amp; marketing velocity: <strong class="text-white">Supoclip</strong> (FastAPI, Next.js, Redis/Arq, Postgres, MCP &amp; FFmpeg turning long sessions into vertical captioned clips), <strong class="text-white">Remotion AI Beat Director &amp; HyperFrames</strong> (script-to-9:16 ad motion compiler), and <strong class="text-white">Identity-Pack</strong> (Python/Pillow + Nano Banana enforcing strict face/product lock with zero AI-slop artifacts).</span>
+            </p>
+            <div class="pt-4 border-t border-white/10 flex flex-wrap gap-3">
+              <a href="https://youtube.com/@talentupid" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D6B26E] to-[#E5C583] text-[#070B12] font-display font-bold text-xs sm:text-sm">
+                <span class="lang lang-id">Lihat Output Konten di YouTube ↗</span><span class="lang lang-en">Watch Output on YouTube ↗</span>
+              </a>
+              <button type="button" onclick="window.openAmdalAssistant ? window.openAmdalAssistant('Halo Amel, saya ingin tanya soal implementasi AI Video & Content Pipeline untuk tim marketing kami.') : null" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-100 font-display font-semibold text-xs sm:text-sm cursor-pointer">
+                <span class="lang lang-id">Diskusi Implementasi AI Bisnis</span><span class="lang lang-en">Discuss Business AI Setup</span>
+              </button>
+            </div>
+          </div>
+
           <script>
             (function () {
               const badges = document.querySelectorAll('[data-hr-lab-badge]');
@@ -2466,22 +2669,30 @@
                 if (!target) return;
                 const isCurrentlyOpen = !target.classList.contains('hidden');
                 const shouldOpen = forceOpen ? true : !isCurrentlyOpen;
-                panels.forEach(p => { p.classList.add('hidden'); p.classList.remove('flex'); });
+                panels.forEach(p => { p.classList.add('hidden'); p.classList.remove('flex', 'hr-lab-panel-open'); });
                 badges.forEach(b => {
                   b.setAttribute('aria-expanded', 'false');
                   b.classList.remove('border-gold', 'bg-gold/10', 'ring-1', 'ring-gold/40');
                   const ic = b.querySelector('.fa-chevron-down');
                   if (ic) ic.style.transform = '';
+                  const cId = b.querySelector('[data-badge-cta-id]');
+                  const cEn = b.querySelector('[data-badge-cta-en]');
+                  if (cId) cId.textContent = 'Detail';
+                  if (cEn) cEn.textContent = 'Open';
                 });
                 if (shouldOpen) {
                   target.classList.remove('hidden');
-                  target.classList.add('flex');
+                  target.classList.add('flex', 'hr-lab-panel-open');
                   const activeBadge = document.querySelector(`[data-hr-lab-badge="${targetId}"]`);
                   if (activeBadge) {
                     activeBadge.setAttribute('aria-expanded', 'true');
                     activeBadge.classList.add('border-gold', 'bg-gold/10', 'ring-1', 'ring-gold/40');
                     const ic = activeBadge.querySelector('.fa-chevron-down');
                     if (ic) ic.style.transform = 'rotate(180deg)';
+                    const cId = activeBadge.querySelector('[data-badge-cta-id]');
+                    const cEn = activeBadge.querySelector('[data-badge-cta-en]');
+                    if (cId) cId.textContent = 'Tutup';
+                    if (cEn) cEn.textContent = 'Close';
                   }
                 }
               }
@@ -4417,37 +4628,37 @@
 
     <!-- ==================== SECTION 11: TALENT UP SPOTLIGHT ==================== -->
     <section id="talent-up" class="py-20 lg:py-24 bg-cardDark/40 border-t border-white/10 relative scroll-mt-24">
-      <div class="max-w-[1180px] mx-auto px-5 sm:px-6 lg:px-8">
-        <div class="glass-card p-8 sm:p-12 rounded-3xl border border-purple-500/35 bg-gradient-to-br from-slate-900/90 via-cardDark to-indigo-950/30 relative overflow-hidden" data-aos="fade-up">
+      <div class="max-w-[1180px] mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
+        <div class="glass-card p-8 sm:p-12 rounded-3xl border-gold/30 relative overflow-hidden" data-aos="fade-up">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-8 space-y-5">
-              <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-purple-500/20 border border-purple-500/30 text-xs font-bold uppercase tracking-wider text-purple-300 font-display">
+              <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-gold/15 border border-gold/30 text-xs font-bold uppercase tracking-wider text-goldLight font-display">
                 <i class="fa-solid fa-rocket"></i>
                 <span class="lang lang-id">Ekosistem Inisiatif Pendiri • Talent Up</span>
                 <span class="lang lang-en">Founder Ecosystem Spotlight • Talent Up</span>
               </div>
               <h2 class="font-serif text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold text-white leading-[1.2]">
-                <span class="lang lang-id">Talent Up: Akselerasi Karier &amp; Produk Otomasi Berbasis AI.</span>
-                <span class="lang lang-en">Talent Up: Career Acceleration &amp; AI-Enabled Product Ecosystem.</span>
+                <span class="lang lang-id">Talent Up: Akselerasi Karier &amp; Implementasi AI Nyata untuk Pencari Kerja.</span>
+                <span class="lang lang-en">Talent Up: Career Acceleration &amp; Real AI Implementation for Professionals.</span>
               </h2>
               <p class="text-[15px] sm:text-base text-slate-300 leading-[1.65] max-w-prose font-sans">
-                <span class="lang lang-id">Di luar mandat HR korporat dan advisory eksekutif, saya mendirikan <strong>Talent Up</strong> sebagai wadah pengembangan talenta dan laboratorium produk karier digital—membimbing <strong>1.150+ individu</strong>, melayani <strong>200+ peserta e-learning</strong>, serta menghadirkan aplikasi <strong>Career Coach AI</strong> (~100 pengguna aktif) dan prototipe <strong>Job Apply AI</strong>.</span>
-                <span class="lang lang-en">Alongside corporate HR leadership and executive advisory, I founded <strong>Talent Up</strong> as a career empowerment platform and digital product lab—mentoring <strong>1,150+ talents</strong>, serving <strong>200+ e-learning learners</strong>, and building the <strong>Career Coach AI</strong> web app (~100 active users) and <strong>Job Apply AI</strong> prototype.</span>
+                <span class="lang lang-id">Di luar mandat HR korporat dan training perusahaan, Nugroho Amdal (Mas Amdal) mendirikan <strong>Talent Up</strong> sebagai ekosistem pengembangan karier dan laboratorium implementasi AI—membimbing <strong>1.150+ individu</strong> (kenaikan panggilan interview dari 8% menjadi 42%), melayani <strong>200+ peserta e-learning</strong>, serta menghadirkan aplikasi <strong>CareerCoach AI</strong> dan layanan <strong>1-on-1 Career Coaching</strong>.</span>
+                <span class="lang lang-en">Alongside corporate HR leadership and training, Nugroho Amdal founded <strong>Talent Up</strong> as a career acceleration ecosystem and applied AI product lab—mentoring <strong>1,150+ professionals</strong> (lifting interview callback rates from 8% to 42%), serving <strong>200+ e-learning learners</strong>, and shipping the live <strong>CareerCoach AI</strong> web app plus <strong>1-on-1 Career Coaching</strong>.</span>
               </p>
               <div class="flex flex-wrap gap-3 pt-2">
-                <a href="careerdevelopment/" class="px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-display font-bold text-xs sm:text-sm inline-flex items-center space-x-2 shadow-lg transition-all transform hover:-translate-y-0.5">
+                <a href="careerdevelopment/" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#D6B26E] via-[#E5C583] to-[#C69E56] hover:from-[#E5C583] hover:to-[#D6B26E] text-[#070B12] font-display font-bold text-xs sm:text-sm inline-flex items-center space-x-2 shadow-lg transition-all transform hover:-translate-y-0.5">
                   <i class="fa-solid fa-graduation-cap"></i>
                   <span class="lang lang-id">Career Development Program ➔</span>
                   <span class="lang lang-en">Career Development Program ➔</span>
                 </a>
-                <a href="products.html#ai-tools-products" class="px-6 py-3.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-display font-semibold text-xs sm:text-sm inline-flex items-center space-x-2 shadow-lg transition-all transform hover:-translate-y-0.5">
-                  <i class="fa-solid fa-cubes"></i>
-                  <span class="lang lang-id">Jelajahi Produk &amp; Tools Talent Up ➔</span>
-                  <span class="lang lang-en">Explore Talent Up Products &amp; Tools ➔</span>
+                <a href="careercoachai/" class="px-6 py-3.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-goldLight border border-gold/35 font-display font-semibold text-xs sm:text-sm inline-flex items-center space-x-2 transition-all transform hover:-translate-y-0.5">
+                  <i class="fa-solid fa-microchip"></i>
+                  <span class="lang lang-id">Lihat CareerCoach AI ➔</span>
+                  <span class="lang lang-en">Explore CareerCoach AI ➔</span>
                 </a>
-                <a href="stories.html#story-talentup" class="px-6 py-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-white border border-white/15 font-display font-semibold text-xs sm:text-sm inline-flex items-center space-x-2 transition-all">
-                  <i class="fa-solid fa-book-open text-cyanCustom"></i>
-                  <span class="lang lang-id">Baca Kisah Gerakan Talent Up</span>
+                <a href="stories.html#story-talentup" class="px-6 py-3.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-200 hover:text-white border border-white/15 font-display font-semibold text-xs sm:text-sm inline-flex items-center space-x-2 transition-all">
+                  <i class="fa-solid fa-book-open text-gold"></i>
+                  <span class="lang lang-id">Baca Kisah Talent Up</span>
                   <span class="lang lang-en">Read Talent Up Story</span>
                 </a>
               </div>
@@ -4456,10 +4667,113 @@
               <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200/80 shadow-2xl w-48 h-48 flex items-center justify-center">
                 <img src="assets/logo-talentup.webp" alt="Logo Talent Up Indonesia" class="w-full h-full object-contain" width="1080" height="1080" loading="lazy" decoding="async">
               </div>
-              <div class="mt-4 text-center text-xs text-slate-400 font-display">
-                1,150+ Mentored • 200+ E-Learning • Career Coach AI
+              <div class="mt-4 text-center text-xs text-slate-300 font-display">
+                1,150+ Mentored • 200+ E-Learning • CareerCoach AI
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- Verified Alumni Proof: Video Testimonials + Real Chat Screenshots -->
+        <div class="glass-card p-6 sm:p-8 rounded-3xl" data-aos="fade-up">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-white leading-snug">
+                <span class="lang lang-id">Bukti Nyata Alumni: Video &amp; Chat Testimoni Asli</span>
+                <span class="lang lang-en">Verified Alumni Outcomes: Real Video &amp; Chat Proof</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-300 font-sans mt-1">
+                <span class="lang lang-id">Hanya sebagian sesi &amp; testimoni yang diizinkan klien untuk dipublikasikan; hasil lain dijaga kerahasiaannya. Klik tangkapan layar chat untuk memperbesar.</span>
+                <span class="lang lang-en">Only client-consented stories and sessions are published publicly; additional coaching outcomes remain confidential. Click any chat screenshot to zoom.</span>
+              </p>
+            </div>
+            <a href="https://youtube.com/@talentupid" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-gold/30 text-xs font-display font-semibold text-goldLight shrink-0 transition-colors">
+              <i class="fa-brands fa-youtube text-rose-400" aria-hidden="true"></i>
+              <span class="lang lang-id">Semua Video Coaching (@talentupid) ↗</span>
+              <span class="lang lang-en">All Coaching Videos (@talentupid) ↗</span>
+            </a>
+          </div>
+
+          <!-- 2 Click-to-Load Video Testimonials (0 KB initial iframe) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-7">
+            <div class="rounded-2xl overflow-hidden border border-white/10 bg-slate-950/60">
+              <div class="aspect-video w-full"
+                   data-yt-facade
+                   data-yt-id="-oqf20U85gs"
+                   data-yt-title-id="Testimoni Live Alumni Talent Up — Rata-Rata Dapat Kerja di Bawah 2 Bulan"
+                   data-yt-title-en="Live Alumni Testimonials — Landing Roles Under 2 Months"
+                   data-yt-badge-id="Video Alumni"
+                   data-yt-badge-en="Alumni Video"></div>
+              <div class="px-4 py-3 text-xs text-slate-200 font-sans">
+                <span class="lang lang-id"><strong class="text-goldLight">Alumni Career Development:</strong> Dari susah panggilan interview hingga lolos kerja dalam &lt;2 bulan.</span>
+                <span class="lang lang-en"><strong class="text-goldLight">Career Development Alumni:</strong> Moving from silent applications to job offers in under 2 months.</span>
+              </div>
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-white/10 bg-slate-950/60">
+              <div class="aspect-video w-full"
+                   data-yt-facade
+                   data-yt-id="o9I9-OQx9QI"
+                   data-yt-title-id="Testimoni User CareerCoach AI — Berasa Punya Career Coach 24 Jam"
+                   data-yt-title-en="CareerCoach AI User Review — Like Having a 24/7 Career Coach"
+                   data-yt-badge-id="Testimoni AI"
+                   data-yt-badge-en="AI Review"></div>
+              <div class="px-4 py-3 text-xs text-slate-200 font-sans">
+                <span class="lang lang-id"><strong class="text-goldLight">User CareerCoach AI:</strong> Pengalaman memakai tool AI bedah CV &amp; strategi interview 24 jam.</span>
+                <span class="lang lang-en"><strong class="text-goldLight">CareerCoach AI User:</strong> Hands-on experience using the 24/7 CV audit &amp; interview prep AI.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Verified Alumni Chat Screenshots (Click to Lightbox) -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <button type="button" onclick="openLightbox('assets/careerdevelopment/testi-sri-pertamina.webp', 'Sri — Fresh Graduate Lolos Pertamina', 'Setelah berkali-kali gagal apply di banyak perusahaan selama 4 bulan, tembus ke Pertamina.')"
+                    class="group text-left rounded-2xl overflow-hidden border border-white/10 hover:border-gold/50 transition-all bg-slate-950/60 cursor-pointer">
+              <img src="assets/careerdevelopment/testi-sri-pertamina.webp" alt="Testimoni chat alumni Sri lolos Pertamina" loading="lazy" class="w-full h-36 object-cover object-top group-hover:scale-[1.03] transition-transform">
+              <div class="p-3">
+                <div class="text-xs font-display font-bold text-white truncate">Sri → Pertamina</div>
+                <div class="text-[11px] text-slate-300 truncate">
+                  <span class="lang lang-id">Fresh Grad • Lolos BUMN</span>
+                  <span class="lang lang-en">Fresh Grad • BUMN Offer</span>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" onclick="openLightbox('assets/careerdevelopment/testi-arlinda.webp', 'Arlinda — Ibu 1 Anak Kembali Berkarier di Multinasional', 'Setelah lama career break mengurus anak, tembus perusahaan multinasional dengan kompensasi jauh lebih tinggi.')"
+                    class="group text-left rounded-2xl overflow-hidden border border-white/10 hover:border-gold/50 transition-all bg-slate-950/60 cursor-pointer">
+              <img src="assets/careerdevelopment/testi-arlinda.webp" alt="Testimoni chat alumni Arlinda tembus perusahaan multinasional" loading="lazy" class="w-full h-36 object-cover object-top group-hover:scale-[1.03] transition-transform">
+              <div class="p-3">
+                <div class="text-xs font-display font-bold text-white truncate">Arlinda → Multinasional</div>
+                <div class="text-[11px] text-slate-300 truncate">
+                  <span class="lang lang-id">Career Break • Gaji Naik</span>
+                  <span class="lang lang-en">Career Break • Multinational</span>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" onclick="openLightbox('assets/careerdevelopment/testi-dewi.webp', 'Dewi — Full-Time Remote dari Kampung Gaji Kota', 'Switch career dari kantoran Jakarta menjadi full-time remote dan lulus probation.')"
+                    class="group text-left rounded-2xl overflow-hidden border border-white/10 hover:border-gold/50 transition-all bg-slate-950/60 cursor-pointer">
+              <img src="assets/careerdevelopment/testi-dewi.webp" alt="Testimoni chat alumni Dewi dapat kerja remote full-time" loading="lazy" class="w-full h-36 object-cover object-top group-hover:scale-[1.03] transition-transform">
+              <div class="p-3">
+                <div class="text-xs font-display font-bold text-white truncate">Dewi → Full-Time Remote</div>
+                <div class="text-[11px] text-slate-300 truncate">
+                  <span class="lang lang-id">Remote dari Kampung</span>
+                  <span class="lang lang-en">Remote WFH Role</span>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" onclick="openLightbox('assets/careerdevelopment/testi-ardian.webp', 'Ardian — Switch Career ke Data Analyst', 'Setelah 3 tahun mencoba dan gagal, berhasil switch career dari Marketing ke Data Analyst.')"
+                    class="group text-left rounded-2xl overflow-hidden border border-white/10 hover:border-gold/50 transition-all bg-slate-950/60 cursor-pointer">
+              <img src="assets/careerdevelopment/testi-ardian.webp" alt="Testimoni chat alumni Ardian switch career ke Data Analyst" loading="lazy" class="w-full h-36 object-cover object-top group-hover:scale-[1.03] transition-transform">
+              <div class="p-3">
+                <div class="text-xs font-display font-bold text-white truncate">Ardian → Data Analyst</div>
+                <div class="text-[11px] text-slate-300 truncate">
+                  <span class="lang lang-id">Switch Career • ~6 Minggu</span>
+                  <span class="lang lang-en">Career Switch • ~6 Weeks</span>
+                </div>
+              </div>
+            </button>
           </div>
         </div>
       </div>
