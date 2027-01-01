@@ -469,33 +469,73 @@
         </span>
       </a>
 
-      <!-- Desktop Navigation Links (Unified 8 Items) -->
-      <nav class="hidden xl:flex items-center gap-3 xl:gap-4" aria-label="Primary Navigation">
-        <a href="/#about" onclick="handleNavClick(event, '/#about')" class="text-[13px] font-medium whitespace-nowrap text-gray-300 hover:text-white transition-colors duration-200 py-1">
-          <span class="lang lang-id">Profil</span><span class="lang lang-en">Profile</span>
-        </a>
-        <a href="/#case-studies" onclick="handleNavClick(event, '/#case-studies')" class="text-[13px] font-medium whitespace-nowrap text-gray-300 hover:text-white transition-colors duration-200 py-1">
-          <span class="lang lang-id">Studi Kasus</span><span class="lang lang-en">Case Studies</span>
-        </a>
-        <a href="/#experience" onclick="handleNavClick(event, '/#experience')" class="text-[13px] font-medium whitespace-nowrap text-gray-300 hover:text-white transition-colors duration-200 py-1">
-          <span class="lang lang-id">Rekam Jejak</span><span class="lang lang-en">Track Record</span>
-        </a>
-        <a href="/#hr-tech-lab" onclick="handleNavClick(event, '/#hr-tech-lab')" class="text-[13px] font-medium whitespace-nowrap text-gray-300 hover:text-white transition-colors duration-200 py-1">
-          <span class="lang lang-id">Lab HR &amp; AI</span><span class="lang lang-en">HR Tech Lab</span>
-        </a>
-        <a href="/#corporate-solutions" onclick="handleNavClick(event, '/#corporate-solutions')" class="text-[13px] font-medium whitespace-nowrap text-gray-300 hover:text-white transition-colors duration-200 py-1">
-          <span class="lang lang-id">Solusi Korporat</span><span class="lang lang-en">Corporate</span>
-        </a>
-        <a href="/#credentials" onclick="handleNavClick(event, '/#credentials')" class="text-[13px] font-medium whitespace-nowrap text-gray-300 hover:text-white transition-colors duration-200 py-1">
-          <span class="lang lang-id">Kredensial</span><span class="lang lang-en">Credentials</span>
-        </a>
-        <a href="products.html" onclick="handleNavClick(event, 'products.html')" class="text-[13px] font-medium whitespace-nowrap text-gray-300 hover:text-white transition-colors duration-200 py-1">
-          <span class="lang lang-id">Training &amp; Produk</span><span class="lang lang-en">Training &amp; Products</span>
-        </a>
-        <a href="stories.html" aria-current="page" onclick="handleNavClick(event, 'stories.html')" class="text-[13px] font-semibold whitespace-nowrap text-cyanCustom border-b-2 border-cyanCustom pb-0.5 transition-colors duration-200">
-          <span class="lang lang-id">Cerita &amp; Solusi</span><span class="lang lang-en">Stories</span>
-        </a>
-        <a href="/articles/" class="text-[13px] font-medium whitespace-nowrap text-gray-300 hover:text-white transition-colors duration-200 py-1">
+      <!-- Desktop Navigation Links (4 Grouped Menus — Click/Keyboard ARIA, Static SEO Links, Visible from lg 1024px) -->
+      <nav class="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Primary Navigation">
+        <!-- Group 1: Tentang -->
+        <div class="relative" data-nav-group>
+          <button type="button" onclick="toggleNavDropdown(event, 'menuAbout')" aria-expanded="false" aria-haspopup="true" aria-controls="menuAbout"
+                  class="px-3 py-2 rounded-lg text-[13px] font-medium whitespace-nowrap text-gray-200 hover:text-white hover:bg-white/[0.06] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+            <span class="lang lang-id">Tentang</span><span class="lang lang-en">About</span>
+            <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-200" data-nav-chevron aria-hidden="true"></i>
+          </button>
+          <div id="menuAbout" class="hidden absolute left-0 top-full mt-2 w-60 rounded-2xl bg-[#0D1424]/98 backdrop-blur-2xl border border-white/15 shadow-2xl p-2 z-50">
+            <a href="/#about" onclick="handleNavClick(event, '/#about')" class="block px-3.5 py-2.5 rounded-xl text-[13px] text-slate-200 hover:text-goldLight hover:bg-white/[0.06] transition-colors">
+              <span class="lang lang-id">Profil &amp; Keunggulan</span><span class="lang lang-en">Profile &amp; Strengths</span>
+            </a>
+            <a href="/#experience" onclick="handleNavClick(event, '/#experience')" class="block px-3.5 py-2.5 rounded-xl text-[13px] text-slate-200 hover:text-goldLight hover:bg-white/[0.06] transition-colors">
+              <span class="lang lang-id">Rekam Jejak Karir (26 Negara)</span><span class="lang lang-en">Career Track Record (26 Countries)</span>
+            </a>
+            <a href="/#credentials" onclick="handleNavClick(event, '/#credentials')" class="block px-3.5 py-2.5 rounded-xl text-[13px] text-slate-200 hover:text-goldLight hover:bg-white/[0.06] transition-colors">
+              <span class="lang lang-id">Kredensial &amp; BNSP Level 4</span><span class="lang lang-en">Credentials &amp; BNSP Level 4</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Group 2: Training & Program -->
+        <div class="relative" data-nav-group>
+          <button type="button" onclick="toggleNavDropdown(event, 'menuTraining')" aria-expanded="false" aria-haspopup="true" aria-controls="menuTraining"
+                  class="px-3 py-2 rounded-lg text-[13px] font-medium whitespace-nowrap text-gray-200 hover:text-white hover:bg-white/[0.06] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+            <span class="lang lang-id">Training &amp; Program</span><span class="lang lang-en">Training &amp; Programs</span>
+            <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-200" data-nav-chevron aria-hidden="true"></i>
+          </button>
+          <div id="menuTraining" class="hidden absolute left-0 top-full mt-2 w-64 rounded-2xl bg-[#0D1424]/98 backdrop-blur-2xl border border-white/15 shadow-2xl p-2 z-50">
+            <a href="/#corporate-solutions" onclick="handleNavClick(event, '/#corporate-solutions')" class="block px-3.5 py-2.5 rounded-xl text-[13px] text-slate-200 hover:text-goldLight hover:bg-white/[0.06] transition-colors">
+              <span class="lang lang-id">Corporate Training (Full-Cycle)</span><span class="lang lang-en">Corporate Training (Full-Cycle)</span>
+            </a>
+            <a href="products.html" onclick="handleNavClick(event, 'products.html')" class="block px-3.5 py-2.5 rounded-xl text-[13px] text-slate-200 hover:text-goldLight hover:bg-white/[0.06] transition-colors">
+              <span class="lang lang-id">Katalog Produk &amp; Layanan</span><span class="lang lang-en">Products &amp; Services Catalog</span>
+            </a>
+            <a href="/careerdevelopment/" class="block px-3.5 py-2.5 rounded-xl text-[13px] text-slate-200 hover:text-goldLight hover:bg-white/[0.06] transition-colors">
+              <span class="lang lang-id">Talent Up Bimbingan Karir</span><span class="lang lang-en">Talent Up Career Program</span>
+            </a>
+            <a href="/careercoachai/" class="block px-3.5 py-2.5 rounded-xl text-[13px] text-slate-200 hover:text-goldLight hover:bg-white/[0.06] transition-colors">
+              <span class="lang lang-id">CareerCoach AI</span><span class="lang lang-en">CareerCoach AI</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Group 3: Sistem & Bukti (Active Page Group) -->
+        <div class="relative" data-nav-group>
+          <button type="button" onclick="toggleNavDropdown(event, 'menuSystems')" aria-expanded="false" aria-haspopup="true" aria-controls="menuSystems"
+                  class="px-3 py-2 rounded-lg text-[13px] font-semibold whitespace-nowrap text-goldLight bg-gold/10 border border-gold/30 hover:bg-gold/15 transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+            <span class="lang lang-id">Sistem &amp; Bukti</span><span class="lang lang-en">Systems &amp; Proof</span>
+            <i class="fa-solid fa-chevron-down text-[10px] text-gold transition-transform duration-200" data-nav-chevron aria-hidden="true"></i>
+          </button>
+          <div id="menuSystems" class="hidden absolute left-0 top-full mt-2 w-60 rounded-2xl bg-[#0D1424]/98 backdrop-blur-2xl border border-white/15 shadow-2xl p-2 z-50">
+            <a href="/#hr-tech-lab" onclick="handleNavClick(event, '/#hr-tech-lab')" class="block px-3.5 py-2.5 rounded-xl text-[13px] text-slate-200 hover:text-goldLight hover:bg-white/[0.06] transition-colors">
+              <span class="lang lang-id">HR Tech &amp; AI Simulators</span><span class="lang lang-en">HR Tech &amp; AI Simulators</span>
+            </a>
+            <a href="stories.html" aria-current="page" onclick="handleNavClick(event, 'stories.html')" class="block px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-goldLight bg-gold/10 transition-colors">
+              <span class="lang lang-id">Studi Kasus &amp; Dampak</span><span class="lang lang-en">Case Studies &amp; Stories</span>
+            </a>
+            <a href="/bio/" class="block px-3.5 py-2.5 rounded-xl text-[13px] text-slate-200 hover:text-goldLight hover:bg-white/[0.06] transition-colors">
+              <span class="lang lang-id">Link-in-Bio Hub</span><span class="lang lang-en">Link-in-Bio Hub</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Direct Link: Artikel -->
+        <a href="/articles/" class="px-3 py-2 rounded-lg text-[13px] font-medium whitespace-nowrap text-gray-200 hover:text-white hover:bg-white/[0.06] transition-colors">
           <span class="lang lang-id">Artikel</span><span class="lang lang-en">Articles</span>
         </a>
       </nav>
@@ -517,18 +557,20 @@
           </div>
         </div>
 
-        <!-- Quick Contact CTA -->
+        <!-- Quick Contact Pill CTA (Unified Editorial Obsidian-Gold Style) -->
         <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20saya%20membaca%20studi%20kasus%20di%20website%20Anda." 
            target="_blank" rel="noopener noreferrer"
-           class="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-1.5 text-[13px] font-semibold font-display rounded-xl bg-blue-700 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg shadow-blue-600/25 transition-all transform hover:-translate-y-0.5">
-          <i class="fa-brands fa-whatsapp text-emerald-300 text-sm"></i>
+           class="hidden sm:inline-flex items-center gap-2 whitespace-nowrap pl-4 pr-1.5 py-1.5 text-[13px] font-bold font-display rounded-full bg-[#F8FAFC] hover:bg-[#F3DFB6] text-[#070B12] shadow-lg shadow-black/30 transition-all transform hover:-translate-y-0.5">
           <span class="lang lang-id">Hubungi</span>
-          <span class="lang lang-en">Contact</span>
+          <span class="lang lang-en">Get in touch</span>
+          <span class="w-6 h-6 rounded-full bg-[#D6B26E] text-[#070B12] flex items-center justify-center text-[11px]">
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </span>
         </a>
 
         <!-- Mobile Menu Toggle Button -->
         <button id="mobileMenuBtn" type="button" onclick="toggleMobileMenu(event)"
-                class="xl:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 active:bg-white/20 focus:outline-none transition-all cursor-pointer touch-manipulation z-50"
+                class="lg:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 active:bg-white/20 focus:outline-none transition-all cursor-pointer touch-manipulation z-50"
                 aria-label="Toggle Navigation" aria-expanded="false" aria-controls="mobileMenu">
           <i id="mobileMenuIcon" class="fa-solid fa-bars text-xl pointer-events-none"></i>
         </button>
@@ -536,39 +578,57 @@
 
     </div>
 
-    <!-- Mobile Dropdown Navigation -->
-    <div id="mobileMenu" class="hidden xl:hidden bg-cardDark/98 backdrop-blur-2xl border-b border-white/10 px-5 py-4 space-y-1 max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain shadow-2xl transition-all duration-300 pointer-events-auto relative z-50">
-      <a href="/#about" class="block px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/80 rounded-lg transition-colors" onclick="handleNavClick(event, '/#about')">
-        <span class="lang lang-id">Profil Profesional</span><span class="lang lang-en">Professional Profile</span>
-      </a>
-      <a href="/#case-studies" class="block px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/80 rounded-lg transition-colors" onclick="handleNavClick(event, '/#case-studies')">
-        <span class="lang lang-id">Studi Kasus Bisnis</span><span class="lang lang-en">Featured Case Studies</span>
-      </a>
-      <a href="/#experience" class="block px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/80 rounded-lg transition-colors" onclick="handleNavClick(event, '/#experience')">
-        <span class="lang lang-id">Rekam Jejak Karir</span><span class="lang lang-en">Career Track Record</span>
-      </a>
-      <a href="/#hr-tech-lab" class="block px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/80 rounded-lg transition-colors" onclick="handleNavClick(event, '/#hr-tech-lab')">
-        <span class="lang lang-id">HR Technology Lab &amp; Simulasi</span><span class="lang lang-en">HR Tech Lab &amp; Simulators</span>
-      </a>
-      <a href="/#corporate-solutions" class="block px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/80 rounded-lg transition-colors" onclick="handleNavClick(event, '/#corporate-solutions')">
-        <span class="lang lang-id">Solusi Korporat &amp; Training</span><span class="lang lang-en">Corporate Solutions</span>
-      </a>
-      <a href="/#credentials" class="block px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/80 rounded-lg transition-colors" onclick="handleNavClick(event, '/#credentials')">
-        <span class="lang lang-id">Sertifikasi BNSP &amp; Dokumentasi</span><span class="lang lang-en">Credentials &amp; Gallery</span>
-      </a>
-      <a href="products.html" class="block px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/80 rounded-lg transition-colors" onclick="handleNavClick(event, 'products.html')">
-        <span class="lang lang-id">Training &amp; Produk</span><span class="lang lang-en">Training &amp; Products</span>
-      </a>
-      <a href="stories.html" aria-current="page" class="block px-3 py-2 text-sm font-semibold text-cyanCustom hover:text-white hover:bg-gray-800/80 rounded-lg transition-colors" onclick="handleNavClick(event, 'stories.html')">
-        <span class="lang lang-id">Cerita Solusi &amp; Insight Karir</span><span class="lang lang-en">Stories &amp; Career Insights</span>
-      </a>
-      <a href="/articles/" class="block px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/80 rounded-lg transition-colors">
-        <span class="lang lang-id">Artikel &amp; Playbook</span><span class="lang lang-en">Articles &amp; Playbooks</span>
-      </a>
-      <div class="pt-3 mt-1 border-t border-white/10 flex flex-col space-y-2">
+    <!-- Mobile Dropdown Navigation (Categorized 3 Groups — >=44px Tap Targets) -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-cardDark/98 backdrop-blur-2xl border-b border-white/10 px-5 py-4 space-y-4 max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain shadow-2xl transition-all duration-300 pointer-events-auto relative z-50">
+      <div>
+        <div class="px-3 pb-1 text-[10px] font-display font-bold uppercase tracking-[0.14em] text-gold">
+          <span class="lang lang-id">Tentang</span><span class="lang lang-en">About</span>
+        </div>
+        <a href="/#about" class="flex items-center min-h-[44px] px-3 text-sm font-medium text-gray-200 hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors" onclick="handleNavClick(event, '/#about')">
+          <span class="lang lang-id">Profil &amp; Keunggulan</span><span class="lang lang-en">Profile &amp; Strengths</span>
+        </a>
+        <a href="/#experience" class="flex items-center min-h-[44px] px-3 text-sm font-medium text-gray-200 hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors" onclick="handleNavClick(event, '/#experience')">
+          <span class="lang lang-id">Rekam Jejak Karir</span><span class="lang lang-en">Career Track Record</span>
+        </a>
+        <a href="/#credentials" class="flex items-center min-h-[44px] px-3 text-sm font-medium text-gray-200 hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors" onclick="handleNavClick(event, '/#credentials')">
+          <span class="lang lang-id">Kredensial &amp; BNSP Level 4</span><span class="lang lang-en">Credentials &amp; BNSP License</span>
+        </a>
+      </div>
+      <div class="pt-2 border-t border-white/10">
+        <div class="px-3 pb-1 text-[10px] font-display font-bold uppercase tracking-[0.14em] text-gold">
+          <span class="lang lang-id">Training &amp; Program</span><span class="lang lang-en">Training &amp; Programs</span>
+        </div>
+        <a href="/#corporate-solutions" class="flex items-center min-h-[44px] px-3 text-sm font-medium text-gray-200 hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors" onclick="handleNavClick(event, '/#corporate-solutions')">
+          <span class="lang lang-id">Corporate Training (Full-Cycle)</span><span class="lang lang-en">Corporate Training (Full-Cycle)</span>
+        </a>
+        <a href="products.html" class="flex items-center min-h-[44px] px-3 text-sm font-medium text-goldLight hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors" onclick="handleNavClick(event, 'products.html')">
+          <span class="lang lang-id">Katalog Produk &amp; Layanan</span><span class="lang lang-en">Products &amp; Services Catalog</span>
+        </a>
+        <a href="/careerdevelopment/" class="flex items-center min-h-[44px] px-3 text-sm font-medium text-gray-200 hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors">
+          <span class="lang lang-id">Talent Up Bimbingan Karir</span><span class="lang lang-en">Talent Up Career Program</span>
+        </a>
+        <a href="/careercoachai/" class="flex items-center min-h-[44px] px-3 text-sm font-medium text-gray-200 hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors">
+          <span class="lang lang-id">CareerCoach AI</span><span class="lang lang-en">CareerCoach AI</span>
+        </a>
+      </div>
+      <div class="pt-2 border-t border-white/10">
+        <div class="px-3 pb-1 text-[10px] font-display font-bold uppercase tracking-[0.14em] text-gold">
+          <span class="lang lang-id">Sistem, Bukti &amp; Artikel</span><span class="lang lang-en">Systems, Proof &amp; Articles</span>
+        </div>
+        <a href="/#hr-tech-lab" class="flex items-center min-h-[44px] px-3 text-sm font-medium text-gray-200 hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors" onclick="handleNavClick(event, '/#hr-tech-lab')">
+          <span class="lang lang-id">HR Tech &amp; AI Simulators</span><span class="lang lang-en">HR Tech &amp; AI Simulators</span>
+        </a>
+        <a href="stories.html" aria-current="page" class="flex items-center min-h-[44px] px-3 text-sm font-semibold text-goldLight bg-gold/10 rounded-lg transition-colors" onclick="handleNavClick(event, 'stories.html')">
+          <span class="lang lang-id">Studi Kasus &amp; Dampak</span><span class="lang lang-en">Case Studies &amp; Stories</span>
+        </a>
+        <a href="/articles/" class="flex items-center min-h-[44px] px-3 text-sm font-medium text-goldLight hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors">
+          <span class="lang lang-id">Artikel &amp; Playbook</span><span class="lang lang-en">Articles &amp; Playbooks</span>
+        </a>
+      </div>
+      <div class="pt-3 border-t border-white/10 flex flex-col space-y-2">
         <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20saya%20membaca%20cerita%20solusi%20Anda." target="_blank" rel="noopener noreferrer"
-           class="flex items-center justify-center space-x-2 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-colors shadow-lg shadow-blue-600/30">
-          <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+           class="flex items-center justify-center space-x-2 min-h-[44px] py-2.5 rounded-xl bg-gold/15 hover:bg-gold/25 text-goldLight border border-gold/40 font-semibold text-sm transition-colors">
+          <i class="fa-brands fa-whatsapp text-gold text-base"></i>
           <span>WhatsApp (+62 853-9594-0406)</span>
         </a>
       </div>
@@ -2644,6 +2704,49 @@
       }
     });
 
+    // Desktop Dropdown Navigation (Click/Keyboard ARIA — SEO-Safe Static Links)
+    function closeAllNavDropdowns(returnFocusBtn) {
+      document.querySelectorAll('[data-nav-group]').forEach(group => {
+        const btn = group.querySelector('button[aria-controls]');
+        const menu = btn ? document.getElementById(btn.getAttribute('aria-controls')) : null;
+        const chev = group.querySelector('[data-nav-chevron]');
+        if (menu) menu.classList.add('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        if (chev) chev.classList.remove('rotate-180');
+      });
+      if (returnFocusBtn) returnFocusBtn.focus();
+    }
+
+    function toggleNavDropdown(e, menuId) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      const menu = document.getElementById(menuId);
+      const group = menu ? menu.closest('[data-nav-group]') : null;
+      const btn = group ? group.querySelector('button[aria-controls="' + menuId + '"]') : null;
+      const chev = group ? group.querySelector('[data-nav-chevron]') : null;
+      if (!menu || !btn) return;
+      const wasHidden = menu.classList.contains('hidden');
+      closeAllNavDropdowns();
+      if (wasHidden) {
+        menu.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (chev) chev.classList.add('rotate-180');
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('[data-nav-group]')) closeAllNavDropdowns();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const openBtn = document.querySelector('[data-nav-group] button[aria-expanded="true"]');
+        closeAllNavDropdowns(openBtn || null);
+      }
+    });
+
     // Mobile Menu & Navigation Functions
     function toggleMobileMenu(e) {
       if (e) {
@@ -2687,6 +2790,7 @@
     }
 
     function handleNavClick(event, href) {
+      closeAllNavDropdowns();
       if (!href) return;
 
       const currentPath = window.location.pathname.split('/').pop() || 'stories.html';

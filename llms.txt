@@ -83,7 +83,8 @@ This section serves as the unified catalog combining production AI applications,
 
 5. **Corporate Training & L&D Workshop (ToT BNSP Level 4):**
    - In-house corporate training and certified Training of Trainers (ToT) programs for corporate enterprises, startups, and higher education institutions.
-   - Cross-Industry Training Track Record: Aviation (PT Angkasa Pura II, InJourney Airports, Aeronef, Jogja Flight), **Hospitality & Manufacturing** (pre-deployment workforce training at TEI Recruitment for **Saudi Arabia, Qatar, Turkey, Romania, and Slovakia**), Corporate Tech, and Higher Education.
+   - **Full-Cycle Training & Instructional Design Track Record:** End-to-end (zero-to-delivery) capability spanning TNA, Course Development, **ADDIE & Andragogy**, Assessment Design, Digital Learning, Live Online Virtual Classes (ILT/vILT), Learning Resource Management, Performance Monitoring, Workflow Optimization, AI Prompt Engineering, Learning Evaluation (**Kirkpatrick 4-Level**), and Professional Development. Built **50+ custom modules/curricula** (Manufacturing, Hospitality, Medical/Healthcare, and F&B), **500+ assessment questions**, and **100+ batches/classes** delivered at TEI Recruitment using **Google Workspace LMS, Zoom, Quizizz, Kahoot, and Canva**, plus cross-functional collaboration with **SMEs** (Mr. BOB & TKI) and **Researchers & QA specialists** (The KPI Institute).
+   - Cross-Industry Training Track Record: Aviation (PT Angkasa Pura II, InJourney Airports, Aeronef, Jogja Flight), **Hospitality, Manufacturing, Medical/Healthcare & Food & Beverage (F&B)** (pre-deployment workforce training at TEI Recruitment for **Saudi Arabia, Qatar, Turkey, Romania, and Slovakia**), Corporate Tech, and Higher Education.
    - Global Performance & Advisory Methodology Fluency (from managing HR operations for **The KPI Institute's** global Consultants, Strategy Advisors, & Certified Trainers): KPI & Performance Measurement Systems, Balanced Scorecard (BSC), OKRs, Strategy & Business Planning, Employee Performance Management, and Performance Management Maturity Assessments.
    - Features: BNSP Level 4 Instructional Design, Kirkpatrick 4-Level Evaluation Framework, Flexible Delivery (Online, In-Person, or Hybrid).
    - **Official Trainer Profile & Syllabus Catalog (12 Modules • 4 Pillars):** Covers *Leadership & ToT*, *Technical/Digital & HR AI*, *Soft Skills & Business English*, and *Team Building*.
@@ -150,8 +151,9 @@ URL: https://nugrohoamdalportfolio.dpdns.org/stories.html
 - **Context:** Managing remote operations and cross-border team onboarding across 26 countries without high recurring per-seat SaaS costs.
 - **Solution:** Designed and deployed a zero-cost LMS using Google Workspace infrastructure, Google Apps Script, and automated webhooks for TEI Recruitment.
 - **Impact:**
+  - Built **50+ custom training modules** (Manufacturing, Hospitality, Medical/Healthcare, F&B), **500+ assessment questions**, and **100+ batches/classes**.
   - Managed 100+ international trainees and 5-7 trainers simultaneously.
-  - Lifted talent retention rate by +30%.
+  - Lifted trainee performance by +20% and talent retention rate by +30%.
   - Zero recurring third-party software licensing overhead.
 
 ### 3. Mobile Performance Evaluation App (Apple App Store & Google Play Store)

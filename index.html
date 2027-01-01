@@ -650,33 +650,73 @@
         </span>
       </a>
 
-      <!-- Desktop Navigation Links (8 Hybrid Items) -->
-      <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-3 xl:gap-4">
-        <a href="#about" onclick="handleNavClick(event, '#about')" class="text-[13px] font-medium whitespace-nowrap text-gray-300 hover:text-white transition-colors duration-200 py-1">
-          <span class="lang lang-id">Profil</span><span class="lang lang-en">Profile</span>
-        </a>
-        <a href="#case-studies" onclick="handleNavClick(event, '#case-studies')" class="text-[13px] font-medium whitespace-nowrap text-gray-300 hover:text-white transition-colors duration-200 py-1">
-          <span class="lang lang-id">Dampak Nyata</span><span class="lang lang-en">Impact</span>
-        </a>
-        <a href="#experience" onclick="handleNavClick(event, '#experience')" class="text-[13px] font-medium whitespace-nowrap text-gray-300 hover:text-white transition-colors duration-200 py-1">
-          <span class="lang lang-id">Rekam Jejak</span><span class="lang lang-en">Track Record</span>
-        </a>
-        <a href="#hr-tech-lab" onclick="handleNavClick(event, '#hr-tech-lab')" class="text-[13px] font-medium whitespace-nowrap text-gray-300 hover:text-white transition-colors duration-200 py-1">
-          <span class="lang lang-id">HR Tech &amp; AI</span><span class="lang lang-en">HR Tech &amp; AI</span>
-        </a>
-        <a href="#corporate-solutions" onclick="handleNavClick(event, '#corporate-solutions')" class="text-[13px] font-medium whitespace-nowrap text-gray-300 hover:text-white transition-colors duration-200 py-1">
-          <span class="lang lang-id">Konsultasi</span><span class="lang lang-en">Consulting</span>
-        </a>
-        <a href="#credentials" onclick="handleNavClick(event, '#credentials')" class="text-[13px] font-medium whitespace-nowrap text-gray-300 hover:text-white transition-colors duration-200 py-1">
-          <span class="lang lang-id">Kredensial</span><span class="lang lang-en">Credentials</span>
-        </a>
-        <a href="products.html" onclick="handleNavClick(event, 'products.html')" class="text-[13px] font-medium whitespace-nowrap text-gray-300 hover:text-white transition-colors duration-200 py-1">
-          <span class="lang lang-id">Training &amp; Produk</span><span class="lang lang-en">Training &amp; Products</span>
-        </a>
-        <a href="stories.html" onclick="handleNavClick(event, 'stories.html')" class="text-[13px] font-medium whitespace-nowrap text-gray-300 hover:text-white transition-colors duration-200 py-1">
-          <span class="lang lang-id">Cerita &amp; Insight</span><span class="lang lang-en">Stories</span>
-        </a>
-        <a href="/articles/" class="text-[13px] font-medium whitespace-nowrap text-gray-300 hover:text-white transition-colors duration-200 py-1">
+      <!-- Desktop Navigation Links (4 Grouped Menus — Click/Keyboard ARIA, Static SEO Links, Visible from lg 1024px) -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1 xl:gap-2">
+        <!-- Group 1: Tentang -->
+        <div class="relative" data-nav-group>
+          <button type="button" onclick="toggleNavDropdown(event, 'menuAbout')" aria-expanded="false" aria-haspopup="true" aria-controls="menuAbout"
+                  class="px-3 py-2 rounded-lg text-[13px] font-medium whitespace-nowrap text-gray-200 hover:text-white hover:bg-white/[0.06] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+            <span class="lang lang-id">Tentang</span><span class="lang lang-en">About</span>
+            <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-200" data-nav-chevron aria-hidden="true"></i>
+          </button>
+          <div id="menuAbout" class="hidden absolute left-0 top-full mt-2 w-60 rounded-2xl bg-[#0D1424]/98 backdrop-blur-2xl border border-white/15 shadow-2xl p-2 z-50">
+            <a href="#about" onclick="handleNavClick(event, '#about')" class="block px-3.5 py-2.5 rounded-xl text-[13px] text-slate-200 hover:text-goldLight hover:bg-white/[0.06] transition-colors">
+              <span class="lang lang-id">Profil &amp; Keunggulan</span><span class="lang lang-en">Profile &amp; Strengths</span>
+            </a>
+            <a href="#experience" onclick="handleNavClick(event, '#experience')" class="block px-3.5 py-2.5 rounded-xl text-[13px] text-slate-200 hover:text-goldLight hover:bg-white/[0.06] transition-colors">
+              <span class="lang lang-id">Rekam Jejak Karir (26 Negara)</span><span class="lang lang-en">Career Track Record (26 Countries)</span>
+            </a>
+            <a href="#credentials" onclick="handleNavClick(event, '#credentials')" class="block px-3.5 py-2.5 rounded-xl text-[13px] text-slate-200 hover:text-goldLight hover:bg-white/[0.06] transition-colors">
+              <span class="lang lang-id">Kredensial &amp; BNSP Level 4</span><span class="lang lang-en">Credentials &amp; BNSP Level 4</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Group 2: Training & Program -->
+        <div class="relative" data-nav-group>
+          <button type="button" onclick="toggleNavDropdown(event, 'menuTraining')" aria-expanded="false" aria-haspopup="true" aria-controls="menuTraining"
+                  class="px-3 py-2 rounded-lg text-[13px] font-medium whitespace-nowrap text-gray-200 hover:text-white hover:bg-white/[0.06] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+            <span class="lang lang-id">Training &amp; Program</span><span class="lang lang-en">Training &amp; Programs</span>
+            <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-200" data-nav-chevron aria-hidden="true"></i>
+          </button>
+          <div id="menuTraining" class="hidden absolute left-0 top-full mt-2 w-64 rounded-2xl bg-[#0D1424]/98 backdrop-blur-2xl border border-white/15 shadow-2xl p-2 z-50">
+            <a href="#corporate-solutions" onclick="handleNavClick(event, '#corporate-solutions')" class="block px-3.5 py-2.5 rounded-xl text-[13px] text-slate-200 hover:text-goldLight hover:bg-white/[0.06] transition-colors">
+              <span class="lang lang-id">Corporate Training (Full-Cycle)</span><span class="lang lang-en">Corporate Training (Full-Cycle)</span>
+            </a>
+            <a href="products.html" onclick="handleNavClick(event, 'products.html')" class="block px-3.5 py-2.5 rounded-xl text-[13px] text-slate-200 hover:text-goldLight hover:bg-white/[0.06] transition-colors">
+              <span class="lang lang-id">Katalog Produk &amp; Layanan</span><span class="lang lang-en">Products &amp; Services Catalog</span>
+            </a>
+            <a href="/careerdevelopment/" class="block px-3.5 py-2.5 rounded-xl text-[13px] text-slate-200 hover:text-goldLight hover:bg-white/[0.06] transition-colors">
+              <span class="lang lang-id">Talent Up Bimbingan Karir</span><span class="lang lang-en">Talent Up Career Program</span>
+            </a>
+            <a href="/careercoachai/" class="block px-3.5 py-2.5 rounded-xl text-[13px] text-slate-200 hover:text-goldLight hover:bg-white/[0.06] transition-colors">
+              <span class="lang lang-id">CareerCoach AI</span><span class="lang lang-en">CareerCoach AI</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Group 3: Sistem & Bukti -->
+        <div class="relative" data-nav-group>
+          <button type="button" onclick="toggleNavDropdown(event, 'menuSystems')" aria-expanded="false" aria-haspopup="true" aria-controls="menuSystems"
+                  class="px-3 py-2 rounded-lg text-[13px] font-medium whitespace-nowrap text-gray-200 hover:text-white hover:bg-white/[0.06] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+            <span class="lang lang-id">Sistem &amp; Bukti</span><span class="lang lang-en">Systems &amp; Proof</span>
+            <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-200" data-nav-chevron aria-hidden="true"></i>
+          </button>
+          <div id="menuSystems" class="hidden absolute left-0 top-full mt-2 w-60 rounded-2xl bg-[#0D1424]/98 backdrop-blur-2xl border border-white/15 shadow-2xl p-2 z-50">
+            <a href="#hr-tech-lab" onclick="handleNavClick(event, '#hr-tech-lab')" class="block px-3.5 py-2.5 rounded-xl text-[13px] text-slate-200 hover:text-goldLight hover:bg-white/[0.06] transition-colors">
+              <span class="lang lang-id">HR Tech &amp; AI Simulators</span><span class="lang lang-en">HR Tech &amp; AI Simulators</span>
+            </a>
+            <a href="stories.html" onclick="handleNavClick(event, 'stories.html')" class="block px-3.5 py-2.5 rounded-xl text-[13px] text-slate-200 hover:text-goldLight hover:bg-white/[0.06] transition-colors">
+              <span class="lang lang-id">Studi Kasus &amp; Dampak</span><span class="lang lang-en">Case Studies &amp; Stories</span>
+            </a>
+            <a href="/bio/" class="block px-3.5 py-2.5 rounded-xl text-[13px] text-slate-200 hover:text-goldLight hover:bg-white/[0.06] transition-colors">
+              <span class="lang lang-id">Link-in-Bio Hub</span><span class="lang lang-en">Link-in-Bio Hub</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Direct Link: Artikel -->
+        <a href="/articles/" class="px-3 py-2 rounded-lg text-[13px] font-medium whitespace-nowrap text-gray-200 hover:text-white hover:bg-white/[0.06] transition-colors">
           <span class="lang lang-id">Artikel</span><span class="lang lang-en">Articles</span>
         </a>
       </nav>
@@ -698,7 +738,7 @@
           </div>
         </div>
 
-        <!-- Quick Contact Pill CTA (Folioblox Editorial Pill Style) -->
+        <!-- Quick Contact Pill CTA (Unified Editorial Obsidian-Gold Style) -->
         <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20saya%20melihat%20portofolio%20Anda%20dan%20tertarik%20mendiskusikan%20peluang%20karir%20%2F%20peran%20HR%20profesional." 
            target="_blank" rel="noopener noreferrer"
            class="hidden sm:inline-flex items-center gap-2 whitespace-nowrap pl-4 pr-1.5 py-1.5 text-[13px] font-bold font-display rounded-full bg-[#F8FAFC] hover:bg-[#F3DFB6] text-[#070B12] shadow-lg shadow-black/30 transition-all transform hover:-translate-y-0.5">
@@ -711,7 +751,7 @@
 
         <!-- Mobile Menu Toggle Button -->
         <button id="mobileMenuBtn" type="button" onclick="toggleMobileMenu(event)"
-                class="xl:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 active:bg-white/20 focus:outline-none transition-all cursor-pointer touch-manipulation z-50"
+                class="lg:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 active:bg-white/20 focus:outline-none transition-all cursor-pointer touch-manipulation z-50"
                 aria-label="Toggle Navigation" aria-expanded="false" aria-controls="mobileMenu">
           <i id="mobileMenuIcon" class="fa-solid fa-bars text-xl pointer-events-none"></i>
         </button>
@@ -719,51 +759,63 @@
 
     </div>
 
-    <!-- Mobile Dropdown Navigation -->
-    <div id="mobileMenu" class="hidden xl:hidden bg-cardDark/98 backdrop-blur-2xl border-b border-white/10 px-5 py-4 space-y-1 max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain shadow-2xl transition-all duration-300 pointer-events-auto relative z-50">
-      <a href="#about" class="block px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/80 rounded-lg transition-colors" onclick="handleNavClick(event, '#about')">
-        <span class="lang lang-id">Profil Profesional</span><span class="lang lang-en">Professional Profile</span>
-      </a>
-      <a href="#impact" class="block px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/80 rounded-lg transition-colors" onclick="handleNavClick(event, '#impact')">
-        <span class="lang lang-id">Enam Pilar Nilai Tambah</span><span class="lang lang-en">Selected Impact &amp; Value</span>
-      </a>
-      <a href="#case-studies" class="block px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/80 rounded-lg transition-colors" onclick="handleNavClick(event, '#case-studies')">
-        <span class="lang lang-id">Dampak Nyata &amp; Studi Kasus</span><span class="lang lang-en">Measurable Impact &amp; Case Studies</span>
-      </a>
-      <a href="#experience" class="block px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/80 rounded-lg transition-colors" onclick="handleNavClick(event, '#experience')">
-        <span class="lang lang-id">Rekam Jejak Karir</span><span class="lang lang-en">Career Track Record</span>
-      </a>
-      <a href="#hr-tech-lab" class="block px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/80 rounded-lg transition-colors" onclick="handleNavClick(event, '#hr-tech-lab')">
-        <span class="lang lang-id">HR Tech &amp; AI Workflow Lab</span><span class="lang lang-en">HR Tech &amp; AI Workflow Lab</span>
-      </a>
-      <a href="#corporate-solutions" class="block px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/80 rounded-lg transition-colors" onclick="handleNavClick(event, '#corporate-solutions')">
-        <span class="lang lang-id">Solusi Konsultasi &amp; Training</span><span class="lang lang-en">Corporate Consulting &amp; Training</span>
-      </a>
-      <a href="#credentials" class="block px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/80 rounded-lg transition-colors" onclick="handleNavClick(event, '#credentials')">
-        <span class="lang lang-id">Kredensial &amp; Lisensi BNSP</span><span class="lang lang-en">Credentials &amp; BNSP License</span>
-      </a>
-      <a href="#talent-up" class="block px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/80 rounded-lg transition-colors" onclick="handleNavClick(event, '#talent-up')">
-        <span class="lang lang-id">Ekosistem Talent Up</span><span class="lang lang-en">Talent Up Spotlight</span>
-      </a>
-      <a href="products.html" class="block px-3 py-2 text-sm font-medium text-cyan-300 hover:text-white hover:bg-gray-800/80 rounded-lg transition-colors" onclick="handleNavClick(event, 'products.html')">
-        <span class="lang lang-id">Training &amp; Produk</span><span class="lang lang-en">Training &amp; Products</span>
-      </a>
-      <a href="stories.html" class="block px-3 py-2 text-sm font-medium text-cyan-300 hover:text-white hover:bg-gray-800/80 rounded-lg transition-colors" onclick="handleNavClick(event, 'stories.html')">
-        <span class="lang lang-id">Cerita Solusi &amp; Insight Karir</span><span class="lang lang-en">Stories &amp; Career Insights</span>
-      </a>
-      <a href="/articles/" class="block px-3 py-2 text-sm font-medium text-cyan-300 hover:text-white hover:bg-gray-800/80 rounded-lg transition-colors">
-        <span class="lang lang-id">Artikel &amp; Playbook</span><span class="lang lang-en">Articles &amp; Playbooks</span>
-      </a>
-      <div class="pt-3 mt-1 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-2">
+    <!-- Mobile Dropdown Navigation (Categorized 3 Groups — >=44px Tap Targets, No Nested Accordions) -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-cardDark/98 backdrop-blur-2xl border-b border-white/10 px-5 py-4 space-y-4 max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain shadow-2xl transition-all duration-300 pointer-events-auto relative z-50">
+      <div>
+        <div class="px-3 pb-1 text-[10px] font-display font-bold uppercase tracking-[0.14em] text-gold">
+          <span class="lang lang-id">Tentang</span><span class="lang lang-en">About</span>
+        </div>
+        <a href="#about" class="flex items-center min-h-[44px] px-3 text-sm font-medium text-gray-200 hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors" onclick="handleNavClick(event, '#about')">
+          <span class="lang lang-id">Profil &amp; Keunggulan</span><span class="lang lang-en">Profile &amp; Strengths</span>
+        </a>
+        <a href="#experience" class="flex items-center min-h-[44px] px-3 text-sm font-medium text-gray-200 hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors" onclick="handleNavClick(event, '#experience')">
+          <span class="lang lang-id">Rekam Jejak Karir</span><span class="lang lang-en">Career Track Record</span>
+        </a>
+        <a href="#credentials" class="flex items-center min-h-[44px] px-3 text-sm font-medium text-gray-200 hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors" onclick="handleNavClick(event, '#credentials')">
+          <span class="lang lang-id">Kredensial &amp; BNSP Level 4</span><span class="lang lang-en">Credentials &amp; BNSP License</span>
+        </a>
+      </div>
+      <div class="pt-2 border-t border-white/10">
+        <div class="px-3 pb-1 text-[10px] font-display font-bold uppercase tracking-[0.14em] text-gold">
+          <span class="lang lang-id">Training &amp; Program</span><span class="lang lang-en">Training &amp; Programs</span>
+        </div>
+        <a href="#corporate-solutions" class="flex items-center min-h-[44px] px-3 text-sm font-medium text-gray-200 hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors" onclick="handleNavClick(event, '#corporate-solutions')">
+          <span class="lang lang-id">Corporate Training (Full-Cycle)</span><span class="lang lang-en">Corporate Training (Full-Cycle)</span>
+        </a>
+        <a href="products.html" class="flex items-center min-h-[44px] px-3 text-sm font-medium text-goldLight hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors" onclick="handleNavClick(event, 'products.html')">
+          <span class="lang lang-id">Katalog Produk &amp; Layanan</span><span class="lang lang-en">Products &amp; Services Catalog</span>
+        </a>
+        <a href="/careerdevelopment/" class="flex items-center min-h-[44px] px-3 text-sm font-medium text-gray-200 hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors">
+          <span class="lang lang-id">Talent Up Bimbingan Karir</span><span class="lang lang-en">Talent Up Career Program</span>
+        </a>
+        <a href="/careercoachai/" class="flex items-center min-h-[44px] px-3 text-sm font-medium text-gray-200 hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors">
+          <span class="lang lang-id">CareerCoach AI</span><span class="lang lang-en">CareerCoach AI</span>
+        </a>
+      </div>
+      <div class="pt-2 border-t border-white/10">
+        <div class="px-3 pb-1 text-[10px] font-display font-bold uppercase tracking-[0.14em] text-gold">
+          <span class="lang lang-id">Sistem, Bukti &amp; Artikel</span><span class="lang lang-en">Systems, Proof &amp; Articles</span>
+        </div>
+        <a href="#hr-tech-lab" class="flex items-center min-h-[44px] px-3 text-sm font-medium text-gray-200 hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors" onclick="handleNavClick(event, '#hr-tech-lab')">
+          <span class="lang lang-id">HR Tech &amp; AI Simulators</span><span class="lang lang-en">HR Tech &amp; AI Simulators</span>
+        </a>
+        <a href="stories.html" class="flex items-center min-h-[44px] px-3 text-sm font-medium text-goldLight hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors" onclick="handleNavClick(event, 'stories.html')">
+          <span class="lang lang-id">Studi Kasus &amp; Dampak</span><span class="lang lang-en">Case Studies &amp; Stories</span>
+        </a>
+        <a href="/articles/" class="flex items-center min-h-[44px] px-3 text-sm font-medium text-goldLight hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors">
+          <span class="lang lang-id">Artikel &amp; Playbook</span><span class="lang lang-en">Articles &amp; Playbooks</span>
+        </a>
+      </div>
+      <div class="pt-3 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-2">
         <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20saya%20melihat%20portofolio%20Anda%20dan%20tertarik%20mendiskusikan%20peluang%20karir%20%2F%20peran%20HR%20profesional." target="_blank" rel="noopener noreferrer"
-           class="flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs transition-colors shadow-lg shadow-blue-600/30">
+           class="flex items-center justify-center space-x-2 min-h-[44px] py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-white/15 font-semibold text-xs transition-colors">
           <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
           <span class="lang lang-id">WA: Peluang Karir / Recruiter</span>
           <span class="lang lang-en">WA: Hiring / Career</span>
         </a>
         <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20kami%20tertarik%20berdiskusi%20mengenai%20sesi%20In-House%20Training%20%2F%20Keynote%20Speaking%20%2F%20Konsultasi%20HR%20korporat." target="_blank" rel="noopener noreferrer"
-           class="flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl bg-amber-600/20 hover:bg-amber-600/40 text-amber-300 border border-amber-500/40 font-semibold text-xs transition-colors">
-          <i class="fa-brands fa-whatsapp text-amber-400 text-base"></i>
+           class="flex items-center justify-center space-x-2 min-h-[44px] py-2.5 px-3 rounded-xl bg-gold/15 hover:bg-gold/25 text-goldLight border border-gold/40 font-semibold text-xs transition-colors">
+          <i class="fa-brands fa-whatsapp text-gold text-base"></i>
           <span class="lang lang-id">WA: Training &amp; Korporat</span>
           <span class="lang lang-en">WA: Corporate Inquiry</span>
         </a>
@@ -846,13 +898,13 @@
               <span class="lang lang-en">Global HR (26 Countries) • Certified Instructor (CI) BNSP Level 4 • HR Technology Workflow Architect</span>
             </div>
 
-            <!-- Main Headline: Tight Geometric Display Sans + Editorial Italic Serif Champagne Gold on Corporate Training -->
-            <h1 class="font-display text-[clamp(2.05rem,3.45vw,3.2rem)] font-extrabold leading-[1.09] tracking-[-0.03em] text-white">
+            <!-- Main Headline: Explicitly locks both GEO pillars (Career Coach + Corporate Trainer BNSP Lv.4) -->
+            <h1 class="font-display text-[clamp(2.05rem,3.45vw,3.15rem)] font-extrabold leading-[1.09] tracking-[-0.03em] text-white">
               <span class="lang lang-id">
-                Menyatukan HR Global, Rekrutmen &amp; Employer Branding, Otomasi AI, serta <span class="font-serif italic font-semibold text-goldLight tracking-[-0.01em]">Corporate Training</span>.
+                Global HR, Rekrutmen &amp; Otomasi AI, dipadukan dengan <span class="font-serif italic font-semibold text-goldLight tracking-[-0.01em]">Career Coach &amp; Corporate Training</span>.
               </span>
               <span class="lang lang-en">
-                Uniting Global HR, Talent Acquisition &amp; Employer Branding, AI Automation, and <span class="font-serif italic font-semibold text-goldLight tracking-[-0.01em]">Corporate Training</span>.
+                Global HR, Talent Acquisition &amp; AI Automation, united with <span class="font-serif italic font-semibold text-goldLight tracking-[-0.01em]">Career Coach &amp; Corporate Training</span>.
               </span>
             </h1>
 
@@ -919,42 +971,44 @@
 
             </div>
 
-            <!-- Primary CTAs & Social Links (Corporate Training Primary Gold + Recruiter/Career Funnel) -->
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20kami%20tertarik%20berdiskusi%20mengenai%20sesi%20In-House%20Training%20%2F%20Keynote%20Speaking%20%2F%20Konsultasi%20HR%20korporat." 
-                 target="_blank" rel="noopener noreferrer"
-                 data-track-event="cta_corporate_click" data-track-target="hero_whatsapp_corporate"
-                 class="px-4 py-3 rounded-xl font-display font-bold text-[13px] bg-gradient-to-r from-[#D6B26E] via-[#E5C583] to-[#C69E56] hover:from-[#E5C583] hover:to-[#D6B26E] text-[#070B12] shadow-xl shadow-[#D6B26E]/20 transition-all transform hover:-translate-y-0.5 inline-flex items-center space-x-2 max-w-full">
-                <i class="fa-brands fa-whatsapp text-[#070B12] text-base flex-shrink-0"></i>
-                <span class="lang lang-id">Kolaborasi &amp; Training Korporat</span>
-                <span class="lang lang-en">Corporate Training &amp; Advisory</span>
-              </a>
+            <!-- Primary CTAs (2 High-Contrast Actions + Clean Secondary Text Links) -->
+            <div class="pt-1 space-y-3">
+              <div class="flex flex-wrap items-center gap-3">
+                <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20kami%20tertarik%20berdiskusi%20mengenai%20sesi%20In-House%20Training%20%2F%20Keynote%20Speaking%20%2F%20Konsultasi%20HR%20korporat." 
+                   target="_blank" rel="noopener noreferrer"
+                   data-track-event="cta_corporate_click" data-track-target="hero_whatsapp_corporate"
+                   class="px-5 py-3 rounded-xl font-display font-bold text-[13px] bg-gradient-to-r from-[#D6B26E] via-[#E5C583] to-[#C69E56] hover:from-[#E5C583] hover:to-[#D6B26E] text-[#070B12] shadow-xl shadow-[#D6B26E]/20 transition-all transform hover:-translate-y-0.5 inline-flex items-center space-x-2 max-w-full">
+                  <i class="fa-brands fa-whatsapp text-[#070B12] text-base flex-shrink-0"></i>
+                  <span class="lang lang-id">Kolaborasi &amp; Training Korporat</span>
+                  <span class="lang lang-en">Corporate Training &amp; Advisory</span>
+                </a>
 
-              <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20saya%20melihat%20portofolio%20Anda%20dan%20tertarik%20mendiskusikan%20peluang%20karir%20%2F%20peran%20HR%20profesional." 
-                 target="_blank" rel="noopener noreferrer"
-                 data-track-event="cta_recruiter_click" data-track-target="hero_whatsapp_career"
-                 class="px-4 py-3 rounded-xl font-display font-semibold text-[13px] bg-[#0D1424]/85 hover:bg-[#162033] text-[#F3DFB6] border border-[#D6B26E]/40 transition-all transform hover:-translate-y-0.5 inline-flex items-center space-x-2 max-w-full">
-                <i class="fa-brands fa-whatsapp text-[#D6B26E] text-base flex-shrink-0"></i>
-                <span class="lang lang-id">Diskusi Peluang Karir</span>
-                <span class="lang lang-en">Hiring &amp; Career Inquiry</span>
-              </a>
+                <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20saya%20melihat%20portofolio%20Anda%20dan%20tertarik%20mendiskusikan%20peluang%20karir%20%2F%20peran%20HR%20profesional." 
+                   target="_blank" rel="noopener noreferrer"
+                   data-track-event="cta_recruiter_click" data-track-target="hero_whatsapp_career"
+                   class="px-5 py-3 rounded-xl font-display font-semibold text-[13px] bg-[#0D1424]/85 hover:bg-[#162033] text-[#F3DFB6] border border-[#D6B26E]/40 transition-all transform hover:-translate-y-0.5 inline-flex items-center space-x-2 max-w-full">
+                  <i class="fa-brands fa-whatsapp text-[#D6B26E] text-base flex-shrink-0"></i>
+                  <span class="lang lang-id">Rekrutmen &amp; Career Coaching</span>
+                  <span class="lang lang-en">Hiring &amp; Career Coaching</span>
+                </a>
+              </div>
 
-              <a href="mailto:nugrohoamdal@gmail.com?subject=Request%20Tailored%20CV%20%2F%20Career%20Opportunity%20-%20Nugroho%20Amdal" 
-                 data-track-event="cta_recruiter_click" data-track-target="hero_email_tailored_cv"
-                 class="px-4 py-3 rounded-xl font-display font-semibold text-[13px] bg-slate-900/90 hover:bg-slate-800 text-slate-100 hover:text-white border border-white/15 transition-all transform hover:-translate-y-0.5 inline-flex items-center space-x-2 max-w-full">
-                <i class="fa-solid fa-envelope text-sky-400 flex-shrink-0"></i>
-                <span class="lang lang-id">Email &amp; Request Tailored CV</span>
-                <span class="lang lang-en">Email / Request Tailored CV</span>
-              </a>
-
-              <a href="https://www.linkedin.com/in/nugroho-amdal" target="_blank" rel="noopener noreferrer"
-                 aria-label="LinkedIn Profile - Nugroho Amdal"
-                 data-track-event="cta_recruiter_click" data-track-target="hero_linkedin"
-                 class="px-4 py-3 rounded-xl font-display font-semibold text-[13px] bg-slate-900/90 hover:bg-blue-700 text-slate-100 hover:text-white border border-white/15 transition-all transform hover:-translate-y-0.5 inline-flex items-center space-x-2"
-                 title="LinkedIn: linkedin.com/in/nugroho-amdal">
-                <i class="fa-brands fa-linkedin-in text-sky-400 text-sm"></i>
-                <span>LinkedIn</span>
-              </a>
+              <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs font-sans text-slate-300">
+                <a href="mailto:nugrohoamdal@gmail.com?subject=Request%20Tailored%20CV%20%2F%20Career%20Opportunity%20-%20Nugroho%20Amdal"
+                   data-track-event="cta_recruiter_click" data-track-target="hero_email_tailored_cv"
+                   class="inline-flex items-center gap-1.5 hover:text-goldLight transition-colors underline underline-offset-4 decoration-white/20 hover:decoration-goldLight">
+                  <i class="fa-solid fa-envelope text-gold" aria-hidden="true"></i>
+                  <span class="lang lang-id">Email / Request Tailored CV</span>
+                  <span class="lang lang-en">Email / Request Tailored CV</span>
+                </a>
+                <a href="https://www.linkedin.com/in/nugroho-amdal" target="_blank" rel="noopener noreferrer"
+                   aria-label="LinkedIn Profile - Nugroho Amdal"
+                   data-track-event="cta_recruiter_click" data-track-target="hero_linkedin"
+                   class="inline-flex items-center gap-1.5 hover:text-goldLight transition-colors underline underline-offset-4 decoration-white/20 hover:decoration-goldLight">
+                  <i class="fa-brands fa-linkedin-in text-gold" aria-hidden="true"></i>
+                  <span>LinkedIn Profile</span>
+                </a>
+              </div>
             </div>
 
           </div>
@@ -1460,249 +1514,6 @@
       </div>
     </section>
 
-    <!-- ==================== ABOUT ME & 6 KEUNGGULAN ==================== -->
-    <section id="about" class="py-20 lg:py-24 bg-[#0D1424]/45 border-t border-white/10 relative z-10 scroll-mt-24">
-      <div class="max-w-[1180px] mx-auto px-5 sm:px-6 lg:px-8">
-        
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          
-          <!-- Column Left: Professional Bio (7 Cols) -->
-          <div class="lg:col-span-7 space-y-6" data-aos="fade-right">
-            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-amber-500/20 border border-amber-500/30 text-xs font-bold uppercase tracking-wider text-amber-400 font-display">
-              <i class="fa-solid fa-user-tie"></i>
-              <span class="lang lang-id">Tentang Nugroho Amdal</span>
-              <span class="lang lang-en">About Nugroho Amdal</span>
-            </div>
-
-            <h2 class="font-serif text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold text-white leading-[1.2]">
-              <span class="lang lang-id">
-                Praktisi People & Culture yang Menggabungkan <span class="text-sky-300">Strategi Global</span>, Ketajaman Analitik, dan Eksekusi Teknologi.
-              </span>
-              <span class="lang lang-en">
-                People & Culture Practitioner Combining <span class="text-sky-300">Global Strategy</span>, Analytical Rigor, and Tech Execution.
-              </span>
-            </h2>
-
-            <div class="text-[15px] sm:text-base text-slate-300 space-y-4 font-sans leading-[1.65] max-w-prose">
-              <p class="lang lang-id">
-                Saya beroperasi di persimpangan <strong>Global HR Operations, HR Technology & Workflow Automation, Learning & Development (L&D), serta Leadership Coaching</strong>. Jejak pengalaman profesional saya merentang dari memimpin operasional SDM berskala 500+ staf lintas 26 negara di kawasan APAC, EMEA, dan Americas (The KPI Institute), mengawal operasional layanan digital dan pelatihan berstandar keselamatan di BUMN (PT Angkasa Pura II Bandara Soekarno-Hatta), membina 150+ talenta aviasi di Aeronef Academy dan Jogja Flight, memimpin ekspansi rekrutmen massal 40+ staf dalam 2 bulan di Mr. BOB, hingga mendirikan platform Career Tech berbasis AI di Talent Up.
-              </p>
-              <p class="lang lang-en">
-                I operate at the intersection of <strong>Global HR Operations, HR Technology & Workflow Automation, Learning & Development (L&D), and Leadership Coaching</strong>. My background spans managing multi-region HR operations for 500+ personnel across 26 countries in APAC, EMEA, and Americas (The KPI Institute), aviation digital service operations and safety-standard training at SOE (PT Angkasa Pura II Soekarno-Hatta Airport), coaching 150+ aviation talents at Aeronef Academy and Jogja Flight, high-velocity mass hiring at Mr. BOB, to founding AI-driven career tech systems at Talent Up.
-              </p>
-              <p class="lang lang-id">
-                Sebagai <strong>HR Technology Workflow Architect</strong> di ranah HR, saya terbiasa membedah bottleneck operasional yang kompleks, merumuskan problem statement yang terarah, membangun arsitektur sistem yang presisi, serta memfasilitasi adopsi tim melalui bimbingan interaktif dan pelatihan bersertifikasi BNSP Level 4.
-              </p>
-              <p class="lang lang-en">
-                As an <strong>HR Technology Workflow Architect</strong> in HR, I specialize in dissecting complex operational roadblocks, formulating precise problem statements, building robust deterministic workflows, and coaching teams toward adoption through structured, BNSP Level 4 certified frameworks.
-              </p>
-            </div>
-
-            <!-- Key Attributes Chips -->
-            <div class="pt-2 flex flex-wrap gap-2.5">
-              <span class="px-3 py-1.5 rounded-full bg-slate-800 border border-white/10 text-xs font-semibold text-sky-300 flex items-center space-x-1.5">
-                <i class="fa-solid fa-earth-americas"></i>
-                <span>Cross-Cultural Agility (26 Countries)</span>
-              </span>
-              <span class="px-3 py-1.5 rounded-full bg-slate-800 border border-white/10 text-xs font-semibold text-emerald-300 flex items-center space-x-1.5">
-                <i class="fa-solid fa-code-branch"></i>
-                <span>Deterministic HR Tech & Systems</span>
-              </span>
-              <span class="px-3 py-1.5 rounded-full bg-slate-800 border border-white/10 text-xs font-semibold text-amber-300 flex items-center space-x-1.5">
-                <i class="fa-solid fa-award"></i>
-                <span>Certified Instructor BNSP Lv.4</span>
-              </span>
-            </div>
-          </div>
-
-          <!-- Column Right: Executive Contact Card (5 Cols) -->
-          <div class="lg:col-span-5" data-aos="fade-left">
-            <div class="glass-card p-7 sm:p-8 rounded-3xl border border-white/15 relative">
-              <div class="flex items-center space-x-4 mb-6">
-                <div class="w-16 h-16 rounded-2xl overflow-hidden border border-[#D6B26E]/40 shadow-lg shadow-black/40 shrink-0 bg-[#0D1424]">
-                  <img src="assets/avatar-amdal-formal.webp" alt="Nugroho Amdal, S.S., CI." class="w-full h-full object-cover object-top" width="64" height="64" loading="lazy" decoding="async">
-                </div>
-                <div>
-                  <h3 class="font-serif text-xl font-bold text-white">Nugroho Amdal, S.S., CI.</h3>
-                  <p class="text-xs text-slate-400 font-display">Surabaya, ID • Open to Jakarta / Global Remote</p>
-                </div>
-              </div>
-
-              <div class="space-y-4 text-sm font-sans mb-8">
-                <div class="flex items-start space-x-3 text-slate-300">
-                  <i class="fa-brands fa-whatsapp text-emerald-400 text-lg mt-0.5"></i>
-                  <div>
-                    <div class="text-xs text-slate-400 font-display uppercase tracking-wider">WhatsApp Langsung</div>
-                    <a href="https://wa.me/6285395940406" target="_blank" rel="noopener noreferrer" class="text-white hover:text-emerald-400 font-semibold transition-colors">
-                      +62 853-9594-0406
-                    </a>
-                  </div>
-                </div>
-
-                <div class="flex items-start space-x-3 text-slate-300">
-                  <i class="fa-solid fa-envelope text-sky-400 text-lg mt-0.5"></i>
-                  <div>
-                    <div class="text-xs text-slate-400 font-display uppercase tracking-wider">Email Korespondensi</div>
-                    <a href="mailto:nugrohoamdal@gmail.com" class="text-white hover:text-sky-400 font-semibold transition-colors">
-                      nugrohoamdal@gmail.com
-                    </a>
-                  </div>
-                </div>
-
-                <div class="flex items-start space-x-3 text-slate-300">
-                  <i class="fa-brands fa-linkedin text-blue-400 text-lg mt-0.5"></i>
-                  <div>
-                    <div class="text-xs text-slate-400 font-display uppercase tracking-wider">Profil LinkedIn</div>
-                    <a href="https://www.linkedin.com/in/nugroho-amdal" target="_blank" rel="noopener noreferrer" class="text-white hover:text-blue-400 font-semibold transition-colors">
-                      linkedin.com/in/nugroho-amdal
-                    </a>
-                  </div>
-                </div>
-
-                <div class="flex items-start space-x-3 text-slate-300">
-                  <i class="fa-brands fa-instagram text-pink-400 text-lg mt-0.5"></i>
-                  <div>
-                    <div class="text-xs text-slate-400 font-display uppercase tracking-wider">Instagram</div>
-                    <a href="https://instagram.com/nugrohoamdal" target="_blank" rel="noopener noreferrer" class="text-white hover:text-pink-400 font-semibold transition-colors">
-                      @nugrohoamdal
-                    </a>
-                  </div>
-                </div>
-
-                <div class="flex items-start space-x-3 text-slate-300">
-                  <i class="fa-solid fa-location-dot text-amber-400 text-lg mt-0.5"></i>
-                  <div>
-                    <div class="text-xs text-slate-400 font-display uppercase tracking-wider">Domisili & Fleksibilitas</div>
-                    <div class="text-slate-200">Surabaya • Fleksibel Onsite/Hybrid Jakarta & Remote Global</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="pt-4 border-t border-white/10">
-                <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20saya%20melihat%20portofolio%20Anda%20dan%20tertarik%20mendiskusikan%20peluang%20karir%20%2F%20peran%20HR%20profesional." 
-                   target="_blank" rel="noopener noreferrer"
-                   class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-display font-semibold text-sm text-center block transition-all shadow-md shadow-blue-600/30">
-                  <span class="lang lang-id">Jadwalkan Diskusi Pengenalan 15 Menit</span>
-                  <span class="lang lang-en">Schedule 15-Min Introductory Call</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SECTION 5: SELECTED PROFESSIONAL IMPACT ==================== -->
-    <section id="impact" class="py-20 lg:py-24 relative scroll-mt-24">
-      <div class="max-w-[1180px] mx-auto px-5 sm:px-6 lg:px-8">
-          <div class="text-center max-w-3xl mx-auto mb-12" data-aos="fade-up">
-            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-cyan-500/20 border border-cyan-500/30 text-xs font-bold uppercase tracking-wider text-cyan-400 font-display mb-4">
-              <i class="fa-solid fa-gem"></i>
-              <span class="lang lang-id">Dampak Profesional Terpilih</span>
-              <span class="lang lang-en">Selected Professional Impact</span>
-            </div>
-            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">
-              <span class="lang lang-id">Enam Pilar Nilai Tambah "Mengapa Nugroho"</span>
-              <span class="lang lang-en">Six Pillars of Value: "Why Choose Nugroho"</span>
-            </h3>
-            <p class="text-sm text-slate-400 font-sans">
-              <span class="lang lang-id">Kombinasi langka penguasaan People Strategy, kapabilitas coding & otomasi sistem, serta lisensi instruktur resmi.</span>
-              <span class="lang lang-en">A rare blend of People Operations mastery, hands-on automation scripting, and certified instructional excellence.</span>
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            
-            <div class="glass-card p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="50">
-              <div class="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-globe"></i>
-              </div>
-              <h4 class="font-display font-bold text-base text-white mb-2">
-                <span class="lang lang-id">1. Global Footprint (26 Negara)</span>
-                <span class="lang lang-en">1. Global Footprint (26 Countries)</span>
-              </h4>
-              <p class="text-xs text-slate-300 leading-relaxed font-sans">
-                <span class="lang lang-id">Pengalaman nyata memimpin operasional SDM 500+ staf lintas benua (APAC, EMEA, Americas) dengan pemahaman kepatuhan hukum kerja internasional dan workforce analytics C-level.</span>
-                <span class="lang lang-en">Proven management of 500+ staff across APAC, EMEA, and Americas with deep cross-border compliance and executive workforce reporting expertise.</span>
-              </p>
-            </div>
-
-            <!-- POIN 2: REVISED HR TECHNOLOGY WORKFLOW ARCHITECT -->
-            <div class="glass-card p-6 rounded-2xl border-2 border-cyan-500/40" data-aos="fade-up" data-aos-delay="100">
-              <div class="w-12 h-12 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-code"></i>
-              </div>
-              <h4 class="font-display font-bold text-base text-white mb-2">
-                <span class="lang lang-id">2. HR Technology Workflow Architect (Otomasi Deterministik)</span>
-                <span class="lang lang-en">2. HR Technology Workflow Architect (Deterministic Automation)</span>
-              </h4>
-              <p class="text-xs text-slate-300 leading-relaxed font-sans">
-                <span class="lang lang-id">Bukan sekadar pengguna prompt biasa: merancang sistem otomasi untuk memangkas administrasi yang berulang (redundant), memantau kinerja karyawan secara real-time berbasis data, menyusun alur onboarding hingga peningkatan kompetensi karyawan (leveling up) dengan standar kualitas yang stabil, serta membangun Learning Management System (LMS) menggunakan sumber daya internal yang hemat biaya tanpa bergantung pada vendor pihak ketiga. Terbukti menghasilkan efisiensi operasional sebesar 30% hingga 95% di berbagai perusahaan yang ditangani.</span>
-                <span class="lang lang-en">Beyond basic prompt engineering: architecting deterministic automation systems to eliminate redundant administrative tasks, monitor employee performance in real time through structured data, standardize onboarding through employee leveling-up pipelines with consistent quality, and build cost-efficient internal Learning Management Systems (LMS) without third-party vendor lock-in. Proven to deliver 30% to 95% operational efficiency across handled organizations.</span>
-              </p>
-            </div>
-
-            <div class="glass-card p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="150">
-              <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-certificate"></i>
-              </div>
-              <h4 class="font-display font-bold text-base text-white mb-2">
-                <span class="lang lang-id">3. Certified Instructor (CI) BNSP Level 4</span>
-                <span class="lang lang-en">3. BNSP Level 4 Certified Instructor</span>
-              </h4>
-              <p class="text-xs text-slate-300 leading-relaxed font-sans">
-                <span class="lang lang-id">Memegang sertifikasi instruktur tingkat tertinggi (Level 4) yang berwenang melatih, menguji, dan menyertifikasi para Trainer (ToT), menjamin standar pedagogi teruji.</span>
-                <span class="lang lang-en">Certified at the highest instructor tier (Level 4), officially authorized to train and assess Trainers (ToT), delivering competency-based training standards.</span>
-              </p>
-            </div>
-
-            <div class="glass-card p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="200">
-              <div class="w-12 h-12 rounded-xl bg-gold/20 text-gold flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-piggy-bank"></i>
-              </div>
-              <h4 class="font-display font-bold text-base text-white mb-2">
-                <span class="lang lang-id">4. Penghematan Biaya & Efisiensi Nyata</span>
-                <span class="lang lang-en">4. Proven Cost Savings & Efficiency</span>
-              </h4>
-              <p class="text-xs text-slate-300 leading-relaxed font-sans">
-                <span class="lang lang-id">Berhasil menghemat 40% anggaran training eksternal via program fasilitator internal dan memangkas waktu kompilasi evaluasi tutor dari 48 jam menjadi 15-30 menit.</span>
-                <span class="lang lang-en">Delivered 40% training expenditure savings via internal facilitator development and accelerated feedback compilation from 48 hours to 15-30 minutes.</span>
-              </p>
-            </div>
-
-            <div class="glass-card p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="250">
-              <div class="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-compass"></i>
-              </div>
-              <h4 class="font-display font-bold text-base text-white mb-2">
-                <span class="lang lang-id">5. Human-Centered & Data-Driven Coaching</span>
-                <span class="lang lang-en">5. Human-Centered & Data-Driven Coaching</span>
-              </h4>
-              <p class="text-xs text-slate-300 leading-relaxed font-sans">
-                <span class="lang lang-id">Membimbing 1.150+ individu dengan pendekatan empatik yang dipadukan dengan tes psikometrik valid (RIASEC/OCEAN) dan audit karier berbasis data.</span>
-                <span class="lang lang-en">Mentored 1,150+ individuals by blending empathetic coaching with validated psychometric frameworks (RIASEC/OCEAN) and data-backed ATS audits.</span>
-              </p>
-            </div>
-
-            <div class="glass-card p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="300">
-              <div class="w-12 h-12 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-building-columns"></i>
-              </div>
-              <h4 class="font-display font-bold text-base text-white mb-2">
-                <span class="lang lang-id">6. Rekam Jejak Multi-Sektor Teruji</span>
-                <span class="lang lang-en">6. Multi-Sector Rigor & Adaptability</span>
-              </h4>
-              <p class="text-xs text-slate-300 leading-relaxed font-sans">
-                <span class="lang lang-id">Pengalaman langsung di lingkungan korporasi BUMN aviasi (Angkasa Pura II), akademi aviasi (Aeronef & Jogja Flight), riset global The KPI Institute, dinamika cepat startup, hingga kemitraan perguruan tinggi ternama.</span>
-                <span class="lang lang-en">Hands-on experience across state-owned aviation giants (Angkasa Pura II), aviation flight academies (Aeronef & Jogja Flight), global think tanks, fast-paced startups, and top national universities.</span>
-              </p>
-            </div>
-
-          </div>
-      </div>
-    </section>
-
     <!-- ==================== SECTION 6: FEATURED CASE STUDIES (EXECUTIVE BUSINESS IMPACT) ==================== -->
     <section id="case-studies" class="py-20 lg:py-24 bg-cardDark/40 border-t border-white/10 relative scroll-mt-24">
       <div id="featured-stories" class="relative -top-24"></div>
@@ -1720,8 +1531,8 @@
               <span class="lang lang-en">Solving Critical Business Bottlenecks with <span class="text-sky-300">Measurable ROI</span>.</span>
             </h2>
             <p class="text-[15px] sm:text-base text-slate-300 leading-[1.65] max-w-prose font-sans">
-              <span class="lang lang-id">Ringkasan tantangan organisasi, nilai bisnis, dan hasil tervalidasi. Untuk demo interaktif, diagram arsitektur, dan simulasi sistem, kunjungi <a href="#hr-tech-lab" onclick="handleNavClick(event, '#hr-tech-lab')" class="text-cyanCustom underline hover:text-white">HR Technology Lab</a> di bawah.</span>
-              <span class="lang lang-en">Executive overview of organizational challenges, strategic value, and verified business impact. For architecture diagrams, spreadsheets, and live simulators, visit the <a href="#hr-tech-lab" onclick="handleNavClick(event, '#hr-tech-lab')" class="text-cyanCustom underline hover:text-white">HR Technology Lab</a> below.</span>
+              <span class="lang lang-id">Nugroho Amdal (Mas Amdal) merancang solusi operasional yang memotong beban kerja HR 30%–95%, menaikkan retensi peserta training +30%, dan mempercepat konversi coaching karier 1.150+ profesional. Jelajahi simulator interaktifnya di <a href="#hr-tech-lab" onclick="handleNavClick(event, '#hr-tech-lab')" class="text-goldLight underline hover:text-white">HR Technology Lab</a> tepat di bawah.</span>
+              <span class="lang lang-en">Nugroho Amdal (Mas Amdal) delivers operational solutions that cut HR administrative load by 30%–95%, lift trainee retention by +30%, and accelerate career outcomes for 1,150+ professionals. Explore the live interactive simulators in the <a href="#hr-tech-lab" onclick="handleNavClick(event, '#hr-tech-lab')" class="text-goldLight underline hover:text-white">HR Technology Lab</a> directly below.</span>
             </p>
           </div>
           <div class="shrink-0">
@@ -1851,880 +1662,10 @@
       </div>
     </section>
 
-    <!-- ==================== REKAM JEJAK KARIR & METRIK HR ==================== -->
-    <section id="experience" class="py-20 lg:py-24 relative scroll-mt-24">
-      <div class="max-w-[1180px] mx-auto px-5 sm:px-6 lg:px-8">
-        
-        <div class="max-w-3xl mb-12" data-aos="fade-up">
-          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-blue-600/20 border border-blue-500/30 text-xs font-bold uppercase tracking-wider text-blue-400 font-display mb-3">
-            <i class="fa-solid fa-timeline"></i>
-            <span class="lang lang-id">Rekam Jejak Karir Terverifikasi</span>
-            <span class="lang lang-en">Verified Career Track Record</span>
-          </div>
-          <h2 class="font-serif text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold text-white leading-[1.2] mb-4">
-            <span class="lang lang-id">Pengalaman Kerja Terverifikasi & Dampak Kuantitatif.</span>
-            <span class="lang lang-en">Verified Professional Roles & Quantitative Impact.</span>
-          </h2>
-          <p class="text-[15px] sm:text-base text-slate-300 leading-[1.65] max-w-prose font-sans">
-            <span class="lang lang-id">Memimpin siklus penuh People Operations, analitik tenaga kerja tingkat eksekutif, serta transformasi L&D di skala nasional dan global.</span>
-            <span class="lang lang-en">Leading end-to-end People Operations, executive workforce analytics, and L&D transformations across national and global footprints.</span>
-          </p>
-        </div>
-
-        <div class="mb-12 p-5 rounded-2xl bg-blue-950/50 border border-blue-500/35 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4" data-aos="fade-up">
-          <div class="text-sm text-slate-200 font-sans">
-            <strong class="text-white font-display block sm:inline">
-              <span class="lang lang-id">Sedang merekrut untuk peran HR Leader, People Operations, atau L&amp;D?</span>
-              <span class="lang lang-en">Hiring for an HR Lead, People Operations, or L&amp;D role?</span>
-            </strong>
-            <span class="text-slate-300 text-xs sm:text-sm block sm:inline sm:ml-1">
-              <span class="lang lang-id">Tersedia untuk penempatan Jakarta/Surabaya maupun Remote Global (APAC, EMEA, Americas).</span>
-              <span class="lang lang-en">Open to Jakarta/Surabaya or Global Remote roles (APAC, EMEA, Americas).</span>
-            </span>
-          </div>
-          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-            <a href="mailto:nugrohoamdal@gmail.com?subject=Request%20Tailored%20CV%20-%20HR%20%2F%20L%26D%20Role"
-               data-track-event="cta_recruiter_click" data-track-target="experience_email_tailored_cv"
-               class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyanCustom/40 text-cyan-300 hover:text-white font-display font-semibold text-xs transition-all">
-              <i class="fa-solid fa-envelope text-sky-400 text-sm"></i>
-              <span class="lang lang-id">Email &amp; Request Tailored CV</span>
-              <span class="lang lang-en">Email: Request Tailored CV</span>
-            </a>
-            <a href="https://www.linkedin.com/in/nugroho-amdal" target="_blank" rel="noopener noreferrer"
-               data-track-event="cta_recruiter_click" data-track-target="experience_linkedin"
-               class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-700 border border-white/15 text-slate-200 hover:text-white font-display font-semibold text-xs transition-all">
-              <i class="fa-brands fa-linkedin-in text-sky-400 text-sm"></i>
-              <span>LinkedIn</span>
-            </a>
-            <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20saya%20melihat%20portofolio%20Anda%20dan%20tertarik%20mendiskusikan%20peluang%20karir%20%2F%20peran%20HR%20profesional." target="_blank" rel="noopener noreferrer"
-               data-track-event="cta_recruiter_click" data-track-target="experience_whatsapp"
-               class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-display font-semibold text-xs transition-all">
-              <i class="fa-brands fa-whatsapp text-emerald-300 text-sm"></i>
-              <span class="lang lang-id">WhatsApp</span>
-              <span class="lang lang-en">WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Career Experience Cards Grid (Including Aeronef Academy & Jogja Flight) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          
-          <!-- Experience 1: PT Baugment Teknologi Edukasi -->
-          <div class="glass-card p-7 sm:p-8 rounded-3xl border-2 border-emerald-500/40" data-aos="fade-up" data-aos-delay="50">
-            <div class="flex items-center justify-between flex-wrap gap-2 text-xs font-bold text-gold font-display mb-2">
-              <span>Nov 2026 - Sekarang • Jakarta (Remote Advisory)</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Corporate Advisory Partner</span>
-            </div>
-            <h3 class="font-serif text-2xl font-bold text-white mb-1">PT Baugment Teknologi Edukasi</h3>
-            <div class="text-sm font-semibold text-sky-400 font-display mb-4">Subject Matter Expert (SME) &amp; Independent Advisor - KPI &amp; Performance Management</div>
-            
-            <ul class="space-y-2.5 text-sm text-slate-300 font-sans list-disc pl-5">
-              <li>
-                <span class="lang lang-id">Bertindak sebagai Subject Matter Expert (SME) dan Advisor kemitraan korporat dalam diagnostics manajemen performa, cascading KPI organisasi ke tingkat individu, dan target setting.</span>
-                <span class="lang lang-en">Serving as external Subject Matter Expert (SME) and corporate partner advisor in performance management diagnostics, organizational-to-individual KPI cascading, and target setting.</span>
-              </li>
-              <li>
-                <span class="lang lang-id">Merancang kalibrasi 360-degree performance review, dashboard pelaporan manajemen, serta kerangka performance coaching untuk klien institusi.</span>
-                <span class="lang lang-en">Designing 360-degree performance review calibrations, executive reporting dashboards, and performance coaching frameworks for institutional clients.</span>
-              </li>
-              <li>
-                <span class="lang lang-id">Memfasilitasi Learning Needs Analysis (LNA), kurikulum kompetensi, rubrik asesmen Kirkpatrick, workforce data storytelling, dan pemetaan jalur karier/kompetensi.</span>
-                <span class="lang lang-en">Facilitating Learning Needs Analysis (LNA), competency-based curricula, Kirkpatrick rubrics, workforce data storytelling, and career pathway mapping.</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Experience 2: The KPI Institute -->
-          <div class="glass-card p-7 sm:p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="100">
-            <div class="flex items-center justify-between flex-wrap gap-2 text-xs font-bold text-gold font-display mb-2">
-              <span>Feb 2025 - Jan 2026 • Melbourne, Australia (Remote)</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-blue-600/20 text-cyanCustom border border-blue-500/30">Global Scale</span>
-            </div>
-            <h3 class="font-serif text-2xl font-bold text-white mb-1">The KPI Institute</h3>
-            <div class="text-sm font-semibold text-sky-400 font-display mb-4">Global HR Specialist</div>
-            
-            <ul class="space-y-2.5 text-sm text-slate-300 font-sans list-disc pl-5">
-              <li>
-                <span class="lang lang-id">Memimpin operasional HR global untuk 500+ karyawan di 26 negara (APAC, EMEA, Americas) dengan akurasi penempatan pengembangan 92%.</span>
-                <span class="lang lang-en">Led global HR operations for 500+ employees across 26 countries (APAC, EMEA, Americas) with a 92% development accuracy rate.</span>
-              </li>
-              <li>
-                <span class="lang lang-id">Menyusun dan mempresentasikan laporan rutin Workforce Analytics (headcount, time-to-fill, turnover, retensi) langsung kepada C-level untuk persetujuan strategi tenaga kerja.</span>
-                <span class="lang lang-en">Compiled and presented regular Workforce Analytics reports (headcount, time-to-fill, turnover, retention) directly to C-level executives.</span>
-              </li>
-              <li>
-                <span class="lang lang-id">Merancang model Internal Facilitator Development yang memangkas biaya pelatihan eksternal hingga 40% sekaligus memperkuat retensi pemimpin internal.</span>
-                <span class="lang lang-en">Designed an Internal Facilitator Development model that cut external training costs by 40% while boosting internal leadership retention.</span>
-              </li>
-              <li>
-                <span class="lang lang-id">Menuntaskan rekrutmen 11 posisi spesialis hingga manajerial dalam 4 bulan serta mengelola evaluasi kinerja 360 derajat lintas zona waktu.</span>
-                <span class="lang lang-en">Closed 11 specialist-to-managerial roles within 4 months and managed cross-timezone 360-degree performance appraisal cycles.</span>
-              </li>
-              <li>
-                <span class="lang lang-id">Menangani langsung operasional HR, rekrutmen, &amp; koordinasi kinerja untuk jajaran global <strong>Management Consultants, Strategy/KPI Advisors, dan Certified Trainers</strong> — menguasai standar global <strong>KPI &amp; Performance Measurement, Balanced Scorecard (BSC), OKRs, Strategy Planning, Employee Performance Management, &amp; Performance Maturity Assessment</strong>.</span>
-                <span class="lang lang-en">Directly managed HR operations, hiring, &amp; performance coordination for TKI's global roster of <strong>Management Consultants, Strategy/KPI Advisors, and Certified Trainers</strong> — gaining deep insider fluency in <strong>KPI &amp; Performance Measurement, Balanced Scorecard (BSC), OKRs, Strategy Planning, Employee Performance Management, &amp; Performance Maturity Assessments</strong>.</span>
-              </li>
-              <li>
-                <span class="lang lang-id">Membangun otomasi integrasi Google Sheets ke HRIS in-house &amp; Asana API (1 jam/hari cek manual → 0 menit), <strong>Employer Branding untuk LMSL (Life Management Science Labs)</strong>, rekrutmen presisi berbasis <em>probing</em> kompetensi, serta program pengembangan personal &amp; sistem pertumbuhan karier internal.</span>
-                <span class="lang lang-en">Built Google Sheets-to-HRIS &amp; Asana API automations (1 hr/day manual check → 0 mins), drove <strong>Employer Branding for LMSL (Life Management Science Labs)</strong>, precision competency-probing hiring, and internal personal development &amp; career growth systems.</span>
-              </li>
-            </ul>
-            <div class="mt-4 pt-3.5 border-t border-white/10 flex flex-wrap gap-2">
-              <a href="https://www.linkedin.com/company/life-management-science-labs/posts/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gold/15 hover:bg-gold/25 border border-gold/40 text-goldLight text-xs font-display font-semibold transition-colors">
-                <i class="fa-brands fa-linkedin"></i>
-                <span class="lang lang-id">Bukti Employer Branding: LinkedIn LMSL ↗</span>
-                <span class="lang lang-en">Employer Branding Proof: LMSL LinkedIn ↗</span>
-              </a>
-              <a href="salary-benchmark-dashboard.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-slate-200 text-xs font-display font-semibold transition-colors">
-                <i class="fa-solid fa-earth-americas text-gold"></i>
-                <span class="lang lang-id">Simulasi 26-Country Salary ↗</span>
-                <span class="lang lang-en">26-Country Salary Simulator ↗</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Experience 3: Mr. BOB Kampung Inggris -->
-          <div class="glass-card p-7 sm:p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="150">
-            <div class="flex items-center justify-between flex-wrap gap-2 text-xs font-bold text-gold font-display mb-2">
-              <span>2023 - 2024 • Kediri (Onsite/Hybrid)</span>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold/15 text-goldLight border border-gold/35"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5.5a5 5 0 0 1-10 0V4z" fill="currentColor" fill-opacity="0.18" stroke="none"/><path d="M7 4h10v5.5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4.5a1.5 1.5 0 0 0-1.5 1.5v1A3 3 0 0 0 6 11.5h1"/><path d="M17 6h2.5A1.5 1.5 0 0 1 21 7.5v1a3 3 0 0 1-3 3h-1"/><line x1="12" y1="14.5" x2="12" y2="18.5"/><line x1="8" y1="20.5" x2="16" y2="20.5"/></svg>Best HR 2023</span>
-            </div>
-            <h3 class="font-serif text-2xl font-bold text-white mb-1">Mr. BOB Kampung Inggris</h3>
-            <div class="text-sm font-semibold text-sky-400 font-display mb-4">HR Generalist & Team Supervisor</div>
-            
-            <ul class="space-y-2.5 text-sm text-slate-300 font-sans list-disc pl-5">
-              <li>
-                <span class="lang lang-id">Meraih penghargaan <strong>Best HR of the Year 2023</strong> atas inovasi aplikasi evaluasi kinerja dan pembinaan kepemimpinan instruktur.</span>
-                <span class="lang lang-en">Awarded <strong>Best HR of the Year 2023</strong> for breakthrough HR app innovation and instructor leadership development.</span>
-              </li>
-              <li>
-                <span class="lang lang-id">Membangun aplikasi evaluasi tutor internal (Google Play Store & Apple App Store) yang memangkas rekapitulasi umpan balik 80+ tutor dari 48 jam menjadi 15-30 menit.</span>
-                <span class="lang lang-en">Built internal tutor performance app (Play Store & App Store) cutting feedback compilation for 80+ instructors from 48 hours to 15-30 minutes.</span>
-              </li>
-              <li>
-                <span class="lang lang-id">Memimpin rekrutmen volume tinggi berbasis <em>precision probing</em>: merekrut 40+ staf dalam 2 bulan (&gt;1.000 sourcing &amp; &gt;100 wawancara/bulan), menaikkan pelamar +40% melalui kampanye <strong>Employer Branding @lifeatmrbob</strong>, serta merancang program pengembangan personal &amp; sistem jenjang karier internal (MT &amp; Supervisor Coaching +18%).</span>
-                <span class="lang lang-en">Led high-volume precision-probing recruitment: 40+ hires in 2 months (&gt;1,000 sourced &amp; &gt;100 interviews/mo), lifted applicant volume +40% via <strong>@lifeatmrbob Employer Branding</strong>, and designed internal personal development &amp; career progression systems (MT &amp; Supervisor Coaching +18%).</span>
-              </li>
-              <li>
-                <span class="lang lang-id">Merancang kerangka KPI & SOP (+15% produktivitas tim) serta mengawal koordinasi payroll bi-weekly untuk 80+ staf dengan akurasi 100%.</span>
-                <span class="lang lang-en">Formulated KPI & SOP frameworks (+15% team productivity) and managed bi-weekly payroll for 80+ staff with 100% accuracy.</span>
-              </li>
-            </ul>
-            <div class="mt-4 pt-3.5 border-t border-white/10 flex flex-wrap gap-2">
-              <a href="https://www.instagram.com/lifeatmrbob/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gold/15 hover:bg-gold/25 border border-gold/40 text-goldLight text-xs font-display font-semibold transition-colors">
-                <i class="fa-brands fa-instagram"></i>
-                <span class="lang lang-id">Bukti Employer Branding: @lifeatmrbob (+40% Pelamar) ↗</span>
-                <span class="lang lang-en">Employer Branding Proof: @lifeatmrbob (+40% Applicants) ↗</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Experience 4: Aeronef Academy & Jogja Flight -->
-          <div class="glass-card p-7 sm:p-8 rounded-3xl border-2 border-sky-500/40" data-aos="fade-up" data-aos-delay="200">
-            <div class="flex items-center justify-between flex-wrap gap-2 text-xs font-bold text-gold font-display mb-2">
-              <span>Aviation Career Acceleration • Onsite/Hybrid</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">150+ Candidates Coached</span>
-            </div>
-            <h3 class="font-serif text-2xl font-bold text-white mb-1">Aeronef Academy & Jogja Flight</h3>
-            <div class="text-sm font-semibold text-sky-400 font-display mb-4">Career Coach & Aviation English Trainer</div>
-            
-            <ul class="space-y-2.5 text-sm text-slate-300 font-sans list-disc pl-5">
-              <li>
-                <span class="lang lang-id">Membimbing lebih dari 150 kandidat Cabin Crew dan Ground Staff dalam pengembangan kepribadian (Personality Development), etika profesional aviasi, serta kesiapan mental kerja menghadapi tahapan seleksi ketat maskapai penerbangan komersial nasional dan internasional.</span>
-                <span class="lang lang-en">Mentored over 150 Cabin Crew and Ground Staff candidates in Personality Development, professional aviation grooming standards, and psychological resilience for national and international airline selection.</span>
-              </li>
-              <li>
-                <span class="lang lang-id">Menyusun dan memfasilitasi kurikulum intensif Aviation English berstandar industri aviasi, mencakup simulasi wawancara bahasa Inggris, pengumuman kabin (Passenger Announcements/PA), in-flight communication, dan komunikasi operasional darurat.</span>
-                <span class="lang lang-en">Formulated and delivered an intensive Aviation English curriculum adhering to global aviation standards, covering English interview drills, in-flight passenger announcements (PA), and emergency crew communication.</span>
-              </li>
-              <li>
-                <span class="lang lang-id">Menyelenggarakan mock interview komprehensif, evaluasi grooming, dan bimbingan executive presence, yang secara konsisten melipatgandakan tingkat kelulusan dan keberhasilan penempatan kerja para peserta didik.</span>
-                <span class="lang lang-en">Conducted comprehensive mock interview panels, grooming assessments, and executive presence coaching, consistently accelerating placement and hiring success rates across commercial airline cohorts.</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Experience 5: TEI Recruitment -->
-          <div class="glass-card p-7 sm:p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="250">
-            <div class="flex items-center justify-between flex-wrap gap-2 text-xs font-bold text-gold font-display mb-2">
-              <span>Apr 2024 - Jan 2025 • L&D Internasional</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Global L&D</span>
-            </div>
-            <h3 class="font-serif text-2xl font-bold text-white mb-1">TEI Recruitment</h3>
-            <div class="text-sm font-semibold text-sky-400 font-display mb-4">Learning & Development Specialist</div>
-            
-            <ul class="space-y-2.5 text-sm text-slate-300 font-sans list-disc pl-5">
-              <li>
-                <span class="lang lang-id">Meningkatkan skor performa peserta 20% dan retensi 30% dalam 3 bulan melalui program onboarding, mentoring, dan 100+ Individual Development Plans (IDPs).</span>
-                <span class="lang lang-en">Increased trainee performance scores by 20% and retention by 30% within 3 months through structured onboarding and 100+ IDPs.</span>
-              </li>
-              <li>
-                <span class="lang lang-id">Membangun Internal LMS Zero-Cost dari nol berbasis Google Workspace (Sheets, Slides, Forms, Apps Script) dan Zoom untuk memantau 5-7 trainer (~4 kelas/trainer).</span>
-                <span class="lang lang-en">Engineered a Zero-Cost Internal LMS from scratch using Google Workspace and Zoom to coordinate 5-7 trainers (~4 classes/trainer).</span>
-              </li>
-              <li>
-                <span class="lang lang-id">Merancang kurikulum berbasis kompetensi, pelatihan pra-penempatan, dan evaluasi Kirkpatrick untuk mempersiapkan talenta industri <strong>Hospitality, Manufaktur, Otomotif, &amp; Medis</strong> ke pasar Timur Tengah &amp; Eropa (<strong>Saudi Arabia, Qatar, Turki, Rumania, &amp; Slovakia</strong>).</span>
-                <span class="lang lang-en">Designed competency-based curricula, pre-deployment workforce training, and Kirkpatrick evaluations preparing <strong>Hospitality, Manufacturing, Automotive, &amp; Medical</strong> talents for Middle East &amp; Europe placements (<strong>Saudi Arabia, Qatar, Turkey, Romania, &amp; Slovakia</strong>).</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Experience 6: Talent Up -->
-          <div class="glass-card p-7 sm:p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="300">
-            <div class="flex items-center justify-between flex-wrap gap-2 text-xs font-bold text-gold font-display mb-2">
-              <span>2023 - Sekarang • Coaching sejak Jan 2018</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">AI Ecosystem</span>
-            </div>
-            <h3 class="font-serif text-2xl font-bold text-white mb-1">Talent Up</h3>
-            <div class="text-sm font-semibold text-sky-400 font-display mb-4">Founder & AI-Enabled Systems Builder</div>
-            
-            <ul class="space-y-2.5 text-sm text-slate-300 font-sans list-disc pl-5">
-              <li>
-                <span class="lang lang-id">Membangun Career Coach AI (Gemini API web app untuk audit CV/LinkedIn, asesmen RIASEC/OCEAN, & deteksi loker scam) yang digunakan ~100 pengguna aktif (termasuk user berbayar).</span>
-                <span class="lang lang-en">Built Career Coach AI (Gemini API web app for resume audits, RIASEC/OCEAN psychometrics, & scam detection) adopted by ~100 active users (including paying customers).</span>
-              </li>
-              <li>
-                <span class="lang lang-id">Mengembangkan prototipe Job Apply AI serta mengintegrasikan otomasi bisnis webhook (Scalev, Mayar, Apps Script, Google Sheets) tanpa biaya server bulanan.</span>
-                <span class="lang lang-en">Engineered Job Apply AI prototype and integrated end-to-end webhook automation (Scalev, Mayar, Apps Script, Sheets) with zero monthly server cost.</span>
-              </li>
-              <li>
-                <span class="lang lang-id">Membimbing 1.150+ individu, memfasilitasi 100+ sesi pelatihan/seminar di institusi nasional & global, serta melayani 200+ pengguna modul e-learning.</span>
-                <span class="lang lang-en">Coached 1,150+ individuals, delivered 100+ training/speaking sessions nationwide and internationally, and served 200+ e-learning users.</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Experience 7: PT Angkasa Pura II (Persero) -->
-          <div class="glass-card p-7 sm:p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="350">
-            <div class="flex items-center justify-between flex-wrap gap-2 text-xs font-bold text-gold font-display mb-2">
-              <span>Jun 2019 - Des 2021 • Bandara Soekarno-Hatta</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-blue-600/20 text-blue-300 border border-blue-500/30">BUMN (SOE)</span>
-            </div>
-            <h3 class="font-serif text-2xl font-bold text-white mb-1">PT Angkasa Pura II (Persero)</h3>
-            <div class="text-sm font-semibold text-sky-400 font-display mb-4">Digital Service Staff & Training Officer</div>
-            
-            <ul class="space-y-2.5 text-sm text-slate-300 font-sans list-disc pl-5">
-              <li>
-                <span class="lang lang-id">Mendukung operasional layanan digital untuk rata-rata 40.000 penumpang harian, menaikkan kepuasan pelanggan 20% dan memangkas downtime sistem 15%.</span>
-                <span class="lang lang-en">Supported digital operations serving 40,000 daily passengers, lifting customer satisfaction by 20% and reducing system downtime by 15%.</span>
-              </li>
-              <li>
-                <span class="lang lang-id">Berkolaborasi lintas fungsi dalam pengujian fungsional, dokumentasi kendala, serta pengelolaan 140+ perangkat digital bandara berstandar aviasi.</span>
-                <span class="lang lang-en">Collaborated cross-functionally on functional testing, documentation, and maintenance of 140+ aviation-standard digital devices.</span>
-              </li>
-              <li>
-                <span class="lang lang-id">Merancang dan membawakan pelatihan Business English komunikasi operasional khusus untuk staf bandara, Assistant Manager, Manager, hingga jajaran Senior Management.</span>
-                <span class="lang lang-en">Designed and delivered tailored operational Business English communication training for airport staff, Assistant Managers, Managers, and Senior Management.</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Experience 8: Nuansa Indonesia -->
-          <div class="glass-card p-7 sm:p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="400">
-            <div class="flex items-center justify-between flex-wrap gap-2 text-xs font-bold text-gold font-display mb-2">
-              <span>Executive Operations & Commercial</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-white/10">Executive Leadership</span>
-            </div>
-            <h3 class="font-serif text-2xl font-bold text-white mb-1">Nuansa Indonesia</h3>
-            <div class="text-sm font-semibold text-sky-400 font-display mb-4">Chief Operating Officer (COO)</div>
-            
-            <ul class="space-y-2.5 text-sm text-slate-300 font-sans list-disc pl-5">
-              <li>
-                <span class="lang lang-id">Memimpin logistik dan operasional bisnis end-to-end, mengoptimalkan struktur biaya sembari menjaga standar layanan pelanggan.</span>
-                <span class="lang lang-en">Directed end-to-end business operations and logistics, optimizing cost structures while sustaining top-tier service standards.</span>
-              </li>
-              <li>
-                <span class="lang lang-id">Membangun kemitraan strategis dengan pemasok utama dan mengamankan klien korporat melalui pitch penawaran terarah.</span>
-                <span class="lang lang-en">Established strategic supplier partnerships and secured corporate clients through targeted commercial pitches.</span>
-              </li>
-            </ul>
-          </div>
-
-        </div>
-
-        <!-- 3-Column Skills & Tech Stack -->
-        <div class="mt-20">
-          <div class="text-center max-w-3xl mx-auto mb-12" data-aos="fade-up">
-            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">
-              <span class="lang lang-id">Keahlian Inti, Sistem & Teknologi Stack</span>
-              <span class="lang lang-en">Core Skills, Systems & Tech Stack</span>
-            </h3>
-            <p class="text-sm text-slate-400 font-sans">
-              <span class="lang lang-id">Kombinasi kapabilitas People & Culture, arsitektur otomasi alur kerja, dan analitik data SDM.</span>
-              <span class="lang lang-en">Integrated capabilities across People & Culture, workflow automation architecture, and workforce analytics.</span>
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            
-            <!-- Col 1 -->
-            <div class="glass-card p-6 sm:p-7 rounded-2xl" data-aos="fade-up" data-aos-delay="100">
-              <div class="inline-block px-3 py-1 rounded-lg bg-blue-600 text-white font-display text-xs font-bold uppercase tracking-wider mb-5">
-                People Operations & L&D
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Global HR Operations (26 Countries)</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Workforce Analytics & C-Level Reporting</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">360-Degree Performance Appraisal</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">High-Volume & Managerial Recruitment</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Competency-Based TNA & IDPs</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Kirkpatrick L&D Evaluation</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Employee Lifecycle & Relations</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Payroll Coordination & Labor Law</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Employer Branding</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Executive Coaching & Facilitation</span>
-              </div>
-            </div>
-
-            <!-- Col 2 -->
-            <div class="glass-card p-6 sm:p-7 rounded-2xl" data-aos="fade-up" data-aos-delay="200">
-              <div class="inline-block px-3 py-1 rounded-lg bg-cyan-700 text-white font-display text-xs font-bold uppercase tracking-wider mb-5">
-                HR Tech & Workflow Automation
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Google Apps Script</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Google Workspace Data Architecture</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">REST API & Webhook Integration</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">In-House HRIS Integration</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Asana Workflow Automation</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Google Cloud AI Studio (Gemini API)</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Deterministic Workflow Design</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Zero-Cost LMS Architecture</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Nginx & Hermes Routing</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Git & VS Code CLI</span>
-              </div>
-            </div>
-
-            <!-- Col 3 -->
-            <div class="glass-card p-6 sm:p-7 rounded-2xl" data-aos="fade-up" data-aos-delay="300">
-              <div class="inline-block px-3 py-1 rounded-lg bg-indigo-600 text-white font-display text-xs font-bold uppercase tracking-wider mb-5">
-                HR Tech & Analytics Tools
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">BambooHR (HRIS)</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Teamtailor (ATS)</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">LinkedIn Recruiter</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Boolean & X-Ray Search</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">HR Dashboards & KPI Design</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Advanced Google Sheets & Excel</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Time-to-Fill & Retention Metrics</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Deel / Remote Global Ops Concepts</span>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </section>
-
     <!-- ==================== 4 AI & SYSTEMS CASE STUDIES ==================== -->
     <section id="hr-tech-lab" class="py-20 lg:py-24 relative scroll-mt-24">
       <div id="ai-systems" class="relative -top-24"></div>
       <div class="max-w-[1180px] mx-auto px-5 sm:px-6 lg:px-8">
-
-        <!-- ==================== WHAT I CAN PROVIDE YOU (PROBLEM & SOLUTION MATRIX) ==================== -->
-        <div id="capability-matrix" class="mb-20" data-aos="fade-up">
-          <!-- Matrix Section Header -->
-          <div class="max-w-3xl mb-12">
-            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-cyan-500/20 border border-cyan-500/30 text-xs font-bold uppercase tracking-wider text-cyan-400 font-display mb-3">
-              <i class="fa-solid fa-layer-group"></i>
-              <span>CAPABILITY &amp; VALUE MATRIX</span>
-            </div>
-            <h2 class="font-serif text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold text-white leading-[1.2] mb-4">
-              <span class="lang lang-id">Masalah yang Saya Pecahkan &amp; Solusi yang Saya Berikan</span>
-              <span class="lang lang-en">What I Can Provide You: Problems Solved &amp; Solutions Delivered</span>
-            </h2>
-            <p class="text-[15px] sm:text-base text-slate-300 leading-[1.65] max-w-prose font-sans">
-              <span class="lang lang-id">Dipetakan berdasarkan tingkat kompleksitas—mulai dari arsitektur sistem HR berskala enterprise hingga pendampingan karier personal.</span>
-              <span class="lang lang-en">Mapped by complexity level—from enterprise-scale HR system architecture to personalized career coaching.</span>
-            </p>
-          </div>
-
-          <!-- 7-Card Complexity-Ordered Grid (Level 1 to Level 7) -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-16">
-
-            <!-- Card 1: Enterprise Architecture (Level 1 - Highest Complexity) -->
-            <div class="glass-card p-6 sm:p-7 rounded-2xl border border-white/10 bg-slate-900/60 relative overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-cyan-500/40 group hover:shadow-2xl hover:shadow-cyan-500/5">
-              <div>
-                <!-- Minimalist Header Eyebrow -->
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <div class="inline-flex items-center space-x-1.5 text-xs font-semibold tracking-wider uppercase text-cyan-400 font-display">
-                    <i class="fa-solid fa-server mr-1"></i>
-                    <span>01 • ENTERPRISE ARCHITECTURE</span>
-                  </div>
-                  <span class="text-[11px] font-medium uppercase tracking-wider text-cyan-300/80 font-display">
-                    <span class="lang lang-id">Level 1 • Tertinggi</span>
-                    <span class="lang lang-en">Level 1 • Highest</span>
-                  </span>
-                </div>
-
-                <!-- Card Title -->
-                <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mb-3.5 leading-snug group-hover:text-cyan-300 transition-colors">
-                  <span class="lang lang-id">Enterprise HRIS, Payroll (PPh 21 TER) &amp; People Analytics</span>
-                  <span class="lang lang-en">Enterprise HRIS, Payroll (PPh 21 TER) &amp; People Analytics</span>
-                </h3>
-
-                <!-- Problem & Solution Block -->
-                <div class="space-y-3 text-sm text-slate-300 font-sans mb-5">
-                  <!-- Problem -->
-                  <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5">
-                    <div class="font-display text-[11px] uppercase tracking-wider font-bold text-rose-400 mb-1.5 flex items-center">
-                      <i class="fa-solid fa-triangle-exclamation mr-1.5 text-rose-400 text-xs"></i>
-                      <span class="lang lang-id">Tantangan &amp; Masalah Kritis:</span>
-                      <span class="lang lang-en">Critical Problem / Bottleneck:</span>
-                    </div>
-                    <p class="leading-relaxed text-xs sm:text-sm text-slate-300">
-                      <span class="lang lang-id">Admin HR &amp; payroll manual rawan error regulasi (PPh 21 TER, BPJS, PP 35/2021), rekap kinerja lambat (48 jam), dan keputusan budaya tanpa data.</span>
-                      <span class="lang lang-en">Manual HR admin &amp; payroll are prone to regulatory calculation errors (PPh 21 TER, BPJS, PP 35/2021), slow performance aggregation (48+ hrs), and data-blind culture decisions.</span>
-                    </p>
-                  </div>
-
-                  <!-- Solution -->
-                  <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5">
-                    <div class="font-display text-[11px] uppercase tracking-wider font-bold text-emerald-400 mb-1.5 flex items-center">
-                      <i class="fa-solid fa-circle-check mr-1.5 text-emerald-400 text-xs"></i>
-                      <span class="lang lang-id">Solusi yang Saya Berikan:</span>
-                      <span class="lang lang-en">Delivered Solution:</span>
-                    </div>
-                    <p class="leading-relaxed text-xs sm:text-sm text-slate-300">
-                      <span class="lang lang-id">Membangun sistem HRIS, Payroll, MPP Recruitment &amp; EVP Diagnostic zero-macro (Google Sheets, Apps Script, API) yang memangkas beban admin 30%–95% dengan 33 audit otomatis.</span>
-                      <span class="lang lang-en">Architecting zero-macro HRIS, Payroll, MPP Recruitment &amp; EVP Diagnostic systems (Google Sheets, Apps Script, API) cutting admin workload by 30%–95% with 33 automated internal audit checks.</span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Target Audience Footer -->
-              <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-400 gap-1.5 sm:gap-2">
-                <div class="flex items-center space-x-1.5 text-slate-400 flex-shrink-0">
-                  <i class="fa-solid fa-bullseye text-cyan-400 text-xs"></i>
-                  <span class="font-semibold font-display uppercase tracking-wider text-[11px]">
-                    <span class="lang lang-id">Target:</span>
-                    <span class="lang lang-en">Target:</span>
-                  </span>
-                </div>
-                <div class="font-medium text-slate-200 sm:text-right">
-                  <span class="lang lang-id">Direksi, VP Human Capital, HR Manager, Pemilik Bisnis</span>
-                  <span class="lang lang-en">Board of Directors, VP Human Capital, HR Managers, Business Owners</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card 2: Governance & Global Ops (Level 2) -->
-            <div class="glass-card p-6 sm:p-7 rounded-2xl border border-white/10 bg-slate-900/60 relative overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-indigo-500/40 group hover:shadow-2xl hover:shadow-indigo-500/5">
-              <div>
-                <!-- Minimalist Header Eyebrow -->
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <div class="inline-flex items-center space-x-1.5 text-xs font-semibold tracking-wider uppercase text-indigo-400 font-display">
-                    <i class="fa-solid fa-globe mr-1"></i>
-                    <span>02 • GOVERNANCE &amp; GLOBAL OPS</span>
-                  </div>
-                  <span class="text-[11px] font-medium uppercase tracking-wider text-gold/85 font-display">
-                    <span class="lang lang-id">Level 2 • Kompleks</span>
-                    <span class="lang lang-en">Level 2 • Complex</span>
-                  </span>
-                </div>
-
-                <!-- Card Title -->
-                <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mb-3.5 leading-snug group-hover:text-goldLight transition-colors">
-                  <span class="lang lang-id">Global People Operations, SOP &amp; ISO/SMK3 Governance</span>
-                  <span class="lang lang-en">Global People Operations, SOP &amp; ISO/SMK3 Governance</span>
-                </h3>
-
-                <!-- Problem & Solution Block -->
-                <div class="space-y-3 text-sm text-slate-300 font-sans mb-5">
-                  <!-- Problem -->
-                  <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5">
-                    <div class="font-display text-[11px] uppercase tracking-wider font-bold text-rose-400 mb-1.5 flex items-center">
-                      <i class="fa-solid fa-triangle-exclamation mr-1.5 text-rose-400 text-xs"></i>
-                      <span class="lang lang-id">Tantangan &amp; Masalah Kritis:</span>
-                      <span class="lang lang-en">Critical Problem / Bottleneck:</span>
-                    </div>
-                    <p class="leading-relaxed text-xs sm:text-sm text-slate-300">
-                      <span class="lang lang-id">Operasional HR lintas negara/zona waktu tidak terstandar, gap kepatuhan mutu/K3, serta tingginya turnover 90 hari akibat onboarding buruk.</span>
-                      <span class="lang lang-en">Non-standardized cross-border/multi-timezone HR operations, quality/OHS compliance gaps, and high 90-day turnover driven by fragmented onboarding.</span>
-                    </p>
-                  </div>
-
-                  <!-- Solution -->
-                  <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5">
-                    <div class="font-display text-[11px] uppercase tracking-wider font-bold text-emerald-400 mb-1.5 flex items-center">
-                      <i class="fa-solid fa-circle-check mr-1.5 text-emerald-400 text-xs"></i>
-                      <span class="lang lang-id">Solusi yang Saya Berikan:</span>
-                      <span class="lang lang-en">Delivered Solution:</span>
-                    </div>
-                    <p class="leading-relaxed text-xs sm:text-sm text-slate-300">
-                      <span class="lang lang-id">Standardisasi SOP berbasis ISO 9001:2015, ISO 45001:2018 &amp; SMK3, sistem 360-degree review, dan alur onboarding terpadu (+30% retensi 90 hari, pengalaman 26 negara).</span>
-                      <span class="lang lang-en">SOP standardization anchored in ISO 9001:2015, ISO 45001:2018 &amp; SMK3 frameworks, 360-degree review systems, and unified onboarding pipelines (+30% 90-day retention, 26 countries experience).</span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Target Audience Footer -->
-              <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-400 gap-1.5 sm:gap-2">
-                <div class="flex items-center space-x-1.5 text-slate-400 flex-shrink-0">
-                  <i class="fa-solid fa-bullseye text-indigo-400 text-xs"></i>
-                  <span class="font-semibold font-display uppercase tracking-wider text-[11px]">
-                    <span class="lang lang-id">Target:</span>
-                    <span class="lang lang-en">Target:</span>
-                  </span>
-                </div>
-                <div class="font-medium text-slate-200 sm:text-right">
-                  <span class="lang lang-id">Perusahaan Multinasional/Remote, Manufaktur, Tim HR Scaling</span>
-                  <span class="lang lang-en">Multinational/Remote Companies, Manufacturing, Scaling HR Teams</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card 3: Talent Acquisition & EVP (Level 3) -->
-            <div class="glass-card p-6 sm:p-7 rounded-2xl border border-white/10 bg-slate-900/60 relative overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-teal-500/40 group hover:shadow-2xl hover:shadow-teal-500/5">
-              <div>
-                <!-- Minimalist Header Eyebrow -->
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <div class="inline-flex items-center space-x-1.5 text-xs font-semibold tracking-wider uppercase text-teal-400 font-display">
-                    <i class="fa-solid fa-user-plus mr-1"></i>
-                    <span>03 • TALENT ACQUISITION &amp; EVP</span>
-                  </div>
-                  <span class="text-[11px] font-medium uppercase tracking-wider text-teal-300/80 font-display">
-                    <span class="lang lang-id">Level 3 • Taktis</span>
-                    <span class="lang lang-en">Level 3 • Tactical</span>
-                  </span>
-                </div>
-
-                <!-- Card Title -->
-                <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mb-3.5 leading-snug group-hover:text-teal-300 transition-colors">
-                  <span class="lang lang-id">Data-Driven Recruitment Funnel, ATS &amp; EVP Employer Branding</span>
-                  <span class="lang lang-en">Data-Driven Recruitment Funnel, ATS &amp; EVP Employer Branding</span>
-                </h3>
-
-                <!-- Problem & Solution Block -->
-                <div class="space-y-3 text-sm text-slate-300 font-sans mb-5">
-                  <!-- Problem -->
-                  <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5">
-                    <div class="font-display text-[11px] uppercase tracking-wider font-bold text-rose-400 mb-1.5 flex items-center">
-                      <i class="fa-solid fa-triangle-exclamation mr-1.5 text-rose-400 text-xs"></i>
-                      <span class="lang lang-id">Tantangan &amp; Masalah Kritis:</span>
-                      <span class="lang lang-en">Critical Problem / Bottleneck:</span>
-                    </div>
-                    <p class="leading-relaxed text-xs sm:text-sm text-slate-300">
-                      <span class="lang lang-id">Time-to-hire lambat karena rekrutmen berbasis intuisi, talent pool berantakan, dan kandidat resign akibat 'janji manis' lowongan tidak sesuai realita.</span>
-                      <span class="lang lang-en">Protracted time-to-hire from intuition-based hiring, disorganized talent pools, and early attrition caused by misleading job postings misaligned with workplace reality.</span>
-                    </p>
-                  </div>
-
-                  <!-- Solution -->
-                  <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5">
-                    <div class="font-display text-[11px] uppercase tracking-wider font-bold text-emerald-400 mb-1.5 flex items-center">
-                      <i class="fa-solid fa-circle-check mr-1.5 text-emerald-400 text-xs"></i>
-                      <span class="lang lang-id">Solusi yang Saya Berikan:</span>
-                      <span class="lang lang-en">Delivered Solution:</span>
-                    </div>
-                    <p class="leading-relaxed text-xs sm:text-sm text-slate-300">
-                      <span class="lang lang-id">Transformasi rekrutmen menjadi marketing funnel berbasis data (ATS Teamtailor/BambooHR, SLA/TAT tracking) &amp; audit EVP agar iklan lowongan jujur dan tepat sasaran.</span>
-                      <span class="lang lang-en">Transforming recruitment into a data-driven marketing funnel (ATS Teamtailor/BambooHR, SLA/TAT tracking) &amp; rigorous EVP audits to ensure authentic, high-converting vacancy ads.</span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Target Audience Footer -->
-              <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-400 gap-1.5 sm:gap-2">
-                <div class="flex items-center space-x-1.5 text-slate-400 flex-shrink-0">
-                  <i class="fa-solid fa-bullseye text-teal-400 text-xs"></i>
-                  <span class="font-semibold font-display uppercase tracking-wider text-[11px]">
-                    <span class="lang lang-id">Target:</span>
-                    <span class="lang lang-en">Target:</span>
-                  </span>
-                </div>
-                <div class="font-medium text-slate-200 sm:text-right">
-                  <span class="lang lang-id">Talent Acquisition Lead, Recruitment Team, Hiring Manager</span>
-                  <span class="lang lang-en">Talent Acquisition Leads, Recruitment Teams, Hiring Managers</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card 4: Corporate L&D & Training (Level 4) -->
-            <div class="glass-card p-6 sm:p-7 rounded-2xl border border-white/10 bg-slate-900/60 relative overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-emerald-500/40 group hover:shadow-2xl hover:shadow-emerald-500/5">
-              <div>
-                <!-- Minimalist Header Eyebrow -->
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <div class="inline-flex items-center space-x-1.5 text-xs font-semibold tracking-wider uppercase text-emerald-400 font-display">
-                    <i class="fa-solid fa-chalkboard-user mr-1"></i>
-                    <span>04 • CORPORATE L&amp;D &amp; TRAINING</span>
-                  </div>
-                  <span class="text-[11px] font-medium uppercase tracking-wider text-emerald-300/80 font-display">
-                    <span class="lang lang-id">Level 4 • Terapan</span>
-                    <span class="lang lang-en">Level 4 • Applied</span>
-                  </span>
-                </div>
-
-                <!-- Card Title -->
-                <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mb-3.5 leading-snug group-hover:text-emerald-300 transition-colors">
-                  <span class="lang lang-id">Corporate In-House Training, LMS &amp; Internal Facilitator Setup</span>
-                  <span class="lang lang-en">Corporate In-House Training, LMS &amp; Internal Facilitator Setup</span>
-                </h3>
-
-                <!-- Problem & Solution Block -->
-                <div class="space-y-3 text-sm text-slate-300 font-sans mb-5">
-                  <!-- Problem -->
-                  <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5">
-                    <div class="font-display text-[11px] uppercase tracking-wider font-bold text-rose-400 mb-1.5 flex items-center">
-                      <i class="fa-solid fa-triangle-exclamation mr-1.5 text-rose-400 text-xs"></i>
-                      <span class="lang lang-id">Tantangan &amp; Masalah Kritis:</span>
-                      <span class="lang lang-en">Critical Problem / Bottleneck:</span>
-                    </div>
-                    <p class="leading-relaxed text-xs sm:text-sm text-slate-300">
-                      <span class="lang lang-id">Biaya vendor training eksternal membengkak namun materi kurang aplikatif di lapangan dan minim evaluasi dampak pasca-pelatihan.</span>
-                      <span class="lang lang-en">Ballooning external vendor training fees delivering generic, non-applicable content with negligible post-training business impact evaluation.</span>
-                    </p>
-                  </div>
-
-                  <!-- Solution -->
-                  <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5">
-                    <div class="font-display text-[11px] uppercase tracking-wider font-bold text-emerald-400 mb-1.5 flex items-center">
-                      <i class="fa-solid fa-circle-check mr-1.5 text-emerald-400 text-xs"></i>
-                      <span class="lang lang-id">Solusi yang Saya Berikan:</span>
-                      <span class="lang lang-en">Delivered Solution:</span>
-                    </div>
-                    <p class="leading-relaxed text-xs sm:text-sm text-slate-300">
-                      <span class="lang lang-id">Desain kurikulum kustom, zero-cost LMS, pelatihan Internal Facilitator bersertifikasi BNSP Level 4 (hemat biaya training 40%), &amp; workshop HR Analytics/AI.</span>
-                      <span class="lang lang-en">Custom instructional curriculum design, zero-cost LMS architecture, BNSP Level 4 certified Internal Facilitator bootcamps (cutting training costs by 40%), &amp; practical HR Analytics/AI workshops.</span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Target Audience Footer -->
-              <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-400 gap-1.5 sm:gap-2">
-                <div class="flex items-center space-x-1.5 text-slate-400 flex-shrink-0">
-                  <i class="fa-solid fa-bullseye text-emerald-400 text-xs"></i>
-                  <span class="font-semibold font-display uppercase tracking-wider text-[11px]">
-                    <span class="lang lang-id">Target:</span>
-                    <span class="lang lang-en">Target:</span>
-                  </span>
-                </div>
-                <div class="font-medium text-slate-200 sm:text-right">
-                  <span class="lang lang-id">L&amp;D Manager, HRD Korporat, BUMN/Instansi, Universitas</span>
-                  <span class="lang lang-en">L&amp;D Managers, Corporate HRDs, SOEs/Institutions, Universities</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card 5: Executive Mentorship (Level 5) -->
-            <div class="glass-card p-6 sm:p-7 rounded-2xl border border-white/10 bg-slate-900/60 relative overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-amber-500/40 group hover:shadow-2xl hover:shadow-amber-500/5">
-              <div>
-                <!-- Minimalist Header Eyebrow -->
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <div class="inline-flex items-center space-x-1.5 text-xs font-semibold tracking-wider uppercase text-amber-400 font-display">
-                    <i class="fa-solid fa-user-tie mr-1"></i>
-                    <span>05 • EXECUTIVE MENTORSHIP</span>
-                  </div>
-                  <span class="text-[11px] font-medium uppercase tracking-wider text-amber-300/80 font-display">
-                    <span class="lang lang-id">Level 5 • Eksekutif</span>
-                    <span class="lang lang-en">Level 5 • Executive</span>
-                  </span>
-                </div>
-
-                <!-- Card Title -->
-                <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mb-3.5 leading-snug group-hover:text-amber-300 transition-colors">
-                  <span class="lang lang-id">C-Level &amp; BUMN Executive Leadership &amp; Diplomatic English Coaching</span>
-                  <span class="lang lang-en">C-Level &amp; SOE Executive Leadership &amp; Diplomatic English Coaching</span>
-                </h3>
-
-                <!-- Problem & Solution Block -->
-                <div class="space-y-3 text-sm text-slate-300 font-sans mb-5">
-                  <!-- Problem -->
-                  <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5">
-                    <div class="font-display text-[11px] uppercase tracking-wider font-bold text-rose-400 mb-1.5 flex items-center">
-                      <i class="fa-solid fa-triangle-exclamation mr-1.5 text-rose-400 text-xs"></i>
-                      <span class="lang lang-id">Tantangan &amp; Masalah Kritis:</span>
-                      <span class="lang lang-en">Critical Problem / Bottleneck:</span>
-                    </div>
-                    <p class="leading-relaxed text-xs sm:text-sm text-slate-300">
-                      <span class="lang lang-id">Pimpinan unit kuat secara teknis namun kesulitan menyajikan laporan ringkas ke Direksi atau bernegosiasi dalam bahasa Inggris dengan mitra global.</span>
-                      <span class="lang lang-en">Technically proficient department leaders struggling with concise executive synthesis (Board reporting) or high-stakes English negotiations with global partners.</span>
-                    </p>
-                  </div>
-
-                  <!-- Solution -->
-                  <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5">
-                    <div class="font-display text-[11px] uppercase tracking-wider font-bold text-emerald-400 mb-1.5 flex items-center">
-                      <i class="fa-solid fa-circle-check mr-1.5 text-emerald-400 text-xs"></i>
-                      <span class="lang lang-id">Solusi yang Saya Berikan:</span>
-                      <span class="lang lang-en">Delivered Solution:</span>
-                    </div>
-                    <p class="leading-relaxed text-xs sm:text-sm text-slate-300">
-                      <span class="lang lang-id">Coaching 1-on-1 berbasis BLUF Framework &amp; diplomatic hedging (teruji mendampingi Division Head BUMN aviasi negosiasi dengan 46 maskapai internasional).</span>
-                      <span class="lang lang-en">1-on-1 coaching anchored in the BLUF Framework &amp; diplomatic hedging (proven track record coaching aviation SOE Division Heads in negotiations across 46 international airlines).</span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Target Audience Footer -->
-              <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-400 gap-1.5 sm:gap-2">
-                <div class="flex items-center space-x-1.5 text-slate-400 flex-shrink-0">
-                  <i class="fa-solid fa-bullseye text-amber-400 text-xs"></i>
-                  <span class="font-semibold font-display uppercase tracking-wider text-[11px]">
-                    <span class="lang lang-id">Target:</span>
-                    <span class="lang lang-en">Target:</span>
-                  </span>
-                </div>
-                <div class="font-medium text-slate-200 sm:text-right">
-                  <span class="lang lang-id">C-Level, VP, Division Head BUMN, Senior Manager</span>
-                  <span class="lang lang-en">C-Level, VP, SOE Division Heads, Senior Managers</span>
-                </div>
-              </div>
-            </div>
-
-                        <!-- Card 6: Keynote Speaking & Campus/Brand Events (Level 6 - New) -->
-            <div class="glass-card p-6 sm:p-7 rounded-2xl border border-white/10 bg-slate-900/60 relative overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-sky-500/40 group hover:shadow-2xl hover:shadow-sky-500/5">
-              <div>
-                <!-- Minimalist Header Eyebrow -->
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <div class="inline-flex items-center space-x-1.5 text-xs font-semibold tracking-wider uppercase text-sky-400 font-display">
-                    <i class="fa-solid fa-microphone-lines mr-1"></i>
-                    <span>06 • KEYNOTE SPEAKING &amp; CAMPUS/BRAND EVENTS</span>
-                  </div>
-                  <span class="text-[11px] font-medium uppercase tracking-wider text-sky-300/80 font-display">
-                    <span class="lang lang-id">Level 6 • Edukatif &amp; Publik</span>
-                    <span class="lang lang-en">Level 6 • Public &amp; Educational</span>
-                  </span>
-                </div>
-
-                <!-- Card Title -->
-                <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mb-3.5 leading-snug group-hover:text-sky-300 transition-colors">
-                  <span class="lang lang-id">Keynote Speaker, Webinar &amp; Campus/Brand Workshop Facilitator</span>
-                  <span class="lang lang-en">Keynote Speaker, Webinar &amp; Campus/Brand Workshop Facilitator</span>
-                </h3>
-
-                <!-- Problem & Solution Block -->
-                <div class="space-y-3 text-sm text-slate-300 font-sans mb-5">
-                  <!-- Problem -->
-                  <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5">
-                    <div class="font-display text-[11px] uppercase tracking-wider font-bold text-rose-400 mb-1.5 flex items-center">
-                      <i class="fa-solid fa-triangle-exclamation mr-1.5 text-rose-400 text-xs"></i>
-                      <span class="lang lang-id">Tantangan &amp; Masalah Kritis:</span>
-                      <span class="lang lang-en">Critical Problem / Bottleneck:</span>
-                    </div>
-                    <p class="leading-relaxed text-xs sm:text-sm text-slate-300">
-                      <span class="lang lang-id">Materi seminar kampus maupun event brand sering kali terlalu teoretis dan terputus dari standar rekrutmen maupun teknologi HR global saat ini.</span>
-                      <span class="lang lang-en">Campus seminars and brand events often rely on outdated theory disconnected from real global recruitment standards and modern HR technology.</span>
-                    </p>
-                  </div>
-
-                  <!-- Solution -->
-                  <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5">
-                    <div class="font-display text-[11px] uppercase tracking-wider font-bold text-emerald-400 mb-1.5 flex items-center">
-                      <i class="fa-solid fa-circle-check mr-1.5 text-emerald-400 text-xs"></i>
-                      <span class="lang lang-id">Solusi yang Saya Berikan:</span>
-                      <span class="lang lang-en">Delivered Solution:</span>
-                    </div>
-                    <p class="leading-relaxed text-xs sm:text-sm text-slate-300">
-                      <span class="lang lang-id">Membawakan keynote speech &amp; workshop interaktif berbasis praktik HR global—teruji di Universitas Brawijaya, UM, UTM, organisasi internasional (AIESEC), hingga platform HR Tech (NusaWork).</span>
-                      <span class="lang lang-en">Delivering high-impact keynote speeches and interactive workshops grounded in global HR practice—proven across Brawijaya University, UM, UTM, AIESEC, and HR Tech platforms (NusaWork).</span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Target Audience Footer -->
-              <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-400 gap-1.5 sm:gap-2">
-                <div class="flex items-center space-x-1.5 text-slate-400 flex-shrink-0">
-                  <i class="fa-solid fa-bullseye text-sky-400 text-xs"></i>
-                  <span class="font-semibold font-display uppercase tracking-wider text-[11px]">
-                    <span class="lang lang-id">Target:</span>
-                    <span class="lang lang-en">Target:</span>
-                  </span>
-                </div>
-                <div class="font-medium text-slate-200 sm:text-right">
-                  <span class="lang lang-id">Universitas &amp; Organisasi Mahasiswa (AIESEC), Brand &amp; HR Tech, Event Organizer</span>
-                  <span class="lang lang-en">Universities &amp; Student Organizations (AIESEC), Brands &amp; HR Tech, Event Organizers</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card 7: Career & Personal Growth (Level 7 - Most Accessible) -->
-            <div class="glass-card p-6 sm:p-7 rounded-2xl border border-white/10 bg-slate-900/60 relative overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-purple-500/40 group hover:shadow-2xl hover:shadow-purple-500/5">
-              <div>
-                <!-- Minimalist Header Eyebrow -->
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <div class="inline-flex items-center space-x-1.5 text-xs font-semibold tracking-wider uppercase text-purple-400 font-display">
-                    <i class="fa-solid fa-compass mr-1"></i>
-                    <span>07 • CAREER &amp; PERSONAL GROWTH</span>
-                  </div>
-                  <span class="text-[11px] font-medium uppercase tracking-wider text-gold/85 font-display">
-                    <span class="lang lang-id">Level 7 • Aksesibel</span>
-                    <span class="lang lang-en">Level 7 • Accessible</span>
-                  </span>
-                </div>
-
-                <!-- Card Title -->
-                <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mb-3.5 leading-snug group-hover:text-goldLight transition-colors">
-                  <span class="lang lang-id">Career Coaching (Entry-Level to Managerial) &amp; Personal Development</span>
-                  <span class="lang lang-en">Career Coaching (Entry-Level to Managerial) &amp; Personal Development</span>
-                </h3>
-
-                <!-- Problem & Solution Block -->
-                <div class="space-y-3 text-sm text-slate-300 font-sans mb-5">
-                  <!-- Problem -->
-                  <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5">
-                    <div class="font-display text-[11px] uppercase tracking-wider font-bold text-rose-400 mb-1.5 flex items-center">
-                      <i class="fa-solid fa-triangle-exclamation mr-1.5 text-rose-400 text-xs"></i>
-                      <span class="lang lang-id">Tantangan &amp; Masalah Kritis:</span>
-                      <span class="lang lang-en">Critical Problem / Bottleneck:</span>
-                    </div>
-                    <p class="leading-relaxed text-xs sm:text-sm text-slate-300">
-                      <span class="lang lang-id">Fresh graduate, career switcher, maupun supervisor kesulitan menembus filter CV ATS, gugup saat interview kompetensi, dan buntu arah karier.</span>
-                      <span class="lang lang-en">Fresh graduates, career switchers, and frontline supervisors struggling to pass ATS CV filters, stumbling during competency interviews, and hitting career deadlocks.</span>
-                    </p>
-                  </div>
-
-                  <!-- Solution -->
-                  <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5">
-                    <div class="font-display text-[11px] uppercase tracking-wider font-bold text-emerald-400 mb-1.5 flex items-center">
-                      <i class="fa-solid fa-circle-check mr-1.5 text-emerald-400 text-xs"></i>
-                      <span class="lang lang-id">Solusi yang Saya Berikan:</span>
-                      <span class="lang lang-en">Delivered Solution:</span>
-                    </div>
-                    <p class="leading-relaxed text-xs sm:text-sm text-slate-300">
-                      <span class="lang lang-id">Mentoring 1-on-1 dari entry-level hingga manajerial, bedah CV ATS, simulasi interview, pelatihan personal development/public speaking (1.150+ talenta terbimbing).</span>
-                      <span class="lang lang-en">1-on-1 career mentoring across entry-to-managerial levels, ATS CV reconstruction, competency interview simulations, and public speaking / personal growth training (1,150+ mentored talents).</span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Target Audience Footer -->
-              <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-400 gap-1.5 sm:gap-2">
-                <div class="flex items-center space-x-1.5 text-slate-400 flex-shrink-0">
-                  <i class="fa-solid fa-bullseye text-purple-400 text-xs"></i>
-                  <span class="font-semibold font-display uppercase tracking-wider text-[11px]">
-                    <span class="lang lang-id">Target:</span>
-                    <span class="lang lang-en">Target:</span>
-                  </span>
-                </div>
-                <div class="font-medium text-slate-200 sm:text-right">
-                  <span class="lang lang-id">Fresh Graduate, Job Seeker, Career Switcher, Staff &amp; Supervisor</span>
-                  <span class="lang lang-en">Fresh Graduates, Job Seekers, Career Switchers, Staff &amp; Supervisors</span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Subtle Visual Transition to Flagship Implementations -->
-          <div class="relative flex items-center justify-center my-16">
-            <div class="w-full border-t border-white/10"></div>
-            <span class="absolute bg-obsidian px-4 py-1 text-xs font-display uppercase tracking-widest text-slate-400 border border-white/10 rounded-full">
-              <i class="fa-solid fa-arrow-down mr-1.5 text-cyan-400"></i>
-              <span class="lang lang-id">Implementasi &amp; Studi Kasus Nyata</span>
-              <span class="lang lang-en">Proven Implementations &amp; Case Studies</span>
-            </span>
-          </div>
-        </div>
 
         <!-- Section Header -->
         <div class="max-w-3xl mb-16" data-aos="fade-up">
@@ -2739,10 +1680,10 @@
           </h2>
           <p class="text-[15px] sm:text-base text-slate-300 leading-[1.65] max-w-prose font-sans">
             <span class="lang lang-id">
-              Sistem operasional deterministik dan arsitektur alur kerja yang telah diimplementasikan untuk mengeliminasi bottleneck kritis di rekrutmen, penggajian (PPh 21 TER), analitik budaya (EVP), dan pengembangan karier.
+              Dibangun oleh Mas Amdal di ekosistem Google Workspace &amp; Apps Script tanpa biaya langganan SaaS bulanan—mencakup HRIS &amp; Payroll 27-Sheet (PPh 21 TER PP 58/2023 &amp; 33 audit rules), Recruitment Hub 10-Modul, EVP Diagnostic, Salary Benchmark 26 Negara, People Ops Asana Automation, dan HR Chat Assistant AI.
             </span>
             <span class="lang lang-en">
-              Deterministic operating systems and production-grade workflows engineered to eliminate critical bottlenecks in recruitment, payroll (PPh 21 TER), culture analytics (EVP), and career development.
+              Engineered by Nugroho Amdal on Google Workspace &amp; Apps Script with zero recurring SaaS fees—spanning a 27-Sheet HRIS &amp; Payroll Engine (PPh 21 TER PP 58/2023 &amp; 33 audit rules), 10-Module Recruitment Hub, EVP Diagnostic, 26-Country Salary Benchmark, People Ops Asana Automation, and AI HR Chat Assistant.
             </span>
           </p>
         </div>
@@ -3844,9 +2785,82 @@
             <span class="lang lang-en">Customizable Competency-Based Curricula (BNSP Level 4).</span>
           </h2>
           <p class="text-[15px] sm:text-base text-slate-300 leading-[1.65] max-w-prose font-sans">
-            <span class="lang lang-id">Setiap materi dirancang dengan pendekatan pedagogi terstruktur, studi kasus dunia kerja aktual, dan tolok ukur evaluasi Kirkpatrick Model.</span>
-            <span class="lang lang-en">Every module integrates pedagogical rigor, real-world operational case studies, and measurable Kirkpatrick evaluation benchmarks.</span>
+            <span class="lang lang-id">Dibangun dari nol hingga delivery langsung (<em>Full-Cycle</em>) menggunakan kerangka <strong>ADDIE, Andragogy</strong>, kolaborasi bersama SME &amp; QA, serta evaluasi terukur <strong>Kirkpatrick Model</strong>.</span>
+            <span class="lang lang-en">Built from scratch through live delivery (<em>Full-Cycle</em>) using <strong>ADDIE, Andragogy</strong>, cross-functional SME &amp; QA collaboration, and measurable <strong>Kirkpatrick</strong> evaluation benchmarks.</span>
           </p>
+        </div>
+
+        <!-- Full-Cycle Training Methodology Strip: Zero to Live Delivery -->
+        <div class="mb-12 rounded-3xl bg-[#0D1424]/75 border border-gold/25 p-6 sm:p-7" data-aos="fade-up">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-5 border-b border-white/10">
+            <div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-white">
+                <span class="lang lang-id">Alur Full-Cycle Training: Dari Nol Hingga Live Delivery</span>
+                <span class="lang lang-en">Full-Cycle Training Process: From Scratch to Live Delivery</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-400 font-sans mt-0.5">
+                <span class="lang lang-id">Didukung fondasi Instructional Design &amp; L&amp;D — bukan sekadar membawakan slide.</span>
+                <span class="lang lang-en">Backed by Instructional Design &amp; L&amp;D foundations — not just delivering off-the-shelf slides.</span>
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 text-[11px] font-display font-semibold text-goldLight shrink-0">
+              <span class="px-2.5 py-1 rounded-full bg-gold/15 border border-gold/30">50+ <span class="lang lang-id">Modul</span><span class="lang lang-en">Modules</span></span>
+              <span class="px-2.5 py-1 rounded-full bg-gold/15 border border-gold/30">500+ <span class="lang lang-id">Soal Asesmen</span><span class="lang lang-en">Assessments</span></span>
+              <span class="px-2.5 py-1 rounded-full bg-gold/15 border border-gold/30">100+ <span class="lang lang-id">Batch Kelas</span><span class="lang lang-en">Batches</span></span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            <div>
+              <div class="text-xs font-display font-bold text-gold uppercase tracking-wider mb-1">
+                <span class="lang lang-id">1. Analysis (TNA)</span>
+                <span class="lang lang-en">1. Analysis (TNA)</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed font-sans">
+                <span class="lang lang-id">Petakan gap kompetensi tim bersama leader, SME, dan stakeholder.</span>
+                <span class="lang lang-en">Map team competency gaps alongside leaders, SMEs, and stakeholders.</span>
+              </p>
+            </div>
+            <div>
+              <div class="text-xs font-display font-bold text-gold uppercase tracking-wider mb-1">
+                <span class="lang lang-id">2. Design (ADDIE)</span>
+                <span class="lang lang-en">2. Design (ADDIE)</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed font-sans">
+                <span class="lang lang-id">Susun silabus berbasis Andragogy &amp; alur belajar dewasa.</span>
+                <span class="lang lang-en">Structure curricula grounded in Andragogy &amp; adult learning flow.</span>
+              </p>
+            </div>
+            <div>
+              <div class="text-xs font-display font-bold text-gold uppercase tracking-wider mb-1">
+                <span class="lang lang-id">3. Build &amp; Assessment</span>
+                <span class="lang lang-en">3. Build &amp; Assessment</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed font-sans">
+                <span class="lang lang-id">Materi, bank soal &amp; QA via Google Workspace LMS, Canva, Quizizz, Kahoot.</span>
+                <span class="lang lang-en">Materials, assessments &amp; QA via Google Workspace LMS, Canva, Quizizz, Kahoot.</span>
+              </p>
+            </div>
+            <div>
+              <div class="text-xs font-display font-bold text-gold uppercase tracking-wider mb-1">
+                <span class="lang lang-id">4. Live Delivery</span>
+                <span class="lang lang-en">4. Live Delivery</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed font-sans">
+                <span class="lang lang-id">Fasilitasi kelas ILT &amp; vILT (Zoom/onsite) lintas industri.</span>
+                <span class="lang lang-en">Facilitate ILT &amp; vILT (Zoom/onsite) across diverse industries.</span>
+              </p>
+            </div>
+            <div>
+              <div class="text-xs font-display font-bold text-gold uppercase tracking-wider mb-1">
+                <span class="lang lang-id">5. Evaluation</span>
+                <span class="lang lang-en">5. Evaluation</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed font-sans">
+                <span class="lang lang-id">Pantau skor pre/post, performa, dan retensi (Kirkpatrick).</span>
+                <span class="lang lang-en">Track pre/post scores, performance, and retention (Kirkpatrick).</span>
+              </p>
+            </div>
+          </div>
         </div>
 
         <div class="space-y-8">
@@ -4380,6 +3394,616 @@
 
         </div>
 
+
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT ME & 6 KEUNGGULAN ==================== -->
+    <section id="about" class="py-20 lg:py-24 bg-[#0D1424]/45 border-t border-white/10 relative z-10 scroll-mt-24">
+      <div class="max-w-[1180px] mx-auto px-5 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          
+          <!-- Column Left: Professional Bio (7 Cols) -->
+          <div class="lg:col-span-7 space-y-6" data-aos="fade-right">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-amber-500/20 border border-amber-500/30 text-xs font-bold uppercase tracking-wider text-amber-400 font-display">
+              <i class="fa-solid fa-user-tie"></i>
+              <span class="lang lang-id">Tentang Nugroho Amdal</span>
+              <span class="lang lang-en">About Nugroho Amdal</span>
+            </div>
+
+            <h2 class="font-serif text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold text-white leading-[1.2]">
+              <span class="lang lang-id">
+                Praktisi People & Culture yang Menggabungkan <span class="text-sky-300">Strategi Global</span>, Ketajaman Analitik, dan Eksekusi Teknologi.
+              </span>
+              <span class="lang lang-en">
+                People & Culture Practitioner Combining <span class="text-sky-300">Global Strategy</span>, Analytical Rigor, and Tech Execution.
+              </span>
+            </h2>
+
+            <div class="text-[15px] sm:text-base text-slate-300 space-y-4 font-sans leading-[1.65] max-w-prose">
+              <p class="lang lang-id">
+                Saya beroperasi di persimpangan <strong>Global HR Operations, HR Technology & Workflow Automation, Learning & Development (L&D), serta Leadership Coaching</strong>. Jejak pengalaman profesional saya merentang dari memimpin operasional SDM berskala 500+ staf lintas 26 negara di kawasan APAC, EMEA, dan Americas (The KPI Institute), mengawal operasional layanan digital dan pelatihan berstandar keselamatan di BUMN (PT Angkasa Pura II Bandara Soekarno-Hatta), membina 150+ talenta aviasi di Aeronef Academy dan Jogja Flight, memimpin ekspansi rekrutmen massal 40+ staf dalam 2 bulan di Mr. BOB, hingga mendirikan platform Career Tech berbasis AI di Talent Up.
+              </p>
+              <p class="lang lang-en">
+                I operate at the intersection of <strong>Global HR Operations, HR Technology & Workflow Automation, Learning & Development (L&D), and Leadership Coaching</strong>. My background spans managing multi-region HR operations for 500+ personnel across 26 countries in APAC, EMEA, and Americas (The KPI Institute), aviation digital service operations and safety-standard training at SOE (PT Angkasa Pura II Soekarno-Hatta Airport), coaching 150+ aviation talents at Aeronef Academy and Jogja Flight, high-velocity mass hiring at Mr. BOB, to founding AI-driven career tech systems at Talent Up.
+              </p>
+              <p class="lang lang-id">
+                Sebagai <strong>HR Technology Workflow Architect</strong> di ranah HR, saya terbiasa membedah bottleneck operasional yang kompleks, merumuskan problem statement yang terarah, membangun arsitektur sistem yang presisi, serta memfasilitasi adopsi tim melalui bimbingan interaktif dan pelatihan bersertifikasi BNSP Level 4.
+              </p>
+              <p class="lang lang-en">
+                As an <strong>HR Technology Workflow Architect</strong> in HR, I specialize in dissecting complex operational roadblocks, formulating precise problem statements, building robust deterministic workflows, and coaching teams toward adoption through structured, BNSP Level 4 certified frameworks.
+              </p>
+            </div>
+
+            <!-- Key Attributes Chips -->
+            <div class="pt-2 flex flex-wrap gap-2.5">
+              <span class="px-3 py-1.5 rounded-full bg-slate-800 border border-white/10 text-xs font-semibold text-sky-300 flex items-center space-x-1.5">
+                <i class="fa-solid fa-earth-americas"></i>
+                <span>Cross-Cultural Agility (26 Countries)</span>
+              </span>
+              <span class="px-3 py-1.5 rounded-full bg-slate-800 border border-white/10 text-xs font-semibold text-emerald-300 flex items-center space-x-1.5">
+                <i class="fa-solid fa-code-branch"></i>
+                <span>Deterministic HR Tech & Systems</span>
+              </span>
+              <span class="px-3 py-1.5 rounded-full bg-slate-800 border border-white/10 text-xs font-semibold text-amber-300 flex items-center space-x-1.5">
+                <i class="fa-solid fa-award"></i>
+                <span>Certified Instructor BNSP Lv.4</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Column Right: Executive Contact Card (5 Cols) -->
+          <div class="lg:col-span-5" data-aos="fade-left">
+            <div class="glass-card p-7 sm:p-8 rounded-3xl border border-white/15 relative">
+              <div class="flex items-center space-x-4 mb-6">
+                <div class="w-16 h-16 rounded-2xl overflow-hidden border border-[#D6B26E]/40 shadow-lg shadow-black/40 shrink-0 bg-[#0D1424]">
+                  <img src="assets/avatar-amdal-formal.webp" alt="Nugroho Amdal, S.S., CI." class="w-full h-full object-cover object-top" width="64" height="64" loading="lazy" decoding="async">
+                </div>
+                <div>
+                  <h3 class="font-serif text-xl font-bold text-white">Nugroho Amdal, S.S., CI.</h3>
+                  <p class="text-xs text-slate-400 font-display">Surabaya, ID • Open to Jakarta / Global Remote</p>
+                </div>
+              </div>
+
+              <div class="space-y-4 text-sm font-sans mb-8">
+                <div class="flex items-start space-x-3 text-slate-300">
+                  <i class="fa-brands fa-whatsapp text-emerald-400 text-lg mt-0.5"></i>
+                  <div>
+                    <div class="text-xs text-slate-400 font-display uppercase tracking-wider">WhatsApp Langsung</div>
+                    <a href="https://wa.me/6285395940406" target="_blank" rel="noopener noreferrer" class="text-white hover:text-emerald-400 font-semibold transition-colors">
+                      +62 853-9594-0406
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-3 text-slate-300">
+                  <i class="fa-solid fa-envelope text-sky-400 text-lg mt-0.5"></i>
+                  <div>
+                    <div class="text-xs text-slate-400 font-display uppercase tracking-wider">Email Korespondensi</div>
+                    <a href="mailto:nugrohoamdal@gmail.com" class="text-white hover:text-sky-400 font-semibold transition-colors">
+                      nugrohoamdal@gmail.com
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-3 text-slate-300">
+                  <i class="fa-brands fa-linkedin text-blue-400 text-lg mt-0.5"></i>
+                  <div>
+                    <div class="text-xs text-slate-400 font-display uppercase tracking-wider">Profil LinkedIn</div>
+                    <a href="https://www.linkedin.com/in/nugroho-amdal" target="_blank" rel="noopener noreferrer" class="text-white hover:text-blue-400 font-semibold transition-colors">
+                      linkedin.com/in/nugroho-amdal
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-3 text-slate-300">
+                  <i class="fa-brands fa-instagram text-pink-400 text-lg mt-0.5"></i>
+                  <div>
+                    <div class="text-xs text-slate-400 font-display uppercase tracking-wider">Instagram</div>
+                    <a href="https://instagram.com/nugrohoamdal" target="_blank" rel="noopener noreferrer" class="text-white hover:text-pink-400 font-semibold transition-colors">
+                      @nugrohoamdal
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-3 text-slate-300">
+                  <i class="fa-solid fa-location-dot text-amber-400 text-lg mt-0.5"></i>
+                  <div>
+                    <div class="text-xs text-slate-400 font-display uppercase tracking-wider">Domisili & Fleksibilitas</div>
+                    <div class="text-slate-200">Surabaya • Fleksibel Onsite/Hybrid Jakarta & Remote Global</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-white/10">
+                <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20saya%20melihat%20portofolio%20Anda%20dan%20tertarik%20mendiskusikan%20peluang%20karir%20%2F%20peran%20HR%20profesional." 
+                   target="_blank" rel="noopener noreferrer"
+                   class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-display font-semibold text-sm text-center block transition-all shadow-md shadow-blue-600/30">
+                  <span class="lang lang-id">Jadwalkan Diskusi Pengenalan 15 Menit</span>
+                  <span class="lang lang-en">Schedule 15-Min Introductory Call</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: SELECTED PROFESSIONAL IMPACT ==================== -->
+    <section id="impact" class="py-20 lg:py-24 relative scroll-mt-24">
+      <div class="max-w-[1180px] mx-auto px-5 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-12" data-aos="fade-up">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-cyan-500/20 border border-cyan-500/30 text-xs font-bold uppercase tracking-wider text-cyan-400 font-display mb-4">
+              <i class="fa-solid fa-gem"></i>
+              <span class="lang lang-id">Dampak Profesional Terpilih</span>
+              <span class="lang lang-en">Selected Professional Impact</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">
+              <span class="lang lang-id">Enam Pilar Nilai Tambah "Mengapa Nugroho"</span>
+              <span class="lang lang-en">Six Pillars of Value: "Why Choose Nugroho"</span>
+            </h3>
+            <p class="text-sm text-slate-400 font-sans">
+              <span class="lang lang-id">Kombinasi langka penguasaan People Strategy, kapabilitas coding & otomasi sistem, serta lisensi instruktur resmi.</span>
+              <span class="lang lang-en">A rare blend of People Operations mastery, hands-on automation scripting, and certified instructional excellence.</span>
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <div class="glass-card p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="50">
+              <div class="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-globe"></i>
+              </div>
+              <h4 class="font-display font-bold text-base text-white mb-2">
+                <span class="lang lang-id">1. Global Footprint (26 Negara)</span>
+                <span class="lang lang-en">1. Global Footprint (26 Countries)</span>
+              </h4>
+              <p class="text-xs text-slate-300 leading-relaxed font-sans">
+                <span class="lang lang-id">Pengalaman nyata memimpin operasional SDM 500+ staf lintas benua (APAC, EMEA, Americas) dengan pemahaman kepatuhan hukum kerja internasional dan workforce analytics C-level.</span>
+                <span class="lang lang-en">Proven management of 500+ staff across APAC, EMEA, and Americas with deep cross-border compliance and executive workforce reporting expertise.</span>
+              </p>
+            </div>
+
+            <!-- POIN 2: REVISED HR TECHNOLOGY WORKFLOW ARCHITECT -->
+            <div class="glass-card p-6 rounded-2xl border-2 border-cyan-500/40" data-aos="fade-up" data-aos-delay="100">
+              <div class="w-12 h-12 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <h4 class="font-display font-bold text-base text-white mb-2">
+                <span class="lang lang-id">2. HR Technology Workflow Architect (Otomasi Deterministik)</span>
+                <span class="lang lang-en">2. HR Technology Workflow Architect (Deterministic Automation)</span>
+              </h4>
+              <p class="text-xs text-slate-300 leading-relaxed font-sans">
+                <span class="lang lang-id">Bukan sekadar pengguna prompt biasa: merancang sistem otomasi untuk memangkas administrasi yang berulang (redundant), memantau kinerja karyawan secara real-time berbasis data, menyusun alur onboarding hingga peningkatan kompetensi karyawan (leveling up) dengan standar kualitas yang stabil, serta membangun Learning Management System (LMS) menggunakan sumber daya internal yang hemat biaya tanpa bergantung pada vendor pihak ketiga. Terbukti menghasilkan efisiensi operasional sebesar 30% hingga 95% di berbagai perusahaan yang ditangani.</span>
+                <span class="lang lang-en">Beyond basic prompt engineering: architecting deterministic automation systems to eliminate redundant administrative tasks, monitor employee performance in real time through structured data, standardize onboarding through employee leveling-up pipelines with consistent quality, and build cost-efficient internal Learning Management Systems (LMS) without third-party vendor lock-in. Proven to deliver 30% to 95% operational efficiency across handled organizations.</span>
+              </p>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="150">
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-certificate"></i>
+              </div>
+              <h4 class="font-display font-bold text-base text-white mb-2">
+                <span class="lang lang-id">3. Certified Instructor (CI) BNSP Level 4</span>
+                <span class="lang lang-en">3. BNSP Level 4 Certified Instructor</span>
+              </h4>
+              <p class="text-xs text-slate-300 leading-relaxed font-sans">
+                <span class="lang lang-id">Memegang sertifikasi instruktur tingkat tertinggi (Level 4) yang berwenang melatih, menguji, dan menyertifikasi para Trainer (ToT), menjamin standar pedagogi teruji.</span>
+                <span class="lang lang-en">Certified at the highest instructor tier (Level 4), officially authorized to train and assess Trainers (ToT), delivering competency-based training standards.</span>
+              </p>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="200">
+              <div class="w-12 h-12 rounded-xl bg-gold/20 text-gold flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-piggy-bank"></i>
+              </div>
+              <h4 class="font-display font-bold text-base text-white mb-2">
+                <span class="lang lang-id">4. Penghematan Biaya & Efisiensi Nyata</span>
+                <span class="lang lang-en">4. Proven Cost Savings & Efficiency</span>
+              </h4>
+              <p class="text-xs text-slate-300 leading-relaxed font-sans">
+                <span class="lang lang-id">Berhasil menghemat 40% anggaran training eksternal via program fasilitator internal dan memangkas waktu kompilasi evaluasi tutor dari 48 jam menjadi 15-30 menit.</span>
+                <span class="lang lang-en">Delivered 40% training expenditure savings via internal facilitator development and accelerated feedback compilation from 48 hours to 15-30 minutes.</span>
+              </p>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="250">
+              <div class="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-compass"></i>
+              </div>
+              <h4 class="font-display font-bold text-base text-white mb-2">
+                <span class="lang lang-id">5. Human-Centered & Data-Driven Coaching</span>
+                <span class="lang lang-en">5. Human-Centered & Data-Driven Coaching</span>
+              </h4>
+              <p class="text-xs text-slate-300 leading-relaxed font-sans">
+                <span class="lang lang-id">Membimbing 1.150+ individu dengan pendekatan empatik yang dipadukan dengan tes psikometrik valid (RIASEC/OCEAN) dan audit karier berbasis data.</span>
+                <span class="lang lang-en">Mentored 1,150+ individuals by blending empathetic coaching with validated psychometric frameworks (RIASEC/OCEAN) and data-backed ATS audits.</span>
+              </p>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="300">
+              <div class="w-12 h-12 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-building-columns"></i>
+              </div>
+              <h4 class="font-display font-bold text-base text-white mb-2">
+                <span class="lang lang-id">6. Rekam Jejak Multi-Sektor Teruji</span>
+                <span class="lang lang-en">6. Multi-Sector Rigor & Adaptability</span>
+              </h4>
+              <p class="text-xs text-slate-300 leading-relaxed font-sans">
+                <span class="lang lang-id">Pengalaman langsung di lingkungan korporasi BUMN aviasi (Angkasa Pura II), akademi aviasi (Aeronef & Jogja Flight), riset global The KPI Institute, dinamika cepat startup, hingga kemitraan perguruan tinggi ternama.</span>
+                <span class="lang lang-en">Hands-on experience across state-owned aviation giants (Angkasa Pura II), aviation flight academies (Aeronef & Jogja Flight), global think tanks, fast-paced startups, and top national universities.</span>
+              </p>
+            </div>
+
+          </div>
+      </div>
+    </section>
+
+    <!-- ==================== REKAM JEJAK KARIR & METRIK HR ==================== -->
+    <section id="experience" class="py-20 lg:py-24 relative scroll-mt-24">
+      <div class="max-w-[1180px] mx-auto px-5 sm:px-6 lg:px-8">
+        
+        <div class="max-w-3xl mb-12" data-aos="fade-up">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-blue-600/20 border border-blue-500/30 text-xs font-bold uppercase tracking-wider text-blue-400 font-display mb-3">
+            <i class="fa-solid fa-timeline"></i>
+            <span class="lang lang-id">Rekam Jejak Karir Terverifikasi</span>
+            <span class="lang lang-en">Verified Career Track Record</span>
+          </div>
+          <h2 class="font-serif text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold text-white leading-[1.2] mb-4">
+            <span class="lang lang-id">Pengalaman Kerja Terverifikasi & Dampak Kuantitatif.</span>
+            <span class="lang lang-en">Verified Professional Roles & Quantitative Impact.</span>
+          </h2>
+          <p class="text-[15px] sm:text-base text-slate-300 leading-[1.65] max-w-prose font-sans">
+            <span class="lang lang-id">Rekam jejak Nugroho Amdal (Mas Amdal) merentang dari mengelola ~500 staf di 26 negara (The KPI Institute), membina 50+ modul &amp; 100+ batch L&amp;D (TEI Recruitment), menyelia 80+ pengajar &amp; meraih Best HR of the Year 2023 (Mr. BOB), hingga mendampingi pimpinan BUMN (InJourney Airports) dan 1.150+ talenta (Talent Up).</span>
+            <span class="lang lang-en">Nugroho Amdal’s verified track record spans managing ~500 staff across 26 countries (The KPI Institute), building 50+ modules &amp; 100+ L&amp;D batches (TEI Recruitment), supervising 80+ instructors &amp; winning Best HR of the Year 2023 (Mr. BOB), and coaching BUMN leaders (InJourney Airports) plus 1,150+ talents (Talent Up).</span>
+          </p>
+        </div>
+
+        <div class="mb-12 p-5 rounded-2xl bg-blue-950/50 border border-blue-500/35 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4" data-aos="fade-up">
+          <div class="text-sm text-slate-200 font-sans">
+            <strong class="text-white font-display block sm:inline">
+              <span class="lang lang-id">Sedang merekrut untuk peran HR Leader, People Operations, atau L&amp;D?</span>
+              <span class="lang lang-en">Hiring for an HR Lead, People Operations, or L&amp;D role?</span>
+            </strong>
+            <span class="text-slate-300 text-xs sm:text-sm block sm:inline sm:ml-1">
+              <span class="lang lang-id">Tersedia untuk penempatan Jakarta/Surabaya maupun Remote Global (APAC, EMEA, Americas).</span>
+              <span class="lang lang-en">Open to Jakarta/Surabaya or Global Remote roles (APAC, EMEA, Americas).</span>
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <a href="mailto:nugrohoamdal@gmail.com?subject=Request%20Tailored%20CV%20-%20HR%20%2F%20L%26D%20Role"
+               data-track-event="cta_recruiter_click" data-track-target="experience_email_tailored_cv"
+               class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyanCustom/40 text-cyan-300 hover:text-white font-display font-semibold text-xs transition-all">
+              <i class="fa-solid fa-envelope text-sky-400 text-sm"></i>
+              <span class="lang lang-id">Email &amp; Request Tailored CV</span>
+              <span class="lang lang-en">Email: Request Tailored CV</span>
+            </a>
+            <a href="https://www.linkedin.com/in/nugroho-amdal" target="_blank" rel="noopener noreferrer"
+               data-track-event="cta_recruiter_click" data-track-target="experience_linkedin"
+               class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-700 border border-white/15 text-slate-200 hover:text-white font-display font-semibold text-xs transition-all">
+              <i class="fa-brands fa-linkedin-in text-sky-400 text-sm"></i>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://wa.me/6285395940406?text=Halo%20Nugroho%2C%20saya%20melihat%20portofolio%20Anda%20dan%20tertarik%20mendiskusikan%20peluang%20karir%20%2F%20peran%20HR%20profesional." target="_blank" rel="noopener noreferrer"
+               data-track-event="cta_recruiter_click" data-track-target="experience_whatsapp"
+               class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-display font-semibold text-xs transition-all">
+              <i class="fa-brands fa-whatsapp text-emerald-300 text-sm"></i>
+              <span class="lang lang-id">WhatsApp</span>
+              <span class="lang lang-en">WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Career Experience Cards Grid (Including Aeronef Academy & Jogja Flight) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          <!-- Experience 1: PT Baugment Teknologi Edukasi -->
+          <div class="glass-card p-7 sm:p-8 rounded-3xl border-2 border-emerald-500/40" data-aos="fade-up" data-aos-delay="50">
+            <div class="flex items-center justify-between flex-wrap gap-2 text-xs font-bold text-gold font-display mb-2">
+              <span>Nov 2026 - Sekarang • Jakarta (Remote Advisory)</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Corporate Advisory Partner</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white mb-1">PT Baugment Teknologi Edukasi</h3>
+            <div class="text-sm font-semibold text-sky-400 font-display mb-4">Subject Matter Expert (SME) &amp; Independent Advisor - KPI &amp; Performance Management</div>
+            
+            <ul class="space-y-2.5 text-sm text-slate-300 font-sans list-disc pl-5">
+              <li>
+                <span class="lang lang-id">Bertindak sebagai Subject Matter Expert (SME) dan Advisor kemitraan korporat dalam diagnostics manajemen performa, cascading KPI organisasi ke tingkat individu, dan target setting.</span>
+                <span class="lang lang-en">Serving as external Subject Matter Expert (SME) and corporate partner advisor in performance management diagnostics, organizational-to-individual KPI cascading, and target setting.</span>
+              </li>
+              <li>
+                <span class="lang lang-id">Merancang kalibrasi 360-degree performance review, dashboard pelaporan manajemen, serta kerangka performance coaching untuk klien institusi.</span>
+                <span class="lang lang-en">Designing 360-degree performance review calibrations, executive reporting dashboards, and performance coaching frameworks for institutional clients.</span>
+              </li>
+              <li>
+                <span class="lang lang-id">Memfasilitasi Learning Needs Analysis (LNA), kurikulum kompetensi, rubrik asesmen Kirkpatrick, workforce data storytelling, dan pemetaan jalur karier/kompetensi.</span>
+                <span class="lang lang-en">Facilitating Learning Needs Analysis (LNA), competency-based curricula, Kirkpatrick rubrics, workforce data storytelling, and career pathway mapping.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Experience 2: The KPI Institute -->
+          <div class="glass-card p-7 sm:p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="100">
+            <div class="flex items-center justify-between flex-wrap gap-2 text-xs font-bold text-gold font-display mb-2">
+              <span>Feb 2025 - Jan 2026 • Melbourne, Australia (Remote)</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-blue-600/20 text-cyanCustom border border-blue-500/30">Global Scale</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white mb-1">The KPI Institute</h3>
+            <div class="text-sm font-semibold text-sky-400 font-display mb-4">Global HR Specialist</div>
+            
+            <ul class="space-y-2.5 text-sm text-slate-300 font-sans list-disc pl-5">
+              <li>
+                <span class="lang lang-id">Memimpin operasional HR global untuk 500+ karyawan di 26 negara (APAC, EMEA, Americas) dengan akurasi penempatan pengembangan 92%.</span>
+                <span class="lang lang-en">Led global HR operations for 500+ employees across 26 countries (APAC, EMEA, Americas) with a 92% development accuracy rate.</span>
+              </li>
+              <li>
+                <span class="lang lang-id">Menyusun dan mempresentasikan laporan rutin Workforce Analytics (headcount, time-to-fill, turnover, retensi) langsung kepada C-level untuk persetujuan strategi tenaga kerja.</span>
+                <span class="lang lang-en">Compiled and presented regular Workforce Analytics reports (headcount, time-to-fill, turnover, retention) directly to C-level executives.</span>
+              </li>
+              <li>
+                <span class="lang lang-id">Merancang model Internal Facilitator Development yang memangkas biaya pelatihan eksternal hingga 40% sekaligus memperkuat retensi pemimpin internal.</span>
+                <span class="lang lang-en">Designed an Internal Facilitator Development model that cut external training costs by 40% while boosting internal leadership retention.</span>
+              </li>
+              <li>
+                <span class="lang lang-id">Menuntaskan rekrutmen 11 posisi spesialis hingga manajerial dalam 4 bulan serta mengelola evaluasi kinerja 360 derajat lintas zona waktu.</span>
+                <span class="lang lang-en">Closed 11 specialist-to-managerial roles within 4 months and managed cross-timezone 360-degree performance appraisal cycles.</span>
+              </li>
+              <li>
+                <span class="lang lang-id">Menangani langsung operasional HR, rekrutmen, &amp; koordinasi kinerja untuk jajaran global <strong>Management Consultants, Strategy/KPI Advisors, dan Certified Trainers</strong> — menguasai standar global <strong>KPI &amp; Performance Measurement, Balanced Scorecard (BSC), OKRs, Strategy Planning, Employee Performance Management, &amp; Performance Maturity Assessment</strong>.</span>
+                <span class="lang lang-en">Directly managed HR operations, hiring, &amp; performance coordination for TKI's global roster of <strong>Management Consultants, Strategy/KPI Advisors, and Certified Trainers</strong> — gaining deep insider fluency in <strong>KPI &amp; Performance Measurement, Balanced Scorecard (BSC), OKRs, Strategy Planning, Employee Performance Management, &amp; Performance Maturity Assessments</strong>.</span>
+              </li>
+              <li>
+                <span class="lang lang-id">Membangun otomasi integrasi Google Sheets ke HRIS in-house &amp; Asana API (1 jam/hari cek manual → 0 menit), <strong>Employer Branding untuk LMSL (Life Management Science Labs)</strong>, rekrutmen presisi berbasis <em>probing</em> kompetensi, serta program pengembangan personal &amp; sistem pertumbuhan karier internal.</span>
+                <span class="lang lang-en">Built Google Sheets-to-HRIS &amp; Asana API automations (1 hr/day manual check → 0 mins), drove <strong>Employer Branding for LMSL (Life Management Science Labs)</strong>, precision competency-probing hiring, and internal personal development &amp; career growth systems.</span>
+              </li>
+            </ul>
+            <div class="mt-4 pt-3.5 border-t border-white/10 flex flex-wrap gap-2">
+              <a href="https://www.linkedin.com/company/life-management-science-labs/posts/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gold/15 hover:bg-gold/25 border border-gold/40 text-goldLight text-xs font-display font-semibold transition-colors">
+                <i class="fa-brands fa-linkedin"></i>
+                <span class="lang lang-id">Bukti Employer Branding: LinkedIn LMSL ↗</span>
+                <span class="lang lang-en">Employer Branding Proof: LMSL LinkedIn ↗</span>
+              </a>
+              <a href="salary-benchmark-dashboard.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-slate-200 text-xs font-display font-semibold transition-colors">
+                <i class="fa-solid fa-earth-americas text-gold"></i>
+                <span class="lang lang-id">Simulasi 26-Country Salary ↗</span>
+                <span class="lang lang-en">26-Country Salary Simulator ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Experience 3: Mr. BOB Kampung Inggris -->
+          <div class="glass-card p-7 sm:p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="150">
+            <div class="flex items-center justify-between flex-wrap gap-2 text-xs font-bold text-gold font-display mb-2">
+              <span>2023 - 2024 • Kediri (Onsite/Hybrid)</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold/15 text-goldLight border border-gold/35"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5.5a5 5 0 0 1-10 0V4z" fill="currentColor" fill-opacity="0.18" stroke="none"/><path d="M7 4h10v5.5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4.5a1.5 1.5 0 0 0-1.5 1.5v1A3 3 0 0 0 6 11.5h1"/><path d="M17 6h2.5A1.5 1.5 0 0 1 21 7.5v1a3 3 0 0 1-3 3h-1"/><line x1="12" y1="14.5" x2="12" y2="18.5"/><line x1="8" y1="20.5" x2="16" y2="20.5"/></svg>Best HR 2023</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white mb-1">Mr. BOB Kampung Inggris</h3>
+            <div class="text-sm font-semibold text-sky-400 font-display mb-4">HR Generalist & Team Supervisor</div>
+            
+            <ul class="space-y-2.5 text-sm text-slate-300 font-sans list-disc pl-5">
+              <li>
+                <span class="lang lang-id">Meraih penghargaan <strong>Best HR of the Year 2023</strong> atas inovasi aplikasi evaluasi kinerja dan pembinaan kepemimpinan instruktur.</span>
+                <span class="lang lang-en">Awarded <strong>Best HR of the Year 2023</strong> for breakthrough HR app innovation and instructor leadership development.</span>
+              </li>
+              <li>
+                <span class="lang lang-id">Membangun aplikasi evaluasi tutor internal (Google Play Store & Apple App Store) yang memangkas rekapitulasi umpan balik 80+ tutor dari 48 jam menjadi 15-30 menit.</span>
+                <span class="lang lang-en">Built internal tutor performance app (Play Store & App Store) cutting feedback compilation for 80+ instructors from 48 hours to 15-30 minutes.</span>
+              </li>
+              <li>
+                <span class="lang lang-id">Memimpin rekrutmen volume tinggi berbasis <em>precision probing</em>: merekrut 40+ staf dalam 2 bulan (&gt;1.000 sourcing &amp; &gt;100 wawancara/bulan), menaikkan pelamar +40% melalui kampanye <strong>Employer Branding @lifeatmrbob</strong>, serta merancang program pengembangan personal &amp; sistem jenjang karier internal (MT &amp; Supervisor Coaching +18%).</span>
+                <span class="lang lang-en">Led high-volume precision-probing recruitment: 40+ hires in 2 months (&gt;1,000 sourced &amp; &gt;100 interviews/mo), lifted applicant volume +40% via <strong>@lifeatmrbob Employer Branding</strong>, and designed internal personal development &amp; career progression systems (MT &amp; Supervisor Coaching +18%).</span>
+              </li>
+              <li>
+                <span class="lang lang-id">Merancang kerangka KPI & SOP (+15% produktivitas tim) serta mengawal koordinasi payroll bi-weekly untuk 80+ staf dengan akurasi 100%.</span>
+                <span class="lang lang-en">Formulated KPI & SOP frameworks (+15% team productivity) and managed bi-weekly payroll for 80+ staff with 100% accuracy.</span>
+              </li>
+            </ul>
+            <div class="mt-4 pt-3.5 border-t border-white/10 flex flex-wrap gap-2">
+              <a href="https://www.instagram.com/lifeatmrbob/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gold/15 hover:bg-gold/25 border border-gold/40 text-goldLight text-xs font-display font-semibold transition-colors">
+                <i class="fa-brands fa-instagram"></i>
+                <span class="lang lang-id">Bukti Employer Branding: @lifeatmrbob (+40% Pelamar) ↗</span>
+                <span class="lang lang-en">Employer Branding Proof: @lifeatmrbob (+40% Applicants) ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Experience 4: Aeronef Academy & Jogja Flight -->
+          <div class="glass-card p-7 sm:p-8 rounded-3xl border-2 border-sky-500/40" data-aos="fade-up" data-aos-delay="200">
+            <div class="flex items-center justify-between flex-wrap gap-2 text-xs font-bold text-gold font-display mb-2">
+              <span>Aviation Career Acceleration • Onsite/Hybrid</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">150+ Candidates Coached</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white mb-1">Aeronef Academy & Jogja Flight</h3>
+            <div class="text-sm font-semibold text-sky-400 font-display mb-4">Career Coach & Aviation English Trainer</div>
+            
+            <ul class="space-y-2.5 text-sm text-slate-300 font-sans list-disc pl-5">
+              <li>
+                <span class="lang lang-id">Membimbing lebih dari 150 kandidat Cabin Crew dan Ground Staff dalam pengembangan kepribadian (Personality Development), etika profesional aviasi, serta kesiapan mental kerja menghadapi tahapan seleksi ketat maskapai penerbangan komersial nasional dan internasional.</span>
+                <span class="lang lang-en">Mentored over 150 Cabin Crew and Ground Staff candidates in Personality Development, professional aviation grooming standards, and psychological resilience for national and international airline selection.</span>
+              </li>
+              <li>
+                <span class="lang lang-id">Menyusun dan memfasilitasi kurikulum intensif Aviation English berstandar industri aviasi, mencakup simulasi wawancara bahasa Inggris, pengumuman kabin (Passenger Announcements/PA), in-flight communication, dan komunikasi operasional darurat.</span>
+                <span class="lang lang-en">Formulated and delivered an intensive Aviation English curriculum adhering to global aviation standards, covering English interview drills, in-flight passenger announcements (PA), and emergency crew communication.</span>
+              </li>
+              <li>
+                <span class="lang lang-id">Menyelenggarakan mock interview komprehensif, evaluasi grooming, dan bimbingan executive presence, yang secara konsisten melipatgandakan tingkat kelulusan dan keberhasilan penempatan kerja para peserta didik.</span>
+                <span class="lang lang-en">Conducted comprehensive mock interview panels, grooming assessments, and executive presence coaching, consistently accelerating placement and hiring success rates across commercial airline cohorts.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Experience 5: TEI Recruitment -->
+          <div class="glass-card p-7 sm:p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="250">
+            <div class="flex items-center justify-between flex-wrap gap-2 text-xs font-bold text-gold font-display mb-2">
+              <span>Apr 2024 - Jan 2025 • L&D Internasional</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Global L&D</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white mb-1">TEI Recruitment</h3>
+            <div class="text-sm font-semibold text-sky-400 font-display mb-4">Learning & Development Specialist</div>
+            
+            <ul class="space-y-2.5 text-sm text-slate-300 font-sans list-disc pl-5">
+              <li>
+                <span class="lang lang-id">Meningkatkan skor performa peserta 20% dan retensi 30% dalam 3 bulan melalui program onboarding, mentoring, dan 100+ Individual Development Plans (IDPs).</span>
+                <span class="lang lang-en">Increased trainee performance scores by 20% and retention by 30% within 3 months through structured onboarding and 100+ IDPs.</span>
+              </li>
+              <li>
+                <span class="lang lang-id">Membangun Internal LMS Zero-Cost dari nol berbasis Google Workspace (Sheets, Slides, Forms, Apps Script) dan Zoom untuk memantau 5-7 trainer (~4 kelas/trainer).</span>
+                <span class="lang lang-en">Engineered a Zero-Cost Internal LMS from scratch using Google Workspace and Zoom to coordinate 5-7 trainers (~4 classes/trainer).</span>
+              </li>
+              <li>
+                <span class="lang lang-id">Merancang kurikulum berbasis kompetensi, pelatihan pra-penempatan, dan evaluasi Kirkpatrick untuk mempersiapkan talenta industri <strong>Hospitality, Manufaktur, Otomotif, &amp; Medis</strong> ke pasar Timur Tengah &amp; Eropa (<strong>Saudi Arabia, Qatar, Turki, Rumania, &amp; Slovakia</strong>).</span>
+                <span class="lang lang-en">Designed competency-based curricula, pre-deployment workforce training, and Kirkpatrick evaluations preparing <strong>Hospitality, Manufacturing, Automotive, &amp; Medical</strong> talents for Middle East &amp; Europe placements (<strong>Saudi Arabia, Qatar, Turkey, Romania, &amp; Slovakia</strong>).</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Experience 6: Talent Up -->
+          <div class="glass-card p-7 sm:p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="300">
+            <div class="flex items-center justify-between flex-wrap gap-2 text-xs font-bold text-gold font-display mb-2">
+              <span>2023 - Sekarang • Coaching sejak Jan 2018</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">AI Ecosystem</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white mb-1">Talent Up</h3>
+            <div class="text-sm font-semibold text-sky-400 font-display mb-4">Founder & AI-Enabled Systems Builder</div>
+            
+            <ul class="space-y-2.5 text-sm text-slate-300 font-sans list-disc pl-5">
+              <li>
+                <span class="lang lang-id">Membangun Career Coach AI (Gemini API web app untuk audit CV/LinkedIn, asesmen RIASEC/OCEAN, & deteksi loker scam) yang digunakan ~100 pengguna aktif (termasuk user berbayar).</span>
+                <span class="lang lang-en">Built Career Coach AI (Gemini API web app for resume audits, RIASEC/OCEAN psychometrics, & scam detection) adopted by ~100 active users (including paying customers).</span>
+              </li>
+              <li>
+                <span class="lang lang-id">Mengembangkan prototipe Job Apply AI serta mengintegrasikan otomasi bisnis webhook (Scalev, Mayar, Apps Script, Google Sheets) tanpa biaya server bulanan.</span>
+                <span class="lang lang-en">Engineered Job Apply AI prototype and integrated end-to-end webhook automation (Scalev, Mayar, Apps Script, Sheets) with zero monthly server cost.</span>
+              </li>
+              <li>
+                <span class="lang lang-id">Membimbing 1.150+ individu, memfasilitasi 100+ sesi pelatihan/seminar di institusi nasional & global, serta melayani 200+ pengguna modul e-learning.</span>
+                <span class="lang lang-en">Coached 1,150+ individuals, delivered 100+ training/speaking sessions nationwide and internationally, and served 200+ e-learning users.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Experience 7: PT Angkasa Pura II (Persero) -->
+          <div class="glass-card p-7 sm:p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="350">
+            <div class="flex items-center justify-between flex-wrap gap-2 text-xs font-bold text-gold font-display mb-2">
+              <span>Jun 2019 - Des 2021 • Bandara Soekarno-Hatta</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-blue-600/20 text-blue-300 border border-blue-500/30">BUMN (SOE)</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white mb-1">PT Angkasa Pura II (Persero)</h3>
+            <div class="text-sm font-semibold text-sky-400 font-display mb-4">Digital Service Staff & Training Officer</div>
+            
+            <ul class="space-y-2.5 text-sm text-slate-300 font-sans list-disc pl-5">
+              <li>
+                <span class="lang lang-id">Mendukung operasional layanan digital untuk rata-rata 40.000 penumpang harian, menaikkan kepuasan pelanggan 20% dan memangkas downtime sistem 15%.</span>
+                <span class="lang lang-en">Supported digital operations serving 40,000 daily passengers, lifting customer satisfaction by 20% and reducing system downtime by 15%.</span>
+              </li>
+              <li>
+                <span class="lang lang-id">Berkolaborasi lintas fungsi dalam pengujian fungsional, dokumentasi kendala, serta pengelolaan 140+ perangkat digital bandara berstandar aviasi.</span>
+                <span class="lang lang-en">Collaborated cross-functionally on functional testing, documentation, and maintenance of 140+ aviation-standard digital devices.</span>
+              </li>
+              <li>
+                <span class="lang lang-id">Merancang dan membawakan pelatihan Business English komunikasi operasional khusus untuk staf bandara, Assistant Manager, Manager, hingga jajaran Senior Management.</span>
+                <span class="lang lang-en">Designed and delivered tailored operational Business English communication training for airport staff, Assistant Managers, Managers, and Senior Management.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Experience 8: Nuansa Indonesia -->
+          <div class="glass-card p-7 sm:p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="400">
+            <div class="flex items-center justify-between flex-wrap gap-2 text-xs font-bold text-gold font-display mb-2">
+              <span>Executive Operations & Commercial</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-white/10">Executive Leadership</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white mb-1">Nuansa Indonesia</h3>
+            <div class="text-sm font-semibold text-sky-400 font-display mb-4">Chief Operating Officer (COO)</div>
+            
+            <ul class="space-y-2.5 text-sm text-slate-300 font-sans list-disc pl-5">
+              <li>
+                <span class="lang lang-id">Memimpin logistik dan operasional bisnis end-to-end, mengoptimalkan struktur biaya sembari menjaga standar layanan pelanggan.</span>
+                <span class="lang lang-en">Directed end-to-end business operations and logistics, optimizing cost structures while sustaining top-tier service standards.</span>
+              </li>
+              <li>
+                <span class="lang lang-id">Membangun kemitraan strategis dengan pemasok utama dan mengamankan klien korporat melalui pitch penawaran terarah.</span>
+                <span class="lang lang-en">Established strategic supplier partnerships and secured corporate clients through targeted commercial pitches.</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- 3-Column Skills & Tech Stack -->
+        <div class="mt-20">
+          <div class="text-center max-w-3xl mx-auto mb-12" data-aos="fade-up">
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">
+              <span class="lang lang-id">Keahlian Inti, Sistem & Teknologi Stack</span>
+              <span class="lang lang-en">Core Skills, Systems & Tech Stack</span>
+            </h3>
+            <p class="text-sm text-slate-400 font-sans">
+              <span class="lang lang-id">Kombinasi kapabilitas People & Culture, arsitektur otomasi alur kerja, dan analitik data SDM.</span>
+              <span class="lang lang-en">Integrated capabilities across People & Culture, workflow automation architecture, and workforce analytics.</span>
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- Col 1 -->
+            <div class="glass-card p-6 sm:p-7 rounded-2xl" data-aos="fade-up" data-aos-delay="100">
+              <div class="inline-block px-3 py-1 rounded-lg bg-blue-600 text-white font-display text-xs font-bold uppercase tracking-wider mb-5">
+                People Operations & L&D
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Global HR Operations (26 Countries)</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Workforce Analytics & C-Level Reporting</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">360-Degree Performance Appraisal</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">High-Volume & Managerial Recruitment</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Competency-Based TNA & IDPs</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Kirkpatrick L&D Evaluation</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Employee Lifecycle & Relations</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Payroll Coordination & Labor Law</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Employer Branding</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Executive Coaching & Facilitation</span>
+              </div>
+            </div>
+
+            <!-- Col 2 -->
+            <div class="glass-card p-6 sm:p-7 rounded-2xl" data-aos="fade-up" data-aos-delay="200">
+              <div class="inline-block px-3 py-1 rounded-lg bg-cyan-700 text-white font-display text-xs font-bold uppercase tracking-wider mb-5">
+                HR Tech & Workflow Automation
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Google Apps Script</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Google Workspace Data Architecture</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">REST API & Webhook Integration</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">In-House HRIS Integration</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Asana Workflow Automation</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Google Cloud AI Studio (Gemini API)</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Deterministic Workflow Design</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Zero-Cost LMS Architecture</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Nginx & Hermes Routing</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Git & VS Code CLI</span>
+              </div>
+            </div>
+
+            <!-- Col 3 -->
+            <div class="glass-card p-6 sm:p-7 rounded-2xl" data-aos="fade-up" data-aos-delay="300">
+              <div class="inline-block px-3 py-1 rounded-lg bg-indigo-600 text-white font-display text-xs font-bold uppercase tracking-wider mb-5">
+                HR Tech & Analytics Tools
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">BambooHR (HRIS)</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Teamtailor (ATS)</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">LinkedIn Recruiter</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Boolean & X-Ray Search</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">HR Dashboards & KPI Design</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Advanced Google Sheets & Excel</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Time-to-Fill & Retention Metrics</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs text-slate-200">Deel / Remote Global Ops Concepts</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
 
       </div>
     </section>
@@ -4999,6 +4623,49 @@
   <script src="https://unpkg.com/aos@next/dist/aos.js" defer></script>
 
   <script>
+    // Desktop Dropdown Navigation (Click/Keyboard ARIA — SEO-Safe Static Links)
+    function closeAllNavDropdowns(returnFocusBtn) {
+      document.querySelectorAll('[data-nav-group]').forEach(group => {
+        const btn = group.querySelector('button[aria-controls]');
+        const menu = btn ? document.getElementById(btn.getAttribute('aria-controls')) : null;
+        const chev = group.querySelector('[data-nav-chevron]');
+        if (menu) menu.classList.add('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        if (chev) chev.classList.remove('rotate-180');
+      });
+      if (returnFocusBtn) returnFocusBtn.focus();
+    }
+
+    function toggleNavDropdown(e, menuId) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      const menu = document.getElementById(menuId);
+      const group = menu ? menu.closest('[data-nav-group]') : null;
+      const btn = group ? group.querySelector('button[aria-controls="' + menuId + '"]') : null;
+      const chev = group ? group.querySelector('[data-nav-chevron]') : null;
+      if (!menu || !btn) return;
+      const wasHidden = menu.classList.contains('hidden');
+      closeAllNavDropdowns();
+      if (wasHidden) {
+        menu.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (chev) chev.classList.add('rotate-180');
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('[data-nav-group]')) closeAllNavDropdowns();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const openBtn = document.querySelector('[data-nav-group] button[aria-expanded="true"]');
+        closeAllNavDropdowns(openBtn || null);
+      }
+    });
+
     // Mobile Menu & Navigation Functions
     function toggleMobileMenu(e) {
       if (e) {
@@ -5042,6 +4709,7 @@
     }
 
     function handleNavClick(event, href) {
+      closeAllNavDropdowns();
       if (!href) return;
 
       const currentPath = window.location.pathname.split('/').pop() || 'index.html';
