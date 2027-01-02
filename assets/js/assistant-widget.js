@@ -794,7 +794,9 @@ const CLOUD_RUN_ENDPOINT = 'https://backend-assistant-one.vercel.app';
     let html = mdText
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
 
     // Markdown Links: [Title](https://...)
     html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (match, title, url) => {
